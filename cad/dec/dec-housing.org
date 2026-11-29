@@ -1,0 +1,110 @@
+#+title: Declination housing — CSF-17-100-2UH
+
+Model: =dec_housing.scad= (OpenSCAD, parametric); gear data and shared
+helpers in =../hd17.scad=, from the Harmonic Drive CSF/CSG catalog
+(tables 28, 29, 31, 33) and drawing =csf-17-xx-2uh.pdf=.
+
+* Layout
+
+A bolted box of 6061 plate.  +X is the Dec axis toward the saddle.
+
+- Gear plate (22 mm) carries the gear: its ø63 h7 body goes through a
+  ø63 H7 bore from inside the box and the ø79 flange seats on the inner
+  face.  The output flange stands ~3.5 mm proud of the outer face.
+- Bearing carrier pilots on the gear's ø48 h7 input spigot and bolts to the
+  flange's tapped M4 holes, so the 8 mm input shaft runs true to the wave
+  generator.  The belt never loads the wave generator.
+- NEMA 17 on the counterweight plate, 20T → 60T GT2 (3:1), 170 mm closed
+  belt, ~43 mm centers.  Total Dec ratio 300:1.
+- Counterweight shaft threads M16 into the counterweight plate, on the Dec
+  axis.
+- Base plate bolts to the RA output flange (6x M5 on ø27, ø10 dowel)
+  through a 5 mm spacer.  Every box joint is a horizontal screw, so the box
+  assembles onto a base already bolted to RA.
+
+Overall ~112 × 104 × 124 mm, Dec axis 54 mm above the base bottom.
+
+* Parts
+
+| Part          | Qty | Stock                  | Machine                         |
+|---------------+-----+------------------------+---------------------------------|
+| Gear plate    |   1 | 1" plate, 104×104      | mill; bore on lathe 4-jaw or boring head |
+| CW plate      |   1 | 3/4" plate, 104×124    | mill, tap M16×2                 |
+| Side          |   2 | 1/2" plate (10), 74×100 | mill                            |
+| Base          |   1 | 1/2" plate (12), 74×84 | mill                            |
+| Carrier (ø81) |   1 | ø3.25" bar, 35 long    | lathe, one setup; mill the holes |
+| Output spacer |   2 | ø1.75" bar             | lathe (one for RA, one for Dec) |
+| Input shaft   |   1 | 8 mm h6 linear rod     | cut ~62 mm, mill a D flat       |
+
+* Critical fits
+
+| Feature                     | Size      | Tolerance                      | How                                   |
+|-----------------------------+-----------+--------------------------------+---------------------------------------|
+| Gear plate bore             | ø63 H7    | +0.030/0; ⊥ inner face 0.015   | bore and face in one setup            |
+| Carrier spigot pocket       | ø48 H7    | +0.025/0                       | same setup as bearing bore            |
+| Carrier bearing bore        | ø22 H7    | +0.021/0; coaxial to ø48 0.010 | same setup; Loctite 641 on the races  |
+| Base dowel hole             | ø10 H7    | ream                           | 10 mm m6 dowel into RA output bore    |
+
+Spacer and plate thicknesses aren't critical; the box can be shimmed to
+square Dec to RA (or the pointing model takes up the error).
+
+* Fasteners (alloy SHCS — 12.9 metric, ~170 ksi imperial — Loctite 242)
+
+Holes we tap are imperial; threads in the gear itself (M4 flange, M5
+output) and the motor (M3) are metric.  Coarse #10-24 holds better in
+aluminum than 10-32.
+
+| Joint                         | Screw        | Qty | Tap drill | Torque          |
+|-------------------------------+--------------+-----+-----------+-----------------|
+| Gear flange → gear plate      | #8-32 × 5/8  |   6 | #29       | 40 in-lb (4.5 Nm) |
+| Carrier → gear flange         | M4 × 30      |   6 | (gear)    | 4.5 Nm          |
+| Base → RA output (via spacer) | M5 × 20      |   6 | (gear)    | 10.8 Nm         |
+| Gear plate → base             | #10-24 × 1   |   2 | #25       | snug            |
+| Gear plate → sides            | #8-32 × 1    |   6 | #29       | snug            |
+| CW plate → base               | #10-24 × 3/4 |   2 | #25       | snug            |
+| CW plate → sides              | #8-32 × 3/4  |   6 | #29       | snug            |
+| Sides → base                  | #10-24 × 1/2 |   6 | #25       | snug            |
+| Motor → CW plate              | M3 × 20      |   4 | —         | snug            |
+
+Clearance and counterbores: #8 — 0.177" hole, 5/16" × 0.18" deep;
+#10 — 0.217" hole, 3/8" × 0.21" deep.  Add 2 dowels per box joint if it
+shifts.
+
+* Assembly order
+
+1. Gear into gear plate, flange screws in.  Carrier on, then shaft and
+   bearings.
+2. Base + spacer onto the RA output (screw heads are only reachable now).
+3. Sides and CW plate onto the base, then the gear plate assembly.
+4. Motor, belt, tension with the slots.  CW shaft.
+
+* Check on the real gear before cutting
+
+- [ ] Body ø63 and its length from flange seat to outer-ring face (24.1).
+      Gear plate must stay thinner than this.
+- [ ] Height of the outer-ring screw heads vs. the output face.  Sets the
+      spacer thickness (5 mm assumed).
+- [ ] Flange thickness (8) and spigot length past it (11.5) → carrier pocket depth.
+- [ ] Wave generator bore ø8: set screw, key, or plain?  Depth from input end.
+- [ ] Clocking of the ø4.5 through holes vs. the M4 tapped holes.
+
+* Loads (10 kg scope, 8 kg CW, 2.5 kg Dec, 40° latitude)
+
+- RA crossed-roller moment ≈ 200 N × cos 40° × 0.08 m ≈ 12 Nm, vs. 64 Nm allowed.
+- Dec bearing: scope at ~100 mm ≈ 10 Nm → ~27″ static tilt (moment
+  rigidity 7.75e4 Nm/rad).  Slow-changing, so guiding/pointing model absorbs it.
+- Dec motor torque needed: ~5 Nm / 300 / 0.7 ≈ 0.025 Nm.  Any NEMA 17 is fine.
+
+* Buy list
+
+- 2× 608-2RS bearings
+- GT2 pulleys: 20T 5 mm bore, 60T 8 mm bore, 6 mm belt width
+- GT2 closed belt 170 mm × 6 mm
+- NEMA 17, 1.8°, ~0.4 Nm, 24 mm shaft
+- 8 mm h6 rod, 10 mm m6 dowel pin, M16×2 tap
+- 12.9 SHCS per table, Loctite 242 and 641
+- Harmonic grease SK-1A (gear) for the re-grease
+
+* Not done yet
+
+- Controller: Dec =gearRatio= becomes 300 (=mount.go=).

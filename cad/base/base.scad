@@ -1,0 +1,239 @@
+// Base and latitude wedge for the RA housing.
+//
+// Frame: X north, Z up, origin on the top of the base plate directly
+// below the latitude pivot.  The RA housing (../ra) hangs between two
+// uprights on 1/2" shoulder bolts and tilts about Y.
+//
+// Latitude is set by a 3/8-16 screw between a swivel block on the base (A)
+// and a nut block on a clevis bolted to the RA housing's south end wall
+// (B), then locked by a 3/8-16 bolt through an arc slot in each upright.
+// Azimuth turns on a 1/2" pin in the tripod adapter, is set by two
+// opposing 1/4-20 screws against a second pin, and is locked by two 5/16-18
+// bolts through arc slots.  The adapter bolts to a Meade field tripod
+// (8" head, three 5/16-18 holes, 1/2-13 tension rod).
+//
+// Render one part:   openscad -D 'part="upright"' -o upright.stl base.scad
+// Show a latitude:   openscad -D 'lat=55' -o view.png base.scad
+// Parts: assembly, base_plate, upright, clevis_a, swivel_a, clevis_b, nut_b,
+//        az_block, adapter
+
+part = "assembly";
+lat  = 40;                         // latitude shown in the assembly
+
+include <../hd17.scad>
+use <../ra/ra_housing.scad>
+use <../electronics/enclosure.scad>
+
+lat_min = 25;
+lat_max = 55;
+lat_mid = (lat_min + lat_max)/2;
+
+// ---------------------------------------------------------------- RA interface
+ra_w2 = ra_half_w();                      // 55
+ra_pz = ra_pivot_z();                     // -50
+lock  = ra_lock_xz() - [0, ra_pz];        // lock bolt, RA (x, z) relative to the pivot
+
+// RA (x, z) about the pivot -> world (X, Z) about the pivot
+function tilt(p, l) = let(t = 90 - l) [p[0]*cos(t) + p[1]*sin(t), -p[0]*sin(t) + p[1]*cos(t)];
+
+// ---------------------------------------------------------------- wedge
+pivot_h   = 86;      // pivot above the base plate; the housing's low corner clears by ~7 mm
+pivot_gap = 0.25;    // per side; tightening the pivot bolts pulls the uprights in to clamp
+up_t      = 19.05;   // 3/4" plate
+up_y0     = ra_w2 + pivot_gap;
+up_x      = [-65, 55];
+up_h      = pivot_h + 30;
+up_screw_x = [-50, -5, 40];
+
+base_t  = 19.05;     // 3/4" plate
+base_x  = [-172, 112];
+base_w2 = up_y0 + up_t;
+
+// ---------------------------------------------------------------- latitude screw
+b_local   = [-80, 0];    // nut block pin, RA (x, z) relative to the pivot
+strut_mid = 130;         // A -> B at mid latitude; A sits on the tangent there
+rod_len   = 203.2;       // 3/8-16 x 8" fully threaded hex bolt
+rod_tail  = 40;          // bolt head -> A pin (head, jam nuts, washers)
+
+function B(l) = tilt(b_local, l) + [0, pivot_h];
+A = B(lat_mid) + strut_mid*[-cos(lat_mid), -sin(lat_mid)];
+function strut_len(l) = norm(B(l) - A);
+function strut_ang(l) = let(d = B(l) - A) atan2(d[0], d[1]);
+
+clev_w2 = 27.7;          // clevis outside half-width
+slot_w2 = 15.7;          // clevis slot half-width; blocks are 30 wide
+pin_d   = 6.35;          // 1/4" shoulder bolts, #10-24 thread, ream 1/4"
+
+// ---------------------------------------------------------------- azimuth
+az_x     = 40;           // azimuth center = tripod center, under the mount's center of mass
+az_pin_x = 100;          // ø10 pin in the adapter, 60 mm out
+hold_r   = 70;           // 5/16-18 hold-down bolts, ±35° either side of north
+hold_a   = 35;
+az_sweep = 8;            // ± degrees of azimuth the slots allow (the screws allow ±7)
+
+adapter_t  = 25.4;       // 1" plate
+adapter_af = 200;        // octagon across flats, inside the 8" tripod head
+tripod_pcd = 129.5;      // head has 6 holes at 60°, measured 4.837" inner /
+                         // 5.362" outer edges (5/16-18, test-fitted).  We use 3.
+tripod_a0  = 60;         // clocking; clears the pins and hold-downs.  The
+                         // 6-fold pattern lets the adapter sit with north
+                         // toward a leg
+tap_516_18 = 6.53;       // F drill
+clr_516    = 8.4;        // 5/16" clearance
+tap_12_13  = 10.72;      // 27/64" drill
+
+// ---------------------------------------------------------------- helpers
+
+module along_y(d, l) { rotate([90, 0, 0]) cylinder(d = d, h = l, center = true); }
+
+// Slot along an arc about c (XY plane), through a plate whose top is z = 0.
+module arc_slot(c, r, a0, a1, w, t, n = 8) {
+    for (i = [0:n-1]) hull() for (a = [a0 + i*(a1 - a0)/n, a0 + (i + 1)*(a1 - a0)/n])
+        translate([c[0] + r*cos(a), c[1] + r*sin(a), -t]) hole(w, t);
+}
+
+module place_ra(l) {
+    translate([0, 0, pivot_h]) rotate([0, 90 - l, 0]) translate([0, 0, -ra_pz]) children();
+}
+
+// ---------------------------------------------------------------- parts
+
+module base_plate() {
+    difference() {
+        translate([base_x[0], -base_w2, -base_t]) cube([base_x[1] - base_x[0], 2*base_w2, base_t]);
+        // 1/4-20 up into the uprights and clevis A, the azimuth block
+        for (s = [-1, 1], x = up_screw_x) translate([x, s*(up_y0 + up_t/2), 0])
+            mirror([0, 0, 1]) cbore_hole(clr_14, 11.1, 6.6, base_t);
+        for (x = [-8, 8], y = [-21.7, 21.7]) translate([A[0] + x, y, 0])
+            mirror([0, 0, 1]) cbore_hole(clr_14, 11.1, 6.6, base_t);
+        for (y = [-19, 19]) translate([az_pin_x, y, 0])
+            mirror([0, 0, 1]) cbore_hole(clr_14, 11.1, 6.6, base_t);
+        // azimuth pivot pin, 1/2" ream (slip)
+        translate([az_x, 0, -base_t]) hole(12.7, base_t);
+        // hold-down slots
+        for (s = [-1, 1]) arc_slot([az_x, 0], hold_r, s*hold_a - az_sweep, s*hold_a + az_sweep, clr_516, base_t);
+        // electronics enclosure hangers (../electronics), #4-40 blind from below
+        for (p = hanger_holes()) translate([p[0], p[1], -base_t]) hole(2.26, 10);
+        // azimuth pin clearance, ±7° of travel
+        translate([az_pin_x - 6, -13, -base_t - e]) cube([12, 26, base_t + 2*e]);
+    }
+}
+
+module upright(s = 1) {
+    y0 = s > 0 ? up_y0 : -up_y0 - up_t;
+    lock_r = norm(lock);
+    angs   = [for (l = [lat_min, lat_max]) let(p = tilt(lock, l)) atan2(p[1], p[0])];
+    a0 = min(angs) - 3;  a1 = max(angs) + 3;
+    n  = 12;
+    difference() {
+        translate([up_x[0], y0, 0]) cube([up_x[1] - up_x[0], up_t, up_h]);
+        translate([0, s*(up_y0 + up_t/2), pivot_h]) along_y(12.7, up_t + 1);        // 1/2" ream
+        // lock slot, 3/8" bolt
+        for (i = [0:n-1]) hull() for (a = [a0 + i*(a1 - a0)/n, a0 + (i + 1)*(a1 - a0)/n])
+            translate([lock_r*cos(a), s*(up_y0 + up_t/2), pivot_h + lock_r*sin(a)]) along_y(10.3, up_t + 1);
+        for (x = up_screw_x) translate([x, s*(up_y0 + up_t/2), 0]) hole(tap_14_20, 15);
+    }
+}
+
+module clevis_a() {
+    difference() {
+        translate([A[0] - 15, -clev_w2, 0]) cube([30, 2*clev_w2, A[1] + 20]);
+        translate([A[0] - 15 - e, -slot_w2, A[1] - 18]) cube([30 + 2*e, 2*slot_w2, 40]);
+        translate([A[0], 0, A[1]]) along_y(pin_d, 2*clev_w2 + 1);
+        for (x = [-8, 8], y = [-21.7, 21.7]) translate([A[0] + x, y, 0]) hole(tap_14_20, 15);
+    }
+}
+
+// Rod passes through clear; jam nuts and thrust washers on both faces.
+module swivel_a(l = lat) {
+    translate([A[0], 0, A[1]]) rotate([0, strut_ang(l), 0]) difference() {
+        cube([24, 30, 24], center = true);
+        cylinder(d = 10, h = 30, center = true);
+        for (s = [-1, 1]) translate([0, s*15, 0]) along_y(tap_10_24, 18);   // 9 deep each side
+    }
+}
+
+// On the RA housing's -X end wall, in RA coordinates; #10-24 from inside.
+module clevis_b() {
+    difference() {
+        union() {
+            translate([-ra_w2 - 10, -clev_w2, ra_pz - 20]) cube([10, 2*clev_w2, 40]);
+            for (s = [-1, 1]) translate([-ra_w2 - 40, s > 0 ? slot_w2 : -clev_w2, ra_pz - 20])
+                cube([30, clev_w2 - slot_w2, 40]);
+        }
+        translate([b_local[0], 0, ra_pz + b_local[1]]) along_y(pin_d, 2*clev_w2 + 1);
+        for (p = ra_clevis_screws()) translate([-ra_w2, p[0], p[1]]) rotate([0, -90, 0]) hole(tap_10_24, 18);
+    }
+}
+
+// Tapped 3/8-16 for the rod, in RA coordinates.
+module nut_b(l = lat) {
+    translate([b_local[0], 0, ra_pz + b_local[1]]) rotate([0, strut_ang(l) - (90 - l), 0]) difference() {
+        cube([20, 30, 20], center = true);
+        cylinder(d = tap_38_16, h = 30, center = true);
+        for (s = [-1, 1]) translate([0, s*15, 0]) along_y(tap_10_24, 18);
+    }
+}
+
+module rod(l = lat) {
+    color("silver") translate([A[0], 0, A[1]]) rotate([0, strut_ang(l), 0]) translate([0, 0, -rod_tail]) {
+        cylinder(d = 9.5, h = rod_len);
+        cylinder(d = 16, h = 6, $fn = 6);
+    }
+}
+
+module az_block() {
+    difference() {
+        translate([az_pin_x - 10, -25, 0]) cube([20, 50, 30]);
+        translate([az_pin_x - 10 - e, -13, -e]) cube([20 + 2*e, 26, 24 + e]);
+        translate([az_pin_x, 0, 16]) along_y(tap_14_20, 51);                // opposing 1/4-20 screws
+        for (y = [-19, 19]) translate([az_pin_x, y, 0]) hole(tap_14_20, 10);
+    }
+}
+
+// Bolts to the tripod head; the tension rod threads in from below.
+module adapter() {
+    z0 = -base_t - adapter_t;
+    translate([az_x, 0, 0]) difference() {
+        translate([0, 0, z0]) rotate([0, 0, 22.5]) cylinder(d = adapter_af/cos(22.5), h = adapter_t, $fn = 8);
+        translate([0, 0, z0]) hole(tap_12_13, 15);                               // 1/2-13 tension rod
+        translate([0, 0, -base_t - 8]) cylinder(d = 12.7, h = 8 + e);            // 1/2" pivot pin, press
+        translate([az_pin_x - az_x, 0, -base_t - 16]) cylinder(d = 10, h = 16 + e); // ø10 H7, pin pressed in
+        for (s = [-1, 1]) rotate([0, 0, s*hold_a]) translate([hold_r, 0, -base_t - 15]) hole(tap_516_18, 15);
+        ring_of(3, tripod_pcd, tripod_a0) translate([0, 0, z0])
+            cbore_hole(clr_516, 13.5, 8.5, adapter_t);                          // 5/16-18 into the tripod head
+    }
+}
+
+module az_pin() { color("silver") translate([az_pin_x, 0, -base_t - 16]) cylinder(d = 10, h = 55); }
+module pivot_pin() { color("silver") translate([az_x, 0, -base_t - 8]) cylinder(d = 12.7, h = 25.4); }
+
+// ---------------------------------------------------------------- assembly
+
+module assembly(l = lat) {
+    color("lightsteelblue") base_plate();
+    color("silver") { upright(1); upright(-1); }
+    color("tan") { clevis_a(); swivel_a(l); az_block(); }
+    color("dimgray") adapter();
+    az_pin();
+    pivot_pin();
+    rod(l);
+    place_ra(l) {
+        ra_housing();
+        color("tan") { clevis_b(); nut_b(l); }
+    }
+}
+
+echo(str("strut length: ", strut_len(lat_min), " mm at ", lat_min, "°, ",
+         strut_len(lat_max), " mm at ", lat_max, "° (",
+         (strut_len(lat_min) - strut_len(lat_max))/(lat_max - lat_min), " mm/°)"));
+
+if (part == "assembly")   assembly();
+if (part == "base_plate") base_plate();
+if (part == "upright")    upright(1);
+if (part == "clevis_a")   clevis_a();
+if (part == "swivel_a")   swivel_a(lat_mid);
+if (part == "clevis_b")   clevis_b();
+if (part == "nut_b")      nut_b(lat_mid);
+if (part == "az_block")   az_block();
+if (part == "adapter")    adapter();

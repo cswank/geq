@@ -1,0 +1,40 @@
+#+title: Vixen saddle
+
+Model: =saddle.scad= (OpenSCAD, parametric); shown on the Dec output in
+=../dec/dec_housing.scad=.
+
+* Layout
+
+- Bolts to the Dec output through the 5 mm spacer: 6× M5 on ø27 with the
+  heads sunk below the channel floor, and a ø10 dowel into the output's
+  center bore.  The dovetail is centered on the Dec axis.
+- Fixed jaw on one side, undercut 15°.  Loose clamp bar on the other, also
+  15°, pushed in by two 1/4-20 knobs through the side wall.  Shallow seats
+  in the bar keep it from walking out.
+- Sized for a 44 mm × 15 mm Vixen bar.  Bars from 42 to 44 mm and 12° to
+  15° still clamp; the clamp bar has 1.5 mm of travel.
+- 80 mm long: its corners clear the RA housing by 5.6 mm when pointed
+  straight down (the Dec model echoes this).  A longer saddle needs that
+  re-checked.  The dovetail bar itself sits past the RA housing's swing.
+
+* Parts
+
+| Part      | Qty | Finished (mm)       | Stock           | Notes                                    |
+|-----------+-----+---------------------+-----------------+------------------------------------------|
+| Body      |   1 | 80 × 72.5 × 22      | 1" plate        | 15° jaw face; 6× M5 cbore ø9.5 × 6 from the floor; ø10 H7 × 6 from below; 2× 1/4-20 through the wall |
+| Clamp bar |   1 | 80 × 9.7 × 10       | 1/2" square bar | 15° face; 2× ø6.5 × 1.5 seats            |
+
+Cutting the 15° faces on the G0704: lay the part with its length along the
+table's Y axis, tilt the head 15°, and side-mill.  Re-tram afterwards.  Or
+hold it in the vise on a 15° angle block with the head square.
+
+* Hardware
+
+| Joint              | Hardware                                   | Qty |
+|--------------------+--------------------------------------------+-----|
+| Saddle → Dec output | M5 × 20 SHCS (through the spacer)         |   6 |
+| Locating dowel     | ø10 m6 × 14 (check the output bore depth)  |   1 |
+| Clamp              | 1/4-20 × 1" thumb screw or knob            |   2 |
+
+Fit a safety screw in the end of the dovetail bar so a loose clamp can't
+drop the scope.

@@ -1,0 +1,95 @@
+#+title: Right ascension housing — CSF-17-100-2UH, direct drive
+
+Model: =ra_housing.scad= (OpenSCAD, parametric); gear data and shared
+helpers in =../hd17.scad=.
+
+* Layout
+
+A bolted box of 6061 plate, 110 × 110 × 129 mm.  Z is the RA axis, +Z
+toward the pole.
+
+- Gear plate (22 mm) on top carries the gear the same way the Dec gear
+  plate does: ø63 H7 bore, flange seated on the underside with 6× #8-32.
+  The output flange stands ~3.5 mm proud; the 5 mm spacer and the Dec base
+  plate sit on it, leaving ~8.5 mm between the Dec box and the RA gear plate.
+- Motor adapter pilots on the gear's ø48 h7 spigot and bolts to the
+  flange's tapped M4 holes; the NEMA 17's ø22 boss pilots in its bottom.
+  The motor shaft goes straight into the wave generator through a 5 → 8 mm
+  sleeve.  Ratio 100:1, the same as the controller's RA =gearRatio= today.
+- Cheeks (±Y, 1/2" plate) carry the latitude pivot: one 1/2" shoulder bolt
+  threaded 3/8-16 into each cheek, 50 mm below the gear plate, and a
+  3/8-16 latitude lock bolt at (x 25, z −25) through the upright's arc slot.
+- The −X (south) end wall takes the latitude screw clevis (4× #10-24 from
+  inside, ../base) and has a ø16 cable hole.
+
+* Parts
+
+| Part          | Qty | Finished (mm)          | Stock                  | Machine                                        |
+|---------------+-----+------------------------+------------------------+------------------------------------------------|
+| Gear plate    |   1 | 110 × 110 × 22         | 1" plate               | mill; ø63 H7 bore + face in one setup          |
+| Cheek         |   2 | 110 × 95 × 12.7        | 1/2" plate             | mill; tap 3/8-16 for the pivot and lock bolt  |
+| End wall      |   2 | 84.6 × 95 × 10         | 1/2" plate             | mill; south one: cable hole, 4× #10-24 clear |
+| Bottom        |   1 | 110 × 110 × 12         | 1/2" plate             | mill                                           |
+| Motor adapter |   1 | ø81 × 24               | ø3.25" round, 30 long  | lathe: ø48 H7 pocket from one side, ø22 H7 boss pocket from the other — see below |
+| Shaft sleeve  |   1 | ø8 × 20, 5 mm bore     | 8 mm h6 rod            | lathe: drill and ream 5 mm in one setup        |
+| Output spacer |   1 | ø38 × 5                | ø1.75" round           | lathe (listed with the Dec parts)              |
+
+The two pilots on the adapter face opposite ways, so they can't be cut in
+one setup.  Cut the ø48 pocket and face that side first; flip, indicate the
+ø48 pocket to < 0.01 mm TIR in the 4-jaw, then cut the ø22 pocket.  The
+wave generator's Oldham coupling tolerates up to ~0.03 mm of shaft runout
+(catalog table 31), so this is enough.
+
+* Critical fits
+
+| Feature              | Size   | Tolerance                     |
+|----------------------+--------+-------------------------------|
+| Gear plate bore      | ø63 H7 | +0.030/0; ⊥ underside 0.015   |
+| Adapter spigot pocket | ø48 H7 | +0.025/0                     |
+| Adapter motor pocket | ø22 H7 | +0.021/0; coaxial to ø48 0.01 |
+| Sleeve bore          | ø5 H7  | ream; Loctite 641 to shaft    |
+
+* Fasteners (alloy SHCS, Loctite 242)
+
+| Joint                    | Screw             | Qty | Tap drill | Torque            |
+|--------------------------+-------------------+-----+-----------+-------------------|
+| Gear flange → gear plate | #8-32 × 5/8       |   6 | #29       | 40 in-lb (4.5 Nm) |
+| Adapter → gear flange    | M4 × 25           |   6 | (gear)    | 4.5 Nm            |
+| Motor → adapter          | M3 × 12           |   4 | (motor)   | snug              |
+| Gear plate → walls       | #8-32 × 1         |  10 | #29       | snug              |
+| Cheeks → end walls       | #8-32 × 3/4       |  12 | #29       | snug              |
+| Bottom → walls           | #8-32 × 3/4       |  10 | #29       | snug              |
+| Latitude pivot           | 1/2" × 3/4" shoulder bolt, 3/8-16 | 2 | 5/16" | snug (clamps the uprights) |
+| Latitude lock            | 3/8-16 × 1-1/4 SHCS + washer | 2 | 5/16" | snug |
+
+Clearance/counterbores as for Dec: #8 — 0.177" hole, 5/16" × 0.18" deep.
+
+* Assembly order
+
+1. Gear into the gear plate, flange screws in from below.
+2. Sleeve onto the motor shaft (Loctite 641); motor onto the adapter (M3
+   heads sit in the floor of the spigot pocket).
+3. Adapter + motor onto the gear flange.  Line the sleeve up with the wave
+   generator bore and slide it home.
+4. Walls onto the gear plate, then the bottom.  The adapter's M4 screws can
+   still be reached from below with the bottom off.
+
+* Motor
+
+- Direct drive at 100:1: 200 × 256 × 100 = 5.12 M microsteps/rev,
+  0.25″ per microstep — what the controller already assumes.
+- Torque: 5 Nm of imbalance at the output needs 5 / 100 / 0.7 ≈ 0.07 Nm
+  at the motor.  Use a 48 mm NEMA 17 (~0.45–0.55 Nm) for margin.
+- The gear can be back-driven, so leave the motor powered (holding
+  current) whenever the mount is loaded.
+
+* Check on the real gear
+
+Same list as the Dec housing, plus:
+
+- [ ] How the wave generator holds a shaft (set screw / key / plain) and
+      how deep its bore is; sets the sleeve length and =motor_face=.
+
+* Related
+
+- Base, latitude wedge and tripod adapter: ../base.
