@@ -1,0 +1,63 @@
+#+title: Mount controller board
+
+A 135 × 100 mm, 2-layer carrier for a Raspberry Pi 5 or Zero 2 W, a Pico and
+two TMC2209 stepper drivers, powered from one 12–24 V supply.  It hangs
+under the base plate in the enclosure in =../cad/electronics=.
+
+* Files
+
+| File                  | What                                                        |
+|-----------------------+-------------------------------------------------------------|
+| =design.py=           | parts, nets and placement: *edit this*                      |
+| =gen_sch.py=          | writes =geq.kicad_sch= (labels on every pin)                |
+| =check_netlist.py=    | KiCad's netlist of the schematic vs. =design.py=            |
+| =gen_pcb.py=          | writes the placed board and =geq.kicad_pro= (net classes)   |
+| =route.py=            | Freerouting, then GND pours both sides and VMOT pours       |
+| =widen.py=            | widens the router's neck-downs wherever DRC allows          |
+| =drc_summary.py=      | DRC with schematic parity                                   |
+| =Makefile=            | =make=, =make route=, =make drc=, =make fab=                |
+
+The =.kicad_sch/.kicad_pcb/.kicad_pro= files open in KiCad as a normal
+project.  Hand edits in KiCad are fine, but =make= regenerates from
+=design.py= and would overwrite them — once you start editing the board in
+KiCad, stop regenerating it.
+
+* Circuit
+
+- *Power in:* 5.5/2.1 barrel jack (2.5 A) or screw terminal (full current) →
+  5 A mini blade fuse → P-FET reverse-polarity protection (FDS9435A, 12 V
+  gate zener) → VMOT.
+- *5 V, 4 A:* LMR33640 (400 kHz) → Pi 5 V pins (back-powered through the
+  header) and the Pico's VSYS through a Schottky.
+- *Drivers:* TMC2209 ×2 on the UART bus, addresses 0 (RA) and 1 (Dec),
+  0.11 Ω sense resistors, VREF from their 5VOUT at 1.35 V (~1 A RMS; UART
+  current settings scale down from there).  JST-XH motor jacks, pinned
+  A1 A2 B1 B2.
+- *Signals, as the existing code expects:* Pi UART (GPIO14 through 1 kΩ,
+  GPIO15) on the shared single-wire bus with both drivers and the Pico's
+  GP9; INDEX → Pico GP15 (RA) / GP13 (Dec); Pico GP14 → Pi GPIO23 (RA),
+  GP12 → GPIO24 (Dec).
+- *New, unused by the code so far:* Pi GPIO25 → drivers' ENN (10 kΩ
+  pull-down, so enabled by default); Pi GPIO22 → Pico RUN (reset).
+- Pico UART0 (GP0/GP1) on a 3-pin header for its log output.
+
+* Status
+
+ERC 0 errors; netlist matches =design.py= (209 pins, 46 nets); routed,
+DRC clean with schematic parity.  The remaining DRC entries are
+silkscreen overlaps and "footprint library not configured" (no library
+table in a headless KiCad).
+
+* Before ordering
+
+- [ ] Look over the layout in KiCad.  Freerouting's result is functional,
+      not pretty; some motor-coil runs neck to 0.25–0.4 mm near the drivers
+      (fine at ~1 A, or order 2 oz copper for margin).
+- [ ] Add LCSC part numbers for JLCPCB assembly (the BOM has MPNs for the
+      ICs; passives need picking).  Check TMC2209-LA and LMR33640ADDA stock.
+- [ ] Hand-solder: Pi 2×20 socket (bottom side), Pico headers/socket,
+      JST-XH jacks, barrel jack, terminal, fuse holder.
+- [ ] Pi 5 powered through the header assumes a 3 A supply and limits USB
+      to 600 mA; set =PSU_MAX_CURRENT=5000= in its EEPROM config to allow more.
+- [ ] Pi 5 with the Active Cooler: use 16 mm standoffs and a stacking header
+      extension so the cooler clears the board (the enclosure allows 16 mm).
