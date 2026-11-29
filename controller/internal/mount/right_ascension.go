@@ -11,8 +11,8 @@ import (
 )
 
 const (
-	j1970         float64 = 2440587.5
-	trackingSpeed float64 = -100.0 / (24.0 * 60.0)
+	j1970       float64 = 2440587.5
+	siderealDay float64 = 86164.0905 // seconds
 )
 
 type (
@@ -74,6 +74,12 @@ func (r RA) radsToSteps(rads float64) uint16 {
 	return radiansToSteps(rads, r.gearRatio)
 }
 
+// trackingSpeed is the motor speed, in revolutions per second, that turns
+// the RA axis once per sidereal day.
+func (r RA) trackingSpeed() float64 {
+	return -r.gearRatio / siderealDay
+}
+
 func (r RA) localSiderealTime(datetime time.Time) float64 {
 	gst := greenwichSiderealTime(datetime)
 
@@ -108,7 +114,7 @@ func (r *RA) listen(evt gpiocdev.LineEvent) {
 		if err := r.motor.Microsteps(256); err != nil {
 			log.Printf("error setting microsteps: %s", err)
 		}
-		if err := r.motor.Move(trackingSpeed); err != nil {
+		if err := r.motor.Move(r.trackingSpeed()); err != nil {
 			log.Printf("error tracking motor: %s", err)
 		}
 		r.start = time.Now()

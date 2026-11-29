@@ -41,6 +41,10 @@ const (
 
 	raMotorAddress  = 0
 	decMotorAddress = 1
+
+	// motor revolutions per axis revolution (see cad/)
+	raGearRatio  = 100.0       // CSF-17-100, motor coupled straight to the wave generator
+	decGearRatio = 100.0 * 3.0 // CSF-17-100 behind a 20T:60T GT2 belt
 )
 
 func New(device string, lat, lon float64, raPin, decPin int) (*Mount, error) {
@@ -79,8 +83,8 @@ func New(device string, lat, lon float64, raPin, decPin int) (*Mount, error) {
 	m := Mount{
 		port:     port,
 		latitude: lat,
-		ra:       RA{lock: &lock, motor: raMotor, state: Idle, ha: 0, longitude: lon, gearRatio: 100},
-		dec:      Declination{dec: math.Pi / 2, lock: &lock, motor: decMotor, gearRatio: 136.0 / 16.0},
+		ra:       RA{lock: &lock, motor: raMotor, state: Idle, ha: 0, longitude: lon, gearRatio: raGearRatio},
+		dec:      Declination{dec: math.Pi / 2, lock: &lock, motor: decMotor, gearRatio: decGearRatio},
 	}
 
 	if device != "" {
@@ -222,7 +226,7 @@ func hoursToRadians(h float64) float64 {
 }
 
 func stepsToRadians(s uint16, gearRatio float64) float64 {
-	return (float64(s*2) / (gearRatio * 200)) * (2 * math.Pi)
+	return (float64(s) * 2 / (gearRatio * 200)) * (2 * math.Pi)
 }
 
 func radiansToSteps(rads, gearRatio float64) uint16 {
