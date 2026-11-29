@@ -66,7 +66,9 @@ pin_d   = 6.35;          // 1/4" shoulder bolts, #10-24 thread, ream 1/4"
 
 // ---------------------------------------------------------------- azimuth
 az_x     = 40;           // azimuth center = tripod center, under the mount's center of mass
-az_pin_x = 100;          // ø10 pin in the adapter, 60 mm out
+az_pin_x = 100;          // adjust pin in the adapter, 60 mm out
+az_pin_d = 9.525;        // 3/8" dowel
+az_pin_l = 57.15;        // 2-1/4"
 hold_r   = 70;           // 5/16-18 hold-down bolts, ±35° either side of north
 hold_a   = 35;
 az_sweep = 8;            // ± degrees of azimuth the slots allow (the screws allow ±7)
@@ -198,14 +200,14 @@ module adapter() {
         translate([0, 0, z0]) rotate([0, 0, 22.5]) cylinder(d = adapter_af/cos(22.5), h = adapter_t, $fn = 8);
         translate([0, 0, z0]) hole(tap_12_13, 15);                               // 1/2-13 tension rod
         translate([0, 0, -base_t - 8]) cylinder(d = 12.7, h = 8 + e);            // 1/2" pivot pin, press
-        translate([az_pin_x - az_x, 0, -base_t - 16]) cylinder(d = 10, h = 16 + e); // ø10 H7, pin pressed in
+        translate([az_pin_x - az_x, 0, -base_t - 16]) cylinder(d = az_pin_d, h = 16 + e); // 3/8" reamed, pin pressed in
         for (s = [-1, 1]) rotate([0, 0, s*hold_a]) translate([hold_r, 0, -base_t - 15]) hole(tap_516_18, 15);
         ring_of(3, tripod_pcd, tripod_a0) translate([0, 0, z0])
             cbore_hole(clr_516, 13.5, 8.5, adapter_t);                          // 5/16-18 into the tripod head
     }
 }
 
-module az_pin() { color("silver") translate([az_pin_x, 0, -base_t - 16]) cylinder(d = 10, h = 55); }
+module az_pin() { color("silver") translate([az_pin_x, 0, -base_t - 16]) cylinder(d = az_pin_d, h = az_pin_l); }
 module pivot_pin() { color("silver") translate([az_x, 0, -base_t - 8]) cylinder(d = 12.7, h = 25.4); }
 
 // ---------------------------------------------------------------- assembly
