@@ -1,0 +1,47 @@
+{
+    "workspace_views": {
+        "03a60a23-f0a1-40ac-bb75-006e7c336a8b": {
+            "cam_distance": 170.86000061035156,
+            "cam_quat": [
+                0.04472264647483826,
+                0.9793199300765991,
+                -0.19209934771060944,
+                0.04505779594182968
+            ],
+            "center": [
+                -23.181734085083008,
+                -19.61054801940918,
+                -1.4786961078643799
+            ],
+            "curvature_comb_scale": 0.0,
+            "document": {
+                "body_views": {
+                    "71d8f206-2cd1-458f-bc06-0868d5f58e20": {
+                        "expanded": true,
+                        "solid_model_visible": false,
+                        "visible": true
+                    }
+                },
+                "current_group": "615113ec-3d04-4dce-9608-bc8924343b6b",
+                "entity_views": {},
+                "group_views": {
+                    "1cc53891-47e7-4265-88b0-2b9c6ba7b836": {
+                        "visible": true
+                    },
+                    "3572b15f-8093-4c3f-9817-358eaba8321f": {
+                        "visible": true
+                    },
+                    "6ac64b2b-4636-42b5-bbb3-ed8f55b13698": {
+                        "visible": true
+                    },
+                    "71d8f206-2cd1-458f-bc06-0868d5f58e20": {
+                        "visible": true
+                    }
+                },
+                "show_construction_entities_from_previous_groups": false
+            },
+            "name": "",
+            "projection": "ortho"
+        }
+    }
+}
