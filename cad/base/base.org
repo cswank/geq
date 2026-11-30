@@ -41,36 +41,36 @@ machined feature in each part's own coordinates.
 
 * Parts
 
-| Part       | Qty | Finished (mm)          | Stock                | Notes                                         |
-|------------+-----+------------------------+----------------------+-----------------------------------------------|
-| Base plate |   1 | 284 × 149 × 19.05      | 3/4" plate           | mill                                          |
-| Upright    |   2 | 120 × 116 × 19.05      | 3/4" plate           | ream 1/2" pivot; arc slot r 35.4 (rotary table, or step along it with the DRO) |
-| Clevis A   |   1 | 30 × 55.4 × 84         | 1.25" × 2.25" bar    | 31.4 wide slot; ream 1/4" across              |
-| Swivel A   |   1 | 24 × 30 × 24           | 1" bar               | 3/8" clear through; #10-24 × 9 deep each side |
-| Clevis B   |   1 | 40 × 55.4 × 40         | 1.75" × 2.25" bar    | bolts to RA end wall from inside              |
-| Nut B      |   1 | 20 × 30 × 20           | 3/4" × 1.25" bar     | 3/8-16 through; #10-24 × 9 deep each side     |
-| Az block   |   1 | 20 × 50 × 30           | 3/4" × 2" bar        | 26 wide slot; 1/4-20 across                   |
-| Adapter    |   1 | 200 AF octagon × 25.4  | 1" plate             | 1/2-13 × 15 deep from below; 1/2" ream × 8 from top; 3/8" ream × 16; 2× 5/16-18; 3× 5/16 cbored on the tripod circle |
+| Part       | Qty | Finished (mm)         | Stock             | Notes                                                                                                                |
+|------------+-----+-----------------------+-------------------+----------------------------------------------------------------------------------------------------------------------|
+| Base plate |   1 | 284 × 149 × 19.05     | 3/4" plate        | mill                                                                                                                 |
+| Upright    |   2 | 120 × 116 × 19.05     | 3/4" plate        | ream 1/2" pivot; arc slot r 35.4 (rotary table, or step along it with the DRO)                                       |
+| Clevis A   |   1 | 30 × 55.4 × 84        | 1.25" × 2.25" bar | 31.4 wide slot; ream 1/4" across                                                                                     |
+| Swivel A   |   1 | 24 × 30 × 24          | 1" bar            | 3/8" clear through; #10-24 × 9 deep each side                                                                        |
+| Clevis B   |   1 | 40 × 55.4 × 40        | 1.75" × 2.25" bar | bolts to RA end wall from inside                                                                                     |
+| Nut B      |   1 | 20 × 30 × 20          | 3/4" × 1.25" bar  | 3/8-16 through; #10-24 × 9 deep each side                                                                            |
+| Az block   |   1 | 20 × 50 × 30          | 3/4" × 2" bar     | 26 wide slot; 1/4-20 across                                                                                          |
+| Adapter    |   1 | 200 AF octagon × 25.4 | 1" plate          | 1/2-13 × 15 deep from below; 1/2" ream × 8 from top; 3/8" ream × 16; 2× 5/16-18; 3× 5/16 cbored on the tripod circle |
 
 The two blocks' side holes stop short of the rod hole; don't drill through.
 
 * Fasteners
 
-| Joint                     | Hardware                                         | Qty |
-|---------------------------+--------------------------------------------------+-----|
-| Latitude pivot            | 1/2" × 3/4" shoulder bolt, 3/8-16                |   2 |
-| Latitude lock             | 3/8-16 × 1-1/4 SHCS + washer                     |   2 |
-| Latitude screw            | 3/8-16 × 8" full-thread hex bolt, 2 jam nuts, 2 thrust washers | 1 |
-| Swivel / nut block pins   | 1/4" × 1/2" shoulder bolt, #10-24                |   4 |
-| Clevis B → RA end wall    | #10-24 × 3/4 SHCS                                |   4 |
-| Uprights → base           | 1/4-20 × 1 SHCS                                  |   6 |
-| Clevis A → base           | 1/4-20 × 1 SHCS                                  |   4 |
-| Az block → base           | 1/4-20 × 7/8 SHCS                                |   2 |
-| Azimuth pivot             | 1/2" × 1" dowel pin (press in adapter, slip in base) |   1 |
-| Azimuth lock              | 5/16-18 × 1-1/4 SHCS + washer                   |   2 |
-| Adapter → tripod head     | 5/16-18 × 1-1/4 SHCS (check head thread depth)  |   3 |
-| Azimuth adjust            | 1/4-20 × 1-1/4 thumb screw + jam nut (1" can't reach ±7°) |   2 |
-| Azimuth pin               | 3/8" × 2-1/4" dowel (pressed into a 3/8" reamed hole) | 1 |
+| Joint                   | Hardware                                                       | Qty |
+|-------------------------+----------------------------------------------------------------+-----|
+| Latitude pivot          | 1/2" × 3/4" shoulder bolt, 3/8-16                              |   2 |
+| Latitude lock           | 3/8-16 × 1-1/4 SHCS + washer                                   |   2 |
+| Latitude screw          | 3/8-16 × 8" full-thread hex bolt, 2 jam nuts, 2 thrust washers |   1 |
+| Swivel / nut block pins | 1/4" × 1/2" shoulder bolt, #10-24                              |   4 |
+| Clevis B → RA end wall  | #10-24 × 3/4 SHCS                                              |   4 |
+| Uprights → base         | 1/4-20 × 1 SHCS                                                |   6 |
+| Clevis A → base         | 1/4-20 × 1 SHCS                                                |   4 |
+| Az block → base         | 1/4-20 × 7/8 SHCS                                              |   2 |
+| Azimuth pivot           | 1/2" × 1" dowel pin (press in adapter, slip in base)           |   1 |
+| Azimuth lock            | 5/16-18 × 1-1/4 SHCS + washer                                  |   2 |
+| Adapter → tripod head   | 5/16-18 × 1-1/4 SHCS (check head thread depth)                 |   3 |
+| Azimuth adjust          | 1/4-20 × 1-1/4 thumb screw + jam nut (1" can't reach ±7°)      |   2 |
+| Azimuth pin             | 3/8" × 2-1/4" dowel (pressed into a 3/8" reamed hole)          |   1 |
 
 Counterbores from below: 1/4" — 0.266" hole, 7/16" × 0.26" deep.
 
