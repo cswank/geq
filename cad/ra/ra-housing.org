@@ -3,6 +3,11 @@
 Model: =ra_housing.scad= (OpenSCAD, parametric); gear data and shared
 helpers in =../hd17.scad=.
 
+Shop drawings (inches, one page per part, hole tables from a datum):
+=drawings/ra_housing-drawings.pdf=.  Regenerate after changing the model:
+
+  python3 ../drawings.py ra_housing.scad drawings
+
 * Layout
 
 A bolted box of 6061 plate, 110 × 110 × 129 mm.  Z is the RA axis, +Z
@@ -39,6 +44,54 @@ one setup.  Cut the ø48 pocket and face that side first; flip, indicate the
 ø48 pocket to < 0.01 mm TIR in the 4-jaw, then cut the ø22 pocket.  The
 wave generator's Oldham coupling tolerates up to ~0.03 mm of shaft runout
 (catalog table 31), so this is enough.
+
+* Bill of materials
+
+Everything to buy for the RA housing.  The latitude pivot and lock bolts and
+clevis B's screws are in the base order (=../base/base.org=).
+
+** Aluminum (6061-T6 / T6511)
+
+| Stock                         | Cut                          | Makes                                              |
+|-------------------------------+------------------------------+----------------------------------------------------|
+| 1″ × 5″ flat bar, 6″ long     | one 5″ piece                 | Gear plate (4.331 × 4.331, faced to 0.866″)        |
+| 1/2″ × 5″ flat bar, 24″ long  | 2 × 4-1/2″, 2 × 3-1/2″, 1 × 4-1/2″ | Side plates (4.331 × 3.740 × 0.500), end walls (3.331 × 3.740, faced to 0.394″), bottom plate (4.331 × 4.331, faced to 0.472″) |
+| 3-1/4″ round, 2″ long         | —                            | Motor adapter (Ø3.189 × 0.945″); the extra length is for the chuck |
+| 1-3/4″ round, 2″ long         | —                            | Output spacers ×2 (Ø1.496 × 0.197″), one RA, one Dec |
+| 8 mm h6 drill rod or linear shaft, 100 mm | —                | Shaft sleeve (Ø8 × 20 mm)                          |
+
+** Purchased parts
+
+| Part                                                         | Qty |
+|--------------------------------------------------------------+-----|
+| Harmonic Drive CSF-17-100-2UH (ordered)                      |   1 |
+| NEMA 17 stepper, 48 mm body, ~0.45–0.55 Nm, 5 mm × 24 mm shaft |   1 |
+| Rubber grommet for a 5/8″ hole (motor cable, south end wall) |   1 |
+| Harmonic Grease SK-1A (re-grease the gear)                   |   1 |
+| Loctite 242 (screws) and 641 (sleeve onto the motor shaft)   | 1 each |
+
+** Hardware (McMaster search terms)
+
+| Search                                       | Spec                     | Need | Where                                  |
+|----------------------------------------------+--------------------------+------+----------------------------------------|
+| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 5/8″             |    6 | gear flange → gear plate (40 in-lb)    |
+| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 1″               |   10 | gear plate → walls                     |
+| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 3/4″             |   22 | side plates → end walls (12), bottom → walls (10) |
+| Alloy Steel Socket Head Screw, class 12.9    | M4 × 0.7 × 25 mm         |    6 | motor adapter → gear flange (4.5 N·m)  |
+| Alloy Steel Socket Head Screw, class 12.9    | M3 × 0.5 × 12 mm         |    4 | motor → motor adapter                  |
+| Alloy Steel Socket Head Screw, class 12.9    | M5 × 0.8 × 20 mm         |    6 | Dec base plate → RA output, through the spacer (10.8 N·m); also in the Dec notes, order once |
+| Dowel Pin, alloy steel                       | 10 mm × 20 mm            |    1 | Dec base plate → RA output center bore; also in the Dec notes |
+
+** Tools
+
+| Tool                         | For                                                     |
+|------------------------------+---------------------------------------------------------|
+| #8-32 tap, #29 drill         | all the #8 tapped holes (gear plate underside, wall edges) |
+| #16 drill (0.177″)           | #8 and M4 clearance holes                               |
+| 5/16″ counterbore (or end mill) | #8 SHCS heads, 0.177″ deep                           |
+| 7/32″, 13/32″, 5/8″ drills   | clevis B holes, spacer center, cable hole               |
+| 5 mm reamer                  | shaft sleeve bore                                       |
+| Boring bar                   | gear bore (2.480–2.481″) and the adapter's pockets      |
 
 * Critical fits
 
