@@ -36,6 +36,7 @@
             kicad-small
             freerouting
             python3
+            librsvg      # rsvg-convert, for cad/drawings.py PDFs
             ];
           shellHook = ''
             export PICO_SDK_PATH="${pico-sdk140}/lib/pico-sdk"

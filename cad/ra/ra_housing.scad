@@ -137,6 +137,96 @@ module sleeve() {
     }
 }
 
+// ---------------------------------------------------------------- shop drawings
+//
+// Every machined feature in each part's own coordinates, for ../drawings.py
+// (see the matching section in ../base/base.scad for the views and feature
+// kinds).  Square parts have their datum at a corner; round ones at center.
+// Lengths in notes are mm in braces and print in inches.
+
+function rect(w, h) = [[0, 0], [w, 0], [w, h], [0, h]];
+function circ(d, n = 72) = [for (i = [0:n-1]) [d/2*cos(360*i/n), d/2*sin(360*i/n)]];
+CB8   = "Ø0.177 (#16 drill) thru, cbore Ø5/16 × {4.5} deep for #8 SHCS";
+T832  = "#8-32 tap (#29 drill) × {12} deep";
+
+function drawing() =
+let(h = W/2,
+    cy = h - cheek_t/2,                                // cheek screw line
+    wall_pts = concat([for (x = cheek_xs, s = [-1, 1]) [x, s*cy]], [for (s = [-1, 1], y = end_ys) [s*(h - end_t/2), y]]),
+    ring = function(pcd, a0) [for (i = [0:5]) let(a = a0 + 60*i) [pcd/2*cos(a), pcd/2*sin(a)]],
+    ew = function(south) [str("End wall (", south ? "south: cable and clevis B" : "north", ")"), 1,
+        "1/2″ 6061 plate, faced to 0.394″", [inner_y, end_t, depth], concat([
+        ["front", "outline", rect(inner_y, depth)],
+        ["top", "outline", rect(inner_y, end_t)],
+        for (y = end_ys) ["top", "hole", y + inner_y/2, end_t/2, tap_8_32, str(T832, " (gear plate)")],
+        ["bottom", "outline", rect(inner_y, end_t)],
+        for (y = end_ys) ["bottom", "hole", y + inner_y/2, end_t/2, tap_8_32, str(T832, " (bottom plate)")],
+        ["side", "outline", rect(end_t, depth)],
+        for (z = corner_zs) ["side", "hole", end_t/2, z + depth, tap_8_32, str(T832, ", both ends (side plates)")],
+        ], south ? [
+        ["front", "hole", inner_y/2, 12, 16, "Ø5/8 drill thru (motor cable; fit a grommet)"],
+        for (p = clevis_screws) ["front", "hole", p[0] + inner_y/2, p[1] + depth, clr_10,
+                                 "Ø7/32 drill thru (#10-24 SHCS from inside into clevis B)"],
+        ["*", "note", "Clevis B (base drawings) bolts to the outside face; screws go in from inside the housing."],
+        ] : [])])
+[
+  ["Gear plate", 1, "1″ 6061 plate, faced to 0.866″", [W, W, gear_t], [
+    ["top", "outline", rect(W, W)],
+    ["top", "hole", h, h, hd_body_d, "Ø{63.000}–{63.030} bore thru (63 H7: the gear's case fit)"],
+    for (p = wall_pts) ["top", "hole", p[0] + h, p[1] + h, clr_8, str(CB8, " (into the walls)")],
+    ["bottom", "outline", rect(W, W)],
+    for (p = ring(hd_pcd, flange_thru_a0)) ["bottom", "hole", p[0] + h, h - p[1], tap_8_32,
+                                            str(T832, " (gear flange screws, on a Ø{", hd_pcd, "} circle)")],
+    ["*", "note", "Bore the Ø{63} H7 bore and face the underside in the same setup: the gear needs the bore square to that face within {0.015}."],
+    ["*", "note", "Face 1″ plate down to {22}; the gear's body must stand proud of the top by about {2}."],
+  ]],
+  ["Side plate (cheek)", 2, "1/2″ 6061 plate", [W, cheek_t, depth], [
+    ["front", "outline", rect(W, depth)],
+    ["front", "hole", h, pivot_z + depth, tap_38_16, "3/8-16 tap (5/16 drill) thru (latitude pivot shoulder bolt)"],
+    ["front", "hole", lock_xz[0] + h, lock_xz[1] + depth, tap_38_16, "3/8-16 tap (5/16 drill) thru (latitude lock bolt)"],
+    for (x = [-1, 1], z = corner_zs) ["front", "hole", x*(h - end_t/2) + h, z + depth, clr_8,
+                                       str(CB8, " from the outside face (into the end walls)")],
+    ["top", "outline", rect(W, cheek_t)],
+    for (x = cheek_xs) ["top", "hole", x + h, cheek_t/2, tap_8_32, str(T832, " (gear plate)")],
+    ["bottom", "outline", rect(W, cheek_t)],
+    for (x = cheek_xs) ["bottom", "hole", x + h, cheek_t/2, tap_8_32, str(T832, " (bottom plate)")],
+    ["*", "note", "Make a mirrored pair: the lock hole is toward the north (+X) end on both, so counterbore one plate from this face and the other from the opposite face."],
+  ]],
+  ew(false),
+  ew(true),
+  ["Bottom plate", 1, "1/2″ 6061 plate", [W, W, bottom_t], [
+    ["bottom", "outline", rect(W, W)],
+    for (p = wall_pts) ["bottom", "hole", p[0] + h, h - p[1], clr_8, str(CB8, " from the bottom (into the walls)")],
+  ]],
+  ["Motor adapter (datum at center)", 1, "3-1/4″ 6061 round, 1-1/4″ long", [pilot_disk_d, pilot_disk_d, adapter_t], [
+    ["top", "outline", circ(pilot_disk_d)],
+    ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot)")],
+    ["top", "hole", 0, 0, 16, "Ø5/8 drill thru (shaft and sleeve)"],
+    for (p = ring(hd_pcd, flange_thru_a0)) ["top", "hole", p[0], p[1], 7.5, "Ø{7.5} × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
+    for (p = ring(hd_pcd, flange_tapped_a0)) ["top", "hole", p[0], p[1], 4.5, "Ø0.177 (#16 drill) thru, M4 into the gear flange"],
+    for (u = [-1, 1], v = [-1, 1]) ["top", "hole", u*nema_holes/2, v*nema_holes/2, 3.4,
+        str("Ø0.136 (#29 drill) thru, cbore Ø{6} × {", m3_cbore, "} deep in the pocket floor (M3 into the motor)")],
+    ["bottom", "outline", circ(pilot_disk_d)],
+    ["bottom", "hole", 0, 0, nema_boss, "Ø{22.000}–{22.021} pocket × {2.5} deep (22 H7: the NEMA 17 boss)"],
+    for (p = ring(hd_pcd, flange_tapped_a0)) ["bottom", "hole", p[0], -p[1], 7.5, "cbore Ø{7.5} × {4.5} deep for the M4 heads"],
+    ["*", "note", "Lathe: face, turn the OD, and bore the Ø{48} pocket in one setup.  Flip, indicate the Ø{48} pocket to under {0.01} TIR, face to length, cut the Ø{22} pocket."],
+    ["*", "note", "The six Ø{7.5} pockets and six M4 holes alternate on the same Ø{71} circle, 30° apart."],
+  ]],
+  ["Shaft sleeve (datum at center)", 1, "8 mm h6 drill rod or linear shaft", [hd_wg_bore, hd_wg_bore, sleeve_len], [
+    ["top", "outline", circ(hd_wg_bore)],
+    ["top", "hole", 0, 0, 5, str("5 mm H7 ream thru (5 mm reamer, 0.1969″–0.1973″; fits the motor shaft), {", sleeve_len, "} long")],
+    ["*", "note", "Drill and ream in one setup so the bore runs true to the OD.  Loctite 641 onto the motor shaft."],
+  ]],
+  ["Output spacer (datum at center)", 2, "1-3/4″ 6061 round", [hd_out_face_d, hd_out_face_d, spacer_t], [
+    ["top", "outline", circ(hd_out_face_d)],
+    ["top", "hole", 0, 0, hd_out_pilot + 0.2, "Ø{10.2} thru, 13/32 drill (locating dowel passes through)"],
+    for (p = ring(hd_out_pcd, 0)) ["top", "hole", p[0], p[1], 5.5, str("Ø7/32 drill thru (M5 into the gear output, Ø{", hd_out_pcd, "} circle)")],
+    ["*", "note", "One under the RA output (Dec base plate), one under the Dec output (saddle).  Faces parallel within {0.01}."],
+  ]],
+];
+
+if (part == "drawing") echo(drawing = drawing());
+
 // ---------------------------------------------------------------- assembly
 
 module assembly(x = 0) {

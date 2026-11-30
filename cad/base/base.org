@@ -3,6 +3,14 @@
 Model: =base.scad= (OpenSCAD, parametric; pulls in =../ra/ra_housing.scad=).
 Render a latitude with =-D lat=55=.
 
+Shop drawings (one page per part, hole tables from a datum corner for the
+DRO): =drawings/base-drawings.pdf=.  Regenerate after changing the model:
+
+  python3 ../drawings.py base.scad drawings
+
+The drawings come from =drawing()= in =base.scad=, which lists every
+machined feature in each part's own coordinates.
+
 * Layout
 
 - Two 3/4" uprights on a 3/4" base plate hold the RA housing on 1/2"

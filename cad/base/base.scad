@@ -121,11 +121,15 @@ module base_plate() {
     }
 }
 
+// Latitude lock slot in the uprights: [radius, start angle, end angle] about
+// the pivot, covering lat_min..lat_max plus 3° each way.
+function lock_slot() =
+    let(angs = [for (l = [lat_min, lat_max]) let(p = tilt(lock, l)) atan2(p[1], p[0])])
+    [norm(lock), min(angs) - 3, max(angs) + 3];
+
 module upright(s = 1) {
     y0 = s > 0 ? up_y0 : -up_y0 - up_t;
-    lock_r = norm(lock);
-    angs   = [for (l = [lat_min, lat_max]) let(p = tilt(lock, l)) atan2(p[1], p[0])];
-    a0 = min(angs) - 3;  a1 = max(angs) + 3;
+    lock_r = lock_slot()[0];  a0 = lock_slot()[1];  a1 = lock_slot()[2];
     n  = 12;
     difference() {
         translate([up_x[0], y0, 0]) cube([up_x[1] - up_x[0], up_t, up_h]);
@@ -209,6 +213,109 @@ module adapter() {
 
 module az_pin() { color("silver") translate([az_pin_x, 0, -base_t - 16]) cylinder(d = az_pin_d, h = az_pin_l); }
 module pivot_pin() { color("silver") translate([az_x, 0, -base_t - 8]) cylinder(d = 12.7, h = 25.4); }
+
+// ---------------------------------------------------------------- shop drawings
+//
+// Every machined feature in each part's own coordinates, for drawings.py
+// (openscad -D 'part="drawing"' echoes it).  Rectangular parts have their
+// datum at a corner; the adapter's is its center.  Views:
+//   top     u = x, v = y   (looking down -Z)
+//   bottom  u = x, v = Y-y (the part flipped over its X axis)
+//   front   u = x, v = z   (looking at the y = 0 face)
+//   side    u = y, v = z   (looking at the x = 0 face)
+// Coordinates are mm; drawings.py prints inches.  In notes, lengths in mm go
+// in braces, e.g. "× {15} deep", and are printed in inches.
+// Features: [view, "hole", u, v, dia, note]
+//           [view, "arc", cu, cv, r, a0, a1, width, note]
+//           [view, "rect", u0, v0, u1, v1, note]
+//           [view, "outline", [[u, v], ...]]
+
+function rect(w, h) = [[0, 0], [w, 0], [w, h], [0, h]];
+CB14  = "Ø17/64 drill thru, cbore Ø7/16 × {6.6} deep for 1/4 SHCS";
+T1420 = function(d) str("1/4-20 tap (#7 drill) × {", d, "} deep");
+T1024 = function(d) str("#10-24 tap (#25 drill) × {", d, "} deep");
+
+function drawing() =
+let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
+    flip = function(y) bw - (y + base_w2),         // base plate bottom view
+    ls = lock_slot(),
+    ca_h = A[1] + 20, ca_x = A[0] - 15,
+    cb_pin = -b_local[0] - ra_w2)
+[
+  ["Base plate", 1, "3/4″ × 6″ 6061-T6511 flat bar, 12″ long", [bl, bw, base_t], [
+    ["top", "outline", rect(bl, bw)],
+    ["top", "hole", az_x - bx, base_w2, 12.7, "Ø1/2 ream thru (azimuth pivot dowel, slip fit)"],
+    for (s = [-1, 1]) ["top", "arc", az_x - bx, base_w2, hold_r, s*hold_a - az_sweep, s*hold_a + az_sweep, 8.4,
+                       "{8.4} wide slot thru (11/32 end mill), azimuth lock 5/16 SHCS"],
+    ["top", "rect", az_pin_x - 6 - bx, base_w2 - 13, az_pin_x + 6 - bx, base_w2 + 13, "{12} × {26} pocket thru, azimuth pin clearance"],
+    ["bottom", "outline", rect(bl, bw)],
+    for (s = [-1, 1], x = up_screw_x) ["bottom", "hole", x - bx, flip(s*(up_y0 + up_t/2)), 6.7, str(CB14, " (uprights)")],
+    for (x = [-8, 8], y = [-21.7, 21.7]) ["bottom", "hole", A[0] + x - bx, flip(y), 6.7, str(CB14, " (clevis A)")],
+    for (y = [-19, 19]) ["bottom", "hole", az_pin_x - bx, flip(y), 6.7, str(CB14, " (azimuth block)")],
+    for (p = hanger_holes()) ["bottom", "hole", p[0] - bx, flip(p[1]), 2.26, "#4-40 tap (#43 drill) × {10} deep (enclosure hangers)"],
+  ]],
+  ["Upright", 2, "3/4″ × 6″ 6061-T6511 flat bar, 5″ long each", [up_x[1] - up_x[0], up_t, up_h], [
+    ["front", "outline", rect(up_x[1] - up_x[0], up_h)],
+    ["front", "hole", -up_x[0], pivot_h, 12.7, "Ø1/2 ream thru (latitude pivot shoulder bolt)"],
+    ["front", "arc", -up_x[0], pivot_h, ls[0], ls[1], ls[2], 10.3, "{10.3} wide slot thru (13/32 end mill), latitude lock 3/8 SHCS"],
+    ["bottom", "outline", rect(up_x[1] - up_x[0], up_t)],
+    for (x = up_screw_x) ["bottom", "hole", x - up_x[0], up_t/2, tap_14_20, T1420(15)],
+  ]],
+  ["Clevis A (latitude screw, base end)", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [30, 2*clev_w2, ca_h], [
+    ["side", "outline", [[0, 0], [2*clev_w2, 0], [2*clev_w2, ca_h], [clev_w2 + slot_w2, ca_h], [clev_w2 + slot_w2, A[1] - 18],
+                         [clev_w2 - slot_w2, A[1] - 18], [clev_w2 - slot_w2, ca_h], [0, ca_h]]],
+    ["side", "rect", clev_w2 - slot_w2, A[1] - 18, clev_w2 + slot_w2, ca_h,
+     str("slot {", 2*slot_w2, "} wide × {", ca_h - (A[1] - 18), "} deep from the top, thru")],
+    ["front", "outline", rect(30, ca_h)],
+    ["front", "hole", 15, A[1], pin_d, "Ø1/4 ream thru both cheeks (shoulder bolt pins)"],
+    ["bottom", "outline", rect(30, 2*clev_w2)],
+    for (x = [-8, 8], y = [-21.7, 21.7]) ["bottom", "hole", 15 + x, clev_w2 - y, tap_14_20, T1420(15)],
+  ]],
+  ["Swivel block A", 1, "1″ square 6061-T6511 bar", [24, 30, 24], [
+    ["top", "outline", rect(24, 30)],
+    ["top", "hole", 12, 15, 10, "Ø25/64 drill thru (latitude screw passes clear)"],
+    ["front", "outline", rect(24, 24)],
+    ["front", "hole", 12, 12, tap_10_24, str(T1024(9), ", both {24} × {24} faces; stop short of the Ø25/64 hole")],
+  ]],
+  ["Clevis B (latitude screw, RA end)", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [40, 2*clev_w2, 40], [
+    ["top", "outline", [[0, 0], [40, 0], [40, clev_w2 - slot_w2], [10, clev_w2 - slot_w2], [10, clev_w2 + slot_w2],
+                        [40, clev_w2 + slot_w2], [40, 2*clev_w2], [0, 2*clev_w2]]],
+    ["top", "rect", 10, clev_w2 - slot_w2, 40, clev_w2 + slot_w2, str("slot {", 2*slot_w2, "} wide × {30} deep from the open end, thru")],
+    ["front", "outline", rect(40, 40)],
+    ["front", "hole", cb_pin, 20, pin_d, "Ø1/4 ream thru both cheeks (shoulder bolt pins)"],
+    ["side", "outline", rect(2*clev_w2, 40)],
+    for (p = ra_clevis_screws()) ["side", "hole", p[0] + clev_w2, p[1] - (ra_pz - 20), tap_10_24,
+                                  str(T1024(18), " (from the RA end wall)")],
+  ]],
+  ["Nut block B", 1, "1″ square 6061-T6511 bar", [20, 30, 20], [
+    ["top", "outline", rect(20, 30)],
+    ["top", "hole", 10, 15, tap_38_16, "3/8-16 tap (5/16 drill) thru (latitude screw)"],
+    ["front", "outline", rect(20, 20)],
+    ["front", "hole", 10, 10, tap_10_24, str(T1024(9), ", both {20} × {20} faces; stop short of the threaded hole")],
+  ]],
+  ["Azimuth block", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [20, 50, 30], [
+    ["side", "outline", [[0, 0], [12, 0], [12, 24], [38, 24], [38, 0], [50, 0], [50, 30], [0, 30]]],
+    ["side", "rect", 12, 0, 38, 24, "slot {26} wide × {24} tall from the bottom, thru (pin clearance)"],
+    ["front", "outline", rect(20, 30)],
+    ["front", "hole", 10, 16, tap_14_20, "1/4-20 tap (#7 drill) thru both posts (azimuth thumb screws)"],
+    ["bottom", "outline", rect(20, 50)],
+    for (y = [-19, 19]) ["bottom", "hole", 10, 25 - y, tap_14_20, T1420(10)],
+  ]],
+  ["Tripod adapter (datum at center)", 1, "1″ × 8″ 6061-T6511 flat bar, 8″ long", [adapter_af, adapter_af, adapter_t], [
+    ["top", "outline", [for (i = [0:7]) let(a = 22.5 + 45*i, r = adapter_af/2/cos(22.5)) [r*cos(a), r*sin(a)]]],
+    ["top", "hole", 0, 0, 12.7, "Ø1/2 ream × {8} deep (press in the 1/2 × 1 azimuth pivot dowel)"],
+    ["top", "hole", az_pin_x - az_x, 0, az_pin_d, "Ø3/8 ream × {16} deep (press in the 3/8 × 2-1/4 dowel)"],
+    for (s = [-1, 1]) ["top", "hole", hold_r*cos(s*hold_a), hold_r*sin(s*hold_a), tap_516_18,
+                       "5/16-18 tap (F drill) × {15} deep (azimuth locks)"],
+    for (i = [0:2]) let(a = tripod_a0 + 120*i)
+        ["top", "hole", tripod_pcd/2*cos(a), tripod_pcd/2*sin(a), clr_516,
+         "Ø21/64 drill thru, cbore Ø17/32 × {8.5} deep for 5/16 SHCS (tripod head)"],
+    ["bottom", "outline", [for (i = [0:7]) let(a = 22.5 + 45*i, r = adapter_af/2/cos(22.5)) [r*cos(a), r*sin(a)]]],
+    ["bottom", "hole", 0, 0, tap_12_13, "1/2-13 tap (27/64 drill) × {15} deep (Meade tension rod)"],
+  ]],
+];
+
+if (part == "drawing") echo(drawing = drawing());
 
 // ---------------------------------------------------------------- assembly
 
