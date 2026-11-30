@@ -14,7 +14,7 @@
 //
 // Render one part:   openscad -D 'part="upright"' -o upright.stl base.scad
 // Show a latitude:   openscad -D 'lat=55' -o view.png base.scad
-// Parts: assembly, base_plate, upright, clevis_a, swivel_a, clevis_b, nut_b,
+// Parts: assembly, exploded, xray, base_plate, upright, clevis_a, swivel_a, clevis_b, nut_b,
 //        az_block, adapter
 
 part = "assembly";
@@ -253,6 +253,10 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     for (x = [-8, 8], y = [-21.7, 21.7]) ["bottom", "hole", A[0] + x - bx, flip(y), 6.7, str(CB14, " (clevis A)")],
     for (y = [-19, 19]) ["bottom", "hole", az_pin_x - bx, flip(y), 6.7, str(CB14, " (azimuth block)")],
     for (p = hanger_holes()) ["bottom", "hole", p[0] - bx, flip(p[1]), 2.26, "#4-40 tap (#43 drill) × {10} deep (enclosure hangers)"],
+    ["*", "note", "1. Cut a 12″ length. Square the edges and ends to 11.181 × 5.850; the 3/4″ faces need no machining (skim them only if they are marked up)."],
+    ["*", "note", "2. Bottom face up, datum at its lower-left: spot, drill 17/64 and counterbore D, E and F; drill and tap G."],
+    ["*", "note", "3. Flip top face up (datum moves to the new lower-left): spot, drill 31/64 and ream A; mill the C pocket."],
+    ["*", "note", "4. Arc slots B on the rotary table: center A on the table, bolt down through D3 and D6 into two opposite T-slots, sweep the long edge square to the table's zero, then cut B1 (−43° to −27°) and B2 (+27° to +43°) at 2.756″ radius with an 11/32 end mill in light passes."],
   ]],
   ["Upright", 2, "3/4″ × 6″ 6061-T6511 flat bar, 5″ long each", [up_x[1] - up_x[0], up_t, up_h], [
     ["front", "outline", rect(up_x[1] - up_x[0], up_h)],
@@ -260,6 +264,10 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["front", "arc", -up_x[0], pivot_h, ls[0], ls[1], ls[2], 10.3, "{10.3} wide slot thru (13/32 end mill), latitude lock 3/8 SHCS"],
     ["bottom", "outline", rect(up_x[1] - up_x[0], up_t)],
     for (x = up_screw_x) ["bottom", "hole", x - up_x[0], up_t/2, tap_14_20, T1420(15)],
+    ["*", "note", "1. Cut two 5″ lengths and square both to 4.724 × 4.567; leave the 3/4″ faces alone (the pivot clamps on this thickness)."],
+    ["*", "note", "2. Clamp the two uprights together, edges flush, and drill 31/64 then ream A through both at once, so the pivots line up."],
+    ["*", "note", "3. Arc slot B on the rotary table, one upright at a time: center A on the table, then cut from −23° to +13° at 1.392″ radius with a 13/32 end mill."],
+    ["*", "note", "4. Stand each upright on its top edge in the vise and drill and tap C1–C3 into the bottom edge."],
   ]],
   ["Clevis A (latitude screw, base end)", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [30, 2*clev_w2, ca_h], [
     ["side", "outline", [[0, 0], [2*clev_w2, 0], [2*clev_w2, ca_h], [clev_w2 + slot_w2, ca_h], [clev_w2 + slot_w2, A[1] - 18],
@@ -270,12 +278,19 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["front", "hole", 15, A[1], pin_d, "Ø1/4 ream thru both cheeks (shoulder bolt pins)"],
     ["bottom", "outline", rect(30, 2*clev_w2)],
     for (x = [-8, 8], y = [-21.7, 21.7]) ["bottom", "hole", 15 + x, clev_w2 - y, tap_14_20, T1420(15)],
+    ["*", "note", "1. Square a block to 1.181 × 2.181 × 3.296."],
+    ["*", "note", "2. Mill the slot from the top end with an end mill no wider than the slot, in several depth passes."],
+    ["*", "note", "3. Drill and ream A straight through both cheeks in one pass, so the pin holes line up."],
+    ["*", "note", "4. Bottom up: drill and tap B1–B4."],
   ]],
   ["Swivel block A", 1, "1″ square 6061-T6511 bar", [24, 30, 24], [
     ["top", "outline", rect(24, 30)],
     ["top", "hole", 12, 15, 10, "Ø25/64 drill thru (latitude screw passes clear)"],
     ["front", "outline", rect(24, 24)],
     ["front", "hole", 12, 12, tap_10_24, str(T1024(9), ", both {24} × {24} faces; stop short of the Ø25/64 hole")],
+    ["*", "note", "1. Square a block to 0.945 × 1.181 × 0.945."],
+    ["*", "note", "2. Drill 25/64 through the top."],
+    ["*", "note", "3. Drill and tap the side holes {9} deep from each 0.945″ face; set the quill stop so the drill can't reach the 25/64 hole."],
   ]],
   ["Clevis B (latitude screw, RA end)", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [40, 2*clev_w2, 40], [
     ["top", "outline", [[0, 0], [40, 0], [40, clev_w2 - slot_w2], [10, clev_w2 - slot_w2], [10, clev_w2 + slot_w2],
@@ -286,12 +301,19 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["side", "outline", rect(2*clev_w2, 40)],
     for (p = ra_clevis_screws()) ["side", "hole", p[0] + clev_w2, p[1] - (ra_pz - 20), tap_10_24,
                                   str(T1024(18), " (from the RA end wall)")],
+    ["*", "note", "1. Square a block to 1.575 × 2.181 × 1.575."],
+    ["*", "note", "2. Mill the slot in from the open end, {30} deep, in several passes."],
+    ["*", "note", "3. Drill and ream B straight through both cheeks in one pass."],
+    ["*", "note", "4. Back face up: drill and tap C1–C4 into it. Check them against the RA end wall's holes before assembly."],
   ]],
   ["Nut block B", 1, "1″ square 6061-T6511 bar", [20, 30, 20], [
     ["top", "outline", rect(20, 30)],
     ["top", "hole", 10, 15, tap_38_16, "3/8-16 tap (5/16 drill) thru (latitude screw)"],
     ["front", "outline", rect(20, 20)],
     ["front", "hole", 10, 10, tap_10_24, str(T1024(9), ", both {20} × {20} faces; stop short of the threaded hole")],
+    ["*", "note", "1. Square a block to 0.787 × 1.181 × 0.787."],
+    ["*", "note", "2. Drill 5/16 through the top and tap 3/8-16, keeping the tap square (start it in the mill)."],
+    ["*", "note", "3. Drill and tap the side holes {9} deep from each face, stopping short of the threaded hole."],
   ]],
   ["Azimuth block", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [20, 50, 30], [
     ["side", "outline", [[0, 0], [12, 0], [12, 24], [38, 24], [38, 0], [50, 0], [50, 30], [0, 30]]],
@@ -300,6 +322,10 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["front", "hole", 10, 16, tap_14_20, "1/4-20 tap (#7 drill) thru both posts (azimuth thumb screws)"],
     ["bottom", "outline", rect(20, 50)],
     for (y = [-19, 19]) ["bottom", "hole", 10, 25 - y, tap_14_20, T1420(10)],
+    ["*", "note", "1. Square a block to 0.787 × 1.969 × 1.181."],
+    ["*", "note", "2. Mill the slot up from the bottom."],
+    ["*", "note", "3. Drill #7 straight through both posts in one pass and tap 1/4-20 through both, so the thumb screws line up."],
+    ["*", "note", "4. Bottom up: drill and tap the two mounting holes in the posts."],
   ]],
   ["Tripod adapter (datum at center)", 1, "1″ × 8″ 6061-T6511 flat bar, 8″ long", [adapter_af, adapter_af, adapter_t], [
     ["top", "outline", [for (i = [0:7]) let(a = 22.5 + 45*i, r = adapter_af/2/cos(22.5)) [r*cos(a), r*sin(a)]]],
@@ -312,6 +338,11 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
          "Ø21/64 drill thru, cbore Ø17/32 × {8.5} deep for 5/16 SHCS (tripod head)"],
     ["bottom", "outline", [for (i = [0:7]) let(a = 22.5 + 45*i, r = adapter_af/2/cos(22.5)) [r*cos(a), r*sin(a)]]],
     ["bottom", "hole", 0, 0, tap_12_13, "1/2-13 tap (27/64 drill) × {15} deep (Meade tension rod)"],
+    ["*", "note", "1. Square the 8″ piece to 7.874 × 7.874. Mark the center (the datum) on both faces."],
+    ["*", "note", "2. Top up, datum at center: drill 31/64 and ream A {8} deep, and drill 23/64 and ream B {16} deep."],
+    ["*", "note", "3. Bolt circles C and D on the rotary table: center A on the table, move out by each radius, index the angles. If the part is too big to clamp, use the X/Y positions in the table instead."],
+    ["*", "note", "4. Octagon: hold the part at 45° in the vise (a 45° angle block or a square against the jaw) and mill each corner until the flat measures 3.937″ from the center (7.874″ across opposite flats)."],
+    ["*", "note", "5. Bottom up: drill 27/64 {15} deep and tap 1/2-13; there is only about 0.09″ of metal between this hole and A, so stop at depth."],
   ]],
 ];
 
@@ -319,17 +350,54 @@ if (part == "drawing") echo(drawing = drawing());
 
 // ---------------------------------------------------------------- assembly
 
-module assembly(l = lat) {
-    color("lightsteelblue") base_plate();
-    color("silver") { upright(1); upright(-1); }
-    color("tan") { clevis_a(); swivel_a(l); az_block(); }
-    color("dimgray") adapter();
-    az_pin();
-    pivot_pin();
-    rod(l);
-    place_ra(l) {
+// Latitude pivot and lock bolts (bought parts, for the views): a 1/2" x 3/4"
+// shoulder bolt through each upright into the RA cheek, and a 3/8-16 SHCS
+// through each arc slot.  `out` pushes them outward for the exploded view.
+module along_y_between(y0, y1, d) translate([0, min(y0, y1), 0]) rotate([-90, 0, 0]) cylinder(d = d, h = abs(y1 - y0));
+
+module latitude_bolts(l = lat, out = 0) {
+    lp = tilt(lock, l);
+    color("dimgray") for (s = [-1, 1]) {
+        yo = s*(up_y0 + up_t) + s*out;              // upright outer face
+        yi = s*up_y0 + s*out;                       // upright inner face
+        translate([0, 0, pivot_h]) {
+            along_y_between(yo, yo + s*7.9, 19.05);           // head
+            along_y_between(yi, yo, 12.7);                    // shoulder
+            along_y_between(yi - s*15.9, yi, 9.5);            // 3/8-16 thread into the cheek
+        }
+        translate([lp[0], 0, pivot_h + lp[1]]) {
+            along_y_between(yo + s*1.6, yo + s*11.1, 14.3);   // SHCS head
+            along_y_between(yo, yo + s*1.6, 20.6);            // washer
+            along_y_between(yi - s*12, yo, 9.5);              // shank
+        }
+    }
+}
+
+// x > 0 pulls the parts apart: adapter and base down, uprights out, the
+// latitude screw and its blocks south, the RA housing up.
+module assembly(l = lat, x = 0) {
+    color("lightsteelblue") translate([0, 0, -x]) base_plate();
+    color("silver") { translate([0, x, 0]) upright(1); translate([0, -x, 0]) upright(-1); }
+    color("tan") translate([0, 0, x/3]) az_block();
+    translate([0, 0, -2*x]) { color("dimgray") adapter(); az_pin(); pivot_pin(); }
+    translate([-x, 0, 0]) { color("tan") { clevis_a(); swivel_a(l); } rod(l); }
+    latitude_bolts(l, 2*x);
+    translate([0, 0, 1.5*x]) place_ra(l) {
         ra_housing();
         color("tan") { clevis_b(); nut_b(l); }
+    }
+}
+
+// See-through: the base, uprights, adapter, blocks and clevises ghosted; the
+// pins, latitude screw and bolts solid, and the RA housing in its own x-ray.
+module xray(l = lat) {
+    %base_plate(); %upright(1); %upright(-1); %adapter(); %az_block();
+    %clevis_a(); %swivel_a(l);
+    az_pin(); pivot_pin(); rod(l);
+    latitude_bolts(l);
+    place_ra(l) {
+        ra_housing_xray();
+        %clevis_b(); %nut_b(l);
     }
 }
 
@@ -338,6 +406,8 @@ echo(str("strut length: ", strut_len(lat_min), " mm at ", lat_min, "°, ",
          (strut_len(lat_min) - strut_len(lat_max))/(lat_max - lat_min), " mm/°)"));
 
 if (part == "assembly")   assembly();
+if (part == "exploded")   assembly(lat, 45);
+if (part == "xray")       xray();
 if (part == "base_plate") base_plate();
 if (part == "upright")    upright(1);
 if (part == "clevis_a")   clevis_a();

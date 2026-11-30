@@ -3,7 +3,7 @@
 <line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Upright</text>
 <text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 2   ·   Stock: 3/4″ × 6″ 6061-T6511 flat bar, 5″ long each   ·   Finished 4.724 × 0.750 × 4.567 in</text>
-<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   2/8</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   sheet 2</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:2 · break all edges</text>
 <polygon points="24.000,88.000 84.000,88.000 84.000,30.000 24.000,30.000" fill="none" stroke="black" stroke-width="0.45"/>
 <circle cx="56.500" cy="45.000" r="3.175" fill="none" stroke="black" stroke-width="0.3"/>
@@ -98,4 +98,16 @@
 <text x="198.000" y="79.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
 <text x="216.000" y="79.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4.1339</text>
 <text x="238.000" y="79.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.3750</text>
+<text x="176.000" y="86.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="176.000" y="90.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Cut two 5″ lengths and square both to 4.724 × 4.567;</text>
+<text x="180.000" y="93.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">leave the 3/4″ faces alone (the pivot clamps on this</text>
+<text x="180.000" y="96.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">thickness).</text>
+<text x="176.000" y="100.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Clamp the two uprights together, edges flush, and</text>
+<text x="180.000" y="103.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">drill 31/64 then ream A through both at once, so the</text>
+<text x="180.000" y="106.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">pivots line up.</text>
+<text x="176.000" y="110.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Arc slot B on the rotary table, one upright at a</text>
+<text x="180.000" y="113.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">time: center A on the table, then cut from −23° to +13°</text>
+<text x="180.000" y="116.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">at 1.392″ radius with a 13/32 end mill.</text>
+<text x="176.000" y="120.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Stand each upright on its top edge in the vise and</text>
+<text x="180.000" y="123.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">drill and tap C1–C3 into the bottom edge.</text>
 </svg>

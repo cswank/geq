@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
+<text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">How to use these drawings</text>
+<text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">7 parts · dimensions in inches · shop practice for a manual mill and lathe</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — dec housing</text>
+<text x="8.000" y="32.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">The datum (0,0)</text>
+<text x="8.000" y="36.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Every position in a hole table is measured from one reference point, the datum, marked ⊕ on</text>
+<text x="8.000" y="39.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">each view: a corner for square parts, the center for round ones. X is to the right and Y is</text>
+<text x="8.000" y="42.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">up as the view is drawn. Because every hole comes from the same point, small errors don't</text>
+<text x="8.000" y="46.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">add up from hole to hole. Before you drill, mark the datum corner on the part with a marker,</text>
+<text x="8.000" y="49.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">on both faces if it will be flipped.</text>
+<text x="8.000" y="56.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">The views</text>
+<text x="8.000" y="60.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">TOP / OUTER is the face you see with the part as drawn. BOTTOM is the part flipped over its</text>
+<text x="8.000" y="63.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">long edge, like turning a page: the datum moves to the corner that is now lower-left. INNER</text>
+<text x="8.000" y="66.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">is the part turned around left to right. Each view's table uses its own datum corner.</text>
+<text x="8.000" y="73.200" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Square the stock first</text>
+<text x="8.000" y="77.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">The datum edges must be straight and square. Face the top. Put that face against the fixed</text>
+<text x="8.000" y="80.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">jaw, with a round bar between the part and the movable jaw, and mill the second side. Second</text>
+<text x="8.000" y="84.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">side down on parallels, first face against the fixed jaw again: mill the third side. Then</text>
+<text x="8.000" y="87.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the fourth. Ends last, with the part standing on end against a square or indicated in. Tap</text>
+<text x="8.000" y="90.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the part down onto the parallels with a soft mallet until they won't wiggle.</text>
+<text x="8.000" y="97.200" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Finding zero with an edge finder</text>
+<text x="8.000" y="101.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Use a 0.200″ edge finder at 800–1000 rpm. Bring it slowly toward the datum's X edge; when</text>
+<text x="8.000" y="104.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the tip kicks sideways, the spindle center is 0.100″ from the edge. Raise it, move 0.100″</text>
+<text x="8.000" y="108.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">farther toward the part (in the direction you were already moving), and set the X dial</text>
+<text x="8.000" y="111.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">collar to zero. Do the same for Y. Check by coming back to the edge once more.</text>
+<text x="8.000" y="117.800" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Moving with the dials (no DRO)</text>
+<text x="8.000" y="121.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Leadscrews have backlash: the table doesn't move until the slack is taken up. Approach every</text>
+<text x="8.000" y="125.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">position from the same direction you approached zero from; if you overshoot, back off half a</text>
+<text x="8.000" y="128.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">turn and come in again. Count whole turns and keep a pencil tally (check how far one turn</text>
+<text x="8.000" y="132.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">moves your table, typically 0.100″ or 0.125″). Lock the axis you aren't moving before</text>
+<text x="8.000" y="135.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">drilling.</text>
+<text x="8.000" y="141.800" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Holes</text>
+<text x="8.000" y="145.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Spot or center drill first so the drill doesn't wander. Peck deep holes and clear chips. For</text>
+<text x="8.000" y="149.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">reamed holes, drill 1/64″ under, then ream at low rpm with cutting fluid, and don't stop or</text>
+<text x="8.000" y="152.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">reverse inside the hole. Start taps square: use the mill (power off, turn the chuck by hand)</text>
+<text x="8.000" y="156.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">or a spring tap guide in the spindle. For blind tapped holes, drill about 1/8″ deeper than</text>
+<text x="8.000" y="159.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the thread depth. Spiral-point taps for through holes, spiral-flute for blind ones.</text>
+<text x="8.000" y="165.800" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Counterbores and depths</text>
+<text x="8.000" y="169.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Use a counterbore with a pilot, or an end mill of the head size. Touch the tool on the face,</text>
+<text x="8.000" y="173.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">zero the quill or knee there, then go to the depth listed.</text>
+<text x="8.000" y="179.600" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Bolt circles and arcs on the rotary table</text>
+<text x="8.000" y="183.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Center the table under the spindle (indicate its center bore), then center the part on the</text>
+<text x="8.000" y="187.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">table (indicate its bore or pivot hole). Move out by the radius along one axis only, and</text>
+<text x="8.000" y="190.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">index the angles with the table handwheel. Through holes in the part can bolt it to the</text>
+<text x="8.000" y="193.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">T-slots.</text>
+<text x="143.400" y="32.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Tight fits</text>
+<text x="143.400" y="36.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Bores marked H7 (gear bore, pockets, bearing bores) have only about 0.001″ of tolerance.</text>
+<text x="143.400" y="39.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Leave 0.005″, measure with a bore gauge or telescoping gauge and micrometer, then sneak up</text>
+<text x="143.400" y="42.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">with light finishing passes. Calipers are fine for hole positions, not for these fits.</text>
+<text x="143.400" y="49.200" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Before anodizing</text>
+<text x="143.400" y="53.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Deburr every edge. Mask the H7 bores, the reamed pivot and pin holes and the dowel holes, or</text>
+<text x="143.400" y="56.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">ream them after anodizing: anodize shrinks a bore by up to 0.001″. Run taps back through</text>
+<text x="143.400" y="60.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">threaded holes afterward.</text>
+</svg>

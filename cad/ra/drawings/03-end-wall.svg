@@ -3,7 +3,7 @@
 <line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">End wall (north)</text>
 <text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1/2″ 6061 plate, faced to 0.394″   ·   Finished 3.331 × 0.394 × 3.740 in</text>
-<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — ra housing   3/8</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — ra housing   sheet 3</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:2 · break all edges</text>
 <polygon points="24.000,77.500 66.300,77.500 66.300,72.500 24.000,72.500" fill="none" stroke="black" stroke-width="0.45"/>
 <circle cx="32.650" cy="75.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>

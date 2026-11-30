@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
+<text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Base plate — notes and sequence</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   sheet 1</text>
+<text x="8.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="8.000" y="33.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Cut a 12″ length. Square the edges and ends to 11.181 × 5.850; the 3/4″ faces need no machining (skim them only if</text>
+<text x="12.000" y="36.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">they are marked up).</text>
+<text x="8.000" y="40.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Bottom face up, datum at its lower-left: spot, drill 17/64 and counterbore D, E and F; drill and tap G.</text>
+<text x="8.000" y="44.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Flip top face up (datum moves to the new lower-left): spot, drill 31/64 and ream A; mill the C pocket.</text>
+<text x="8.000" y="47.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Arc slots B on the rotary table: center A on the table, bolt down through D3 and D6 into two opposite T-slots, sweep</text>
+<text x="12.000" y="50.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the long edge square to the table's zero, then cut B1 (−43° to −27°) and B2 (+27° to +43°) at 2.756″ radius with an</text>
+<text x="12.000" y="54.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">11/32 end mill in light passes.</text>
+</svg>

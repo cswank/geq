@@ -3,7 +3,7 @@
 <line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Swivel block A</text>
 <text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1″ square 6061-T6511 bar   ·   Finished 0.945 × 1.181 × 0.945 in</text>
-<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   4/8</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   sheet 4</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:1 · break all edges</text>
 <polygon points="24.000,60.000 48.000,60.000 48.000,30.000 24.000,30.000" fill="none" stroke="black" stroke-width="0.45"/>
 <circle cx="36.000" cy="45.000" r="5.000" fill="none" stroke="black" stroke-width="0.3"/>
@@ -63,4 +63,10 @@
 <text x="198.000" y="52.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
 <text x="216.000" y="52.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.4724</text>
 <text x="238.000" y="52.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.4724</text>
+<text x="176.000" y="60.100" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="176.000" y="63.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square a block to 0.945 × 1.181 × 0.945.</text>
+<text x="176.000" y="67.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Drill 25/64 through the top.</text>
+<text x="176.000" y="70.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Drill and tap the side holes 0.354″ deep from each</text>
+<text x="180.000" y="74.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.945″ face; set the quill stop so the drill can't reach</text>
+<text x="180.000" y="77.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the 25/64 hole.</text>
 </svg>

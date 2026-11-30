@@ -161,7 +161,7 @@ def layout(views, scale):
     return placed if y - gap <= y1 else None
 
 
-def draw_part(part, path, page, pages, title):
+def draw_part(part, path, page, title):
     name, qty, stock, size, feats = part
     by_view = OrderedDict((v, [f for f in feats if f[0] == v]) for v in VIEW_ORDER if any(f[0] == v for f in feats))
     views = [(v, view_extent(fs)) for v, fs in by_view.items()]
@@ -190,12 +190,8 @@ def draw_part(part, path, page, pages, title):
             ids[id(f)] = f"{letter}{i + 1}" if len(fs) > 1 else letter
 
     svg = Svg()
-    # title block
-    svg.line(8, 22, PAGE_W - 8, 22, w=0.4)
-    svg.text(8, 10, name, size=5, weight="bold")
-    svg.text(8, 17, f"Qty {qty}   ·   Stock: {stock}   ·   Finished {inch(size[0], 3)} × {inch(size[1], 3)} × "
-             f"{inch(size[2], 3)} in", size=3)
-    svg.text(PAGE_W - 8, 10, f"GEQ mount — {title}   {page}/{pages}", size=3, anchor="end")
+    header(svg, name, f"Qty {qty}   ·   Stock: {stock}   ·   Finished {inch(size[0], 3)} × {inch(size[1], 3)} × "
+           f"{inch(size[2], 3)} in", title, page)
     svg.text(PAGE_W - 8, 17, f"inches · ⊕ = datum (0,0) · scale 1:{fmt(1 / scale)} · break all edges",
              size=3, anchor="end")
 
@@ -297,16 +293,120 @@ def draw_part(part, path, page, pages, title):
                 y += 3.2
         if y > PAGE_H - 12:
             raise SystemExit(f"{name}: feature table runs off the page")
+    extra = []
     if notes:
-        y += 4.2
-        svg.text(cols[0], y, "Notes", size=2.6, weight="bold")
-        for n in notes:
-            y += 3.6
-            for i, chunk in enumerate(wrap(note(n), 56)):
-                svg.text(cols[0] + (0 if i == 0 else 2.5), y, ("• " if i == 0 else "") + chunk, size=2.4)
-                y += 3.2 if i < len(wrap(note(n), 56)) - 1 else 0
-        if y > PAGE_H - 10:
-            raise SystemExit(f"{name}: notes run off the page")
+        if y + 8 + notes_height(notes, 56) <= PAGE_H - 10:
+            write_notes(svg, cols[0], y + 4.2, notes, 56)
+        else:
+            svg.text(cols[0], y + 6, "Notes and machining sequence: next page", size=2.6, weight="bold")
+            cont = Svg()
+            header(cont, f"{name} — notes and sequence", "", title, page)
+            write_notes(cont, 8, 30, notes, 120)
+            extra_path = path.replace(".svg", "-notes.svg")
+            cont.save(extra_path)
+            extra.append(extra_path)
+    svg.save(path)
+    return [path] + extra
+
+
+def is_step(n):
+    return bool(re.match(r"\d+\. ", n))
+
+
+def notes_height(notes, width):
+    return 4.2 + sum(3.6 + 3.2 * (len(wrap(note(n), width)) - 1) for n in notes)
+
+
+def write_notes(svg, x, y, notes, width):
+    """Bulleted notes; ones starting "1. ", "2. " ... print as numbered steps."""
+    svg.text(x, y, "Notes", size=2.6, weight="bold")
+    for n in notes:
+        y += 3.6
+        lines = wrap(note(n), width)
+        for i, chunk in enumerate(lines):
+            lead = "" if is_step(n) else "• "
+            indent = 0 if i == 0 else (4 if is_step(n) else 2.5)
+            svg.text(x + indent, y, (lead if i == 0 else "") + chunk, size=2.4)
+            if i < len(lines) - 1:
+                y += 3.2
+    return y
+
+
+def header(svg, name, subtitle, title, page):
+    svg.line(8, 22, PAGE_W - 8, 22, w=0.4)
+    svg.text(8, 10, name, size=5, weight="bold")
+    if subtitle:
+        svg.text(8, 17, subtitle, size=3)
+    sheet = f"   sheet {page}" if page else ""
+    svg.text(PAGE_W - 8, 10, f"GEQ mount — {title}{sheet}", size=3, anchor="end")
+
+
+# Shop practice for the cover page: (heading, paragraph) pairs, two columns.
+COVER = [
+    ("The datum (0,0)",
+     "Every position in a hole table is measured from one reference point, the datum, marked ⊕ on each view: "
+     "a corner for square parts, the center for round ones. X is to the right and Y is up as the view is drawn. "
+     "Because every hole comes from the same point, small errors don't add up from hole to hole. Before you "
+     "drill, mark the datum corner on the part with a marker, on both faces if it will be flipped."),
+    ("The views",
+     "TOP / OUTER is the face you see with the part as drawn. BOTTOM is the part flipped over its long edge, "
+     "like turning a page: the datum moves to the corner that is now lower-left. INNER is the part turned around "
+     "left to right. Each view's table uses its own datum corner."),
+    ("Square the stock first",
+     "The datum edges must be straight and square. Face the top. Put that face against the fixed jaw, with a round "
+     "bar between the part and the movable jaw, and mill the second side. Second side down on parallels, first face "
+     "against the fixed jaw again: mill the third side. Then the fourth. Ends last, with the part standing on end "
+     "against a square or indicated in. Tap the part down onto the parallels with a soft mallet until they won't wiggle."),
+    ("Finding zero with an edge finder",
+     "Use a 0.200″ edge finder at 800–1000 rpm. Bring it slowly toward the datum's X edge; when the tip kicks "
+     "sideways, the spindle center is 0.100″ from the edge. Raise it, move 0.100″ farther toward the part (in the "
+     "direction you were already moving), and set the X dial collar to zero. Do the same for Y. Check by coming "
+     "back to the edge once more."),
+    ("Moving with the dials (no DRO)",
+     "Leadscrews have backlash: the table doesn't move until the slack is taken up. Approach every position from "
+     "the same direction you approached zero from; if you overshoot, back off half a turn and come in again. Count "
+     "whole turns and keep a pencil tally (check how far one turn moves your table, typically 0.100″ or 0.125″). "
+     "Lock the axis you aren't moving before drilling."),
+    ("Holes",
+     "Spot or center drill first so the drill doesn't wander. Peck deep holes and clear chips. For reamed holes, "
+     "drill 1/64″ under, then ream at low rpm with cutting fluid, and don't stop or reverse inside the hole. "
+     "Start taps square: use the mill (power off, turn the chuck by hand) or a spring tap guide in the spindle. "
+     "For blind tapped holes, drill about 1/8″ deeper than the thread depth. Spiral-point taps for through holes, "
+     "spiral-flute for blind ones."),
+    ("Counterbores and depths",
+     "Use a counterbore with a pilot, or an end mill of the head size. Touch the tool on the face, zero the "
+     "quill or knee there, then go to the depth listed."),
+    ("Bolt circles and arcs on the rotary table",
+     "Center the table under the spindle (indicate its center bore), then center the part on the table (indicate "
+     "its bore or pivot hole). Move out by the radius along one axis only, and index the angles with the table "
+     "handwheel. Through holes in the part can bolt it to the T-slots."),
+    ("Tight fits",
+     "Bores marked H7 (gear bore, pockets, bearing bores) have only about 0.001″ of tolerance. Leave 0.005″, "
+     "measure with a bore gauge or telescoping gauge and micrometer, then sneak up with light finishing passes. "
+     "Calipers are fine for hole positions, not for these fits."),
+    ("Before anodizing",
+     "Deburr every edge. Mask the H7 bores, the reamed pivot and pin holes and the dowel holes, or ream them "
+     "after anodizing: anodize shrinks a bore by up to 0.001″. Run taps back through threaded holes afterward."),
+]
+
+
+def cover(path, title, n_parts):
+    svg = Svg()
+    header(svg, "How to use these drawings", f"{n_parts} parts · dimensions in inches · shop practice for a manual mill and lathe",
+           title, 0)
+    col_w, cols = 128, [8, 8 + 128 + 7.4]
+    col, y = 0, 32
+    for head, para in COVER:
+        lines = wrap(para, 92)
+        need = 4 + 3.4 * len(lines) + 3
+        if y + need > PAGE_H - 8 and col == 0:
+            col, y = 1, 32
+        svg.text(cols[col], y, head, size=3, weight="bold")
+        y += 4
+        for line in lines:
+            svg.text(cols[col], y, line, size=2.5)
+            y += 3.4
+        y += 3
     svg.save(path)
 
 
@@ -325,12 +425,16 @@ def main():
     parts = load(scad)
     os.makedirs(outdir, exist_ok=True)
     stem = os.path.splitext(os.path.basename(scad))[0]
-    paths = []
+    title = stem.replace("_", " ")
+    for old in os.listdir(outdir):
+        if old.endswith(".svg"):
+            os.remove(os.path.join(outdir, old))
+    paths = [os.path.join(outdir, "00-how-to-use.svg")]
+    cover(paths[0], title, len(parts))
     for i, p in enumerate(parts):
         slug = re.sub(r"-+", "-", "".join(c if c.isalnum() else "-" for c in p[0].lower().split(" (")[0])).strip("-")
         path = os.path.join(outdir, f"{i + 1:02d}-{slug}.svg")
-        draw_part(p, path, i + 1, len(parts), stem.replace("_", " "))
-        paths.append(path)
+        paths += draw_part(p, path, i + 1, title)
     print(f"wrote {len(paths)} drawings to {outdir}/")
     if shutil.which("rsvg-convert"):
         pdf = os.path.join(outdir, f"{stem}-drawings.pdf")

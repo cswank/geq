@@ -42,6 +42,7 @@ function ra_pivot_z()  = pivot_z;
 function ra_lock_xz()  = lock_xz;
 function ra_clevis_screws() = clevis_screws;
 module ra_housing(x = 0) assembly(x);
+module ra_housing_xray() xray();
 
 // ---------------------------------------------------------------- drive
 adapter_t   = 24;

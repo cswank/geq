@@ -3,7 +3,7 @@
 <line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Tripod adapter (datum at center)</text>
 <text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1″ × 8″ 6061-T6511 flat bar, 8″ long   ·   Finished 7.874 × 7.874 × 1.000 in</text>
-<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   8/8</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   sheet 8</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:4 · break all edges</text>
 <polygon points="74.000,44.645 59.355,30.000 38.645,30.000 24.000,44.645 24.000,65.355 38.645,80.000 59.355,80.000 74.000,65.355" fill="none" stroke="black" stroke-width="0.45"/>
 <circle cx="49.000" cy="55.000" r="1.587" fill="none" stroke="black" stroke-width="0.3"/>
@@ -117,4 +117,20 @@
 <text x="198.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
 <text x="216.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.0000</text>
 <text x="238.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.0000</text>
+<text x="176.000" y="111.100" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="176.000" y="114.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square the 8″ piece to 7.874 × 7.874. Mark the center</text>
+<text x="180.000" y="117.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">(the datum) on both faces.</text>
+<text x="176.000" y="121.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Top up, datum at center: drill 31/64 and ream A</text>
+<text x="180.000" y="124.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.315″ deep, and drill 23/64 and ream B 0.630″ deep.</text>
+<text x="176.000" y="128.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Bolt circles C and D on the rotary table: center A on</text>
+<text x="180.000" y="131.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the table, move out by each radius, index the angles. If</text>
+<text x="180.000" y="134.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the part is too big to clamp, use the X/Y positions in</text>
+<text x="180.000" y="137.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the table instead.</text>
+<text x="176.000" y="141.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Octagon: hold the part at 45° in the vise (a 45°</text>
+<text x="180.000" y="144.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">angle block or a square against the jaw) and mill each</text>
+<text x="180.000" y="147.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">corner until the flat measures 3.937″ from the center</text>
+<text x="180.000" y="151.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">(7.874″ across opposite flats).</text>
+<text x="176.000" y="154.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Bottom up: drill 27/64 0.591″ deep and tap 1/2-13;</text>
+<text x="180.000" y="157.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">there is only about 0.09″ of metal between this hole and</text>
+<text x="180.000" y="161.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A, so stop at depth.</text>
 </svg>

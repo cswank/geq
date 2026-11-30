@@ -3,7 +3,7 @@
 <line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Input shaft</text>
 <text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 8 mm h6 drill rod or linear shaft   ·   Finished 2.461 × 0.315 × 0.315 in</text>
-<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — dec housing   6/7</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — dec housing   sheet 6</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:1 · break all edges</text>
 <polygon points="24.000,38.000 86.500,38.000 86.500,30.000 24.000,30.000" fill="none" stroke="black" stroke-width="0.45"/>
 <polygon points="24.000,30.700 36.000,30.700 36.000,30.000 24.000,30.000" fill="none" stroke="black" stroke-width="0.35"/>
