@@ -47,8 +47,10 @@ wave generator's Oldham coupling tolerates up to ~0.03 mm of shaft runout
 
 * Bill of materials
 
-Everything to buy for the RA housing.  The latitude pivot and lock bolts and
-clevis B's screws are in the base order (=../base/base.org=).
+Everything to buy for the RA housing.  The latitude hardware is in the base
+order (=../base/base.org=): the pivot and lock bolts, clevis B's screws, and
+the latitude adjusting screw (3/8-16 × 8″ fully threaded hex bolt, with two
+jam nuts and two bronze thrust bearings).
 
 ** Aluminum (6061-T6 / T6511)
 
