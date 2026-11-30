@@ -19,7 +19,7 @@ use <../saddle/saddle.scad>
 W          = 104;   // outside width (Y)
 side_t     = 10;
 base_t     = 12;
-cw_t       = 16;    // counterweight plate, carries the M16 shaft thread
+cw_t       = 16;    // counterweight plate, carries the 5/8-11 shaft thread
 inner_len  = 74;    // gear plate inner face -> cw plate inner face
 axis_z     = 54;    // Dec axis height above base bottom
 gear_h     = 104;
@@ -27,6 +27,11 @@ side_h     = 100;
 cw_h       = 124;
 
 inner_w = W - 2*side_t;          // 84, clears the 79 mm flange and carrier
+
+tap_58_11 = 13.49;   // 17/32 drill
+cw_d      = 19.05;   // 3/4" counterweight shaft
+cw_len    = 203.2;   // 8" overall, including the threaded end
+cw_thread = cw_t;    // 5/8-11 end, as long as the plate is thick
 ra_x    = -inner_len/2;          // RA axis position on the base plate
 
 // ---------------------------------------------------------------- drive
@@ -63,8 +68,8 @@ module gear_plate() {
 module cw_plate() {
     difference() {
         translate([-inner_len - cw_t, -W/2, 0]) cube([cw_t, W, cw_h]);
-        // counterweight shaft, M16x2 through
-        translate([-inner_len - cw_t, 0, axis_z]) rotate([0, 90, 0]) hole(14, cw_t);
+        // counterweight shaft, 5/8-11 through
+        translate([-inner_len - cw_t, 0, axis_z]) rotate([0, 90, 0]) hole(tap_58_11, cw_t);
         // motor: slotted boss and screws for belt tension
         translate([-inner_len - cw_t, 0, motor_z]) rotate([0, 90, 0]) {
             hull() for (dz = [-2.5, 2.5]) translate([dz, 0, 0]) hole(nema_boss + 2, cw_t);
@@ -150,8 +155,101 @@ module pulleys() {
 
 module cw_shaft() {
     color("silver") translate([-inner_len - cw_t, 0, axis_z]) rotate([0, -90, 0])
-        cylinder(d = 19.05, h = 200);
+        cylinder(d = cw_d, h = cw_len - cw_thread);
 }
+
+// ---------------------------------------------------------------- shop drawings
+//
+// Every machined feature in each part's own coordinates, for ../drawings.py
+// (see ../base/base.scad for the views and feature kinds; "outer"/"inner"
+// are a plate's two faces, each as seen from that side).  Lengths in notes
+// are mm in braces and print in inches.
+
+function rect(w, h) = [[0, 0], [w, 0], [w, h], [0, h]];
+function circ(d, n = 72) = [for (i = [0:n-1]) [d/2*cos(360*i/n), d/2*sin(360*i/n)]];
+CB8  = "Ø0.177 (#16 drill) thru, cbore Ø5/16 × {4.5} deep for #8 SHCS";
+CB10 = "Ø7/32 drill thru, cbore Ø3/8 × {5.5} deep for #10 SHCS";
+T832 = function(d) str("#8-32 tap (#29 drill) × {", d, "} deep");
+T1024 = function(d) str("#10-24 tap (#25 drill) × {", d, "} deep");
+
+function drawing() =
+let(h = W/2,
+    sy = h - side_t/2,                              // side-plate screw line
+    zs = [25, 55, 85],
+    xs = [-15, ra_x, -inner_len + 15],
+    ring = function(pcd, a0) [for (i = [0:5]) let(a = a0 + 60*i) [pcd/2*cos(a), pcd/2*sin(a)]],
+    // a part on the Dec axis: local (r cos a, r sin a) is world (Y, Z - axis_z)
+    shaft_len = -belt_x + 3 - (hd_input_len - 9))
+[
+  ["Gear plate", 1, "1″ × 5″ 6061-T6511 flat bar, 5″ long, faced to 0.866″", [W, gear_h, gear_t], [
+    ["outer", "outline", rect(W, gear_h)],
+    ["outer", "hole", h, axis_z, hd_body_d, "Ø{63.000}–{63.030} bore thru (63 H7: the gear's case fit)"],
+    for (y = [-20, 20]) ["outer", "hole", h + y, base_t/2, clr_10, str(CB10, " (into the base plate)")],
+    for (s = [-1, 1], z = zs) ["outer", "hole", h + s*sy, z, clr_8, str(CB8, " (into the side plates)")],
+    ["inner", "outline", rect(W, gear_h)],
+    for (p = ring(hd_pcd, flange_thru_a0)) ["inner", "hole", h - p[0], axis_z + p[1], tap_8_32,
+                                            str(T832(12), " (gear flange screws, Ø{", hd_pcd, "} circle)")],
+    ["*", "note", "Bore the Ø{63} H7 bore and face the inner face in the same setup: square within {0.015}."],
+    ["*", "note", "The bore is {54} up from the bottom edge, not centered: the plate is taller than the axis height doubled."],
+  ]],
+  ["Counterweight / motor plate", 1, "3/4″ × 5″ 6061-T6511 flat bar, 4-1/2″ long, faced to 0.630″", [W, cw_h, cw_t], [
+    ["outer", "outline", rect(W, cw_h)],
+    ["outer", "hole", h, axis_z, tap_58_11, "5/8-11 tap (17/32 drill) thru (counterweight shaft)"],
+    ["outer", "slot", h, motor_z - 2.5, h, motor_z + 2.5, nema_boss + 2,
+     "{24} wide slot, {5} travel, thru (motor boss; slide the motor up to tension the belt)"],
+    for (u = [-1, 1], v = [-1, 1]) ["outer", "slot", h + u*nema_holes/2, motor_z + v*nema_holes/2 - 2.5,
+        h + u*nema_holes/2, motor_z + v*nema_holes/2 + 2.5, 3.4, "{3.4} wide slots, {5} travel, thru (M3 motor screws, 9/64 end mill)"],
+    for (y = [-20, 20]) ["outer", "hole", h + y, base_t/2, clr_10, str(CB10, " (into the base plate)")],
+    for (s = [-1, 1], z = zs) ["outer", "hole", h + s*sy, z, clr_8, str(CB8, " (into the side plates)")],
+    ["*", "note", "The motor bolts to this outer face; its M3 screws go in from inside the box."],
+  ]],
+  ["Side plate", 2, "1/2″ × 5″ 6061-T6511 flat bar, 3-1/4″ long each, faced to 0.394″", [inner_len, side_t, side_h], [
+    ["outer", "outline", rect(inner_len, side_h)],
+    for (x = xs) ["outer", "hole", x + inner_len, base_t/2, clr_10, str(CB10, " from the outside face (into the base plate)")],
+    ["side", "outline", rect(side_t, side_h)],
+    for (z = zs) ["side", "hole", side_t/2, z, tap_8_32, str(T832(10), ", both ends (gear plate and counterweight plate)")],
+    ["*", "note", "The two side plates are identical."],
+  ]],
+  ["Base plate", 1, "1/2″ × 5″ 6061-T6511 flat bar, 3-1/2″ long, faced to 0.472″", [inner_len, inner_w, base_t], [
+    ["top", "outline", rect(inner_len, inner_w)],
+    for (p = ring(hd_out_pcd, 0)) ["top", "hole", ra_x + inner_len + p[0], inner_w/2 + p[1], 5.5,
+        str("Ø7/32 drill thru, cbore Ø3/8 × {5.5} deep from the top (M5 into the RA output, Ø{", hd_out_pcd, "} circle)")],
+    ["top", "hole", ra_x + inner_len, inner_w/2, hd_out_pilot, "10 mm H7 ream thru (10 mm dowel into the RA output)"],
+    ["front", "outline", rect(inner_len, base_t)],
+    for (x = xs) ["front", "hole", x + inner_len, base_t/2, tap_10_24, str(T1024(12), ", both long edges (side plates)")],
+    ["side", "outline", rect(inner_w, base_t)],
+    for (y = [-20, 20]) ["side", "hole", y + inner_w/2, base_t/2, tap_10_24, str(T1024(12), ", both ends (gear and counterweight plates)")],
+    ["*", "note", "The RA axis is at the plate's center; bolt this plate to the RA output before building the box on it."],
+  ]],
+  ["Bearing carrier (datum at center)", 1, "3-1/4″ 6061 round, 2″ long", [pilot_disk_d, pilot_disk_d, carrier_t], [
+    ["top", "outline", circ(pilot_disk_d)],
+    ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot)")],
+    ["top", "hole", 0, 0, brg_d, str("Ø{22.000}–{22.021} bore × {", 2*brg_w + brg_gap, "} deep below the pocket floor (22 H7: two 608 bearings)")],
+    ["top", "hole", 0, 0, 14, "Ø9/16 thru the {2} lip (shaft clearance)"],
+    for (p = ring(hd_pcd, flange_thru_a0)) ["top", "hole", p[0], p[1], 7.5, "Ø{7.5} × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
+    for (p = ring(hd_pcd, flange_tapped_a0)) ["top", "hole", p[0], p[1], 4.5, "Ø0.177 (#16 drill) thru, M4 into the gear flange"],
+    ["bottom", "outline", circ(pilot_disk_d)],
+    for (p = ring(hd_pcd, flange_tapped_a0)) ["bottom", "hole", p[0], -p[1], 7.5, "cbore Ø{7.5} × {4.5} deep for the M4 heads"],
+    ["*", "note", "Lathe, one setup from the flange side: face, turn the OD, bore the Ø{48} pocket, then the Ø{22} bore, leaving a {2} lip at the far end.  All three must run true to each other."],
+    ["*", "note", "Press the 608s in from the pocket side against the lip, with a {2} spacer between them; Loctite 641 on the outer races."],
+  ]],
+  ["Input shaft", 1, "8 mm h6 drill rod or linear shaft", [shaft_len, hd_wg_bore, hd_wg_bore], [
+    ["front", "outline", rect(shaft_len, hd_wg_bore)],
+    ["front", "rect", 0, hd_wg_bore - 0.7, 12, hd_wg_bore, "D-flat {0.7} deep × {12} long at the gear end (wave generator set screw)"],
+    ["*", "note", str("Cut to {", shaft_len, "}.  The 60T pulley goes on the far end, the shaft collar against the inner bearing.")],
+  ]],
+  ["Counterweight shaft", 1, "3/4″ steel or stainless rod, 9″ long", [cw_len, cw_d, cw_d], [
+    ["front", "outline", [[0, (cw_d - 15.875)/2], [cw_thread, (cw_d - 15.875)/2], [cw_thread, 0], [cw_len, 0],
+                          [cw_len, cw_d], [cw_thread, cw_d], [cw_thread, (cw_d + 15.875)/2], [0, (cw_d + 15.875)/2]]],
+    ["front", "rect", 0, (cw_d - 15.875)/2, cw_thread, (cw_d + 15.875)/2,
+     str("turn to Ø5/8 × {", cw_thread, "} long and thread 5/8-11 (die); square shoulder")],
+    ["side", "outline", circ(cw_d)],
+    ["side", "hole", 0, 0, tap_14_20, "1/4-20 tap (#7 drill) × 1/2″ deep in the free end (safety stop screw and fender washer)"],
+    ["*", "note", "Loctite 242 on the thread; tighten the shoulder against the counterweight plate."],
+  ]],
+];
+
+if (part == "drawing") echo(drawing = drawing());
 
 // ---------------------------------------------------------------- assembly
 

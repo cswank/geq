@@ -24,9 +24,10 @@ PAGE_W, PAGE_H = 279.4, 215.9
 VIEW_BOX = (8, 26, 160, 207)          # x0, y0, x1, y1 for the views
 TABLE_X0, TABLE_X1 = 176, 272
 SCALES = [1, 0.5, 0.4, 0.25]          # 1:1, 1:2, 1:2.5, 1:4
-VIEW_ORDER = ["top", "front", "side", "bottom"]
+VIEW_ORDER = ["top", "outer", "front", "side", "bottom", "inner"]
 VIEW_TITLE = {"top": "TOP", "front": "FRONT (y=0 face)", "side": "SIDE (x=0 face)",
-              "bottom": "BOTTOM (part flipped over its X axis)"}
+              "bottom": "BOTTOM (part flipped over its X axis)",
+              "outer": "OUTER FACE", "inner": "INNER FACE (part turned around left to right)"}
 FONT = 'font-family="DejaVu Sans, Arial, sans-serif"'
 
 
@@ -110,6 +111,12 @@ def slot_outline(cu, cv, r, a0, a1, w):
     return outer + cap(a1, a1) + inner + cap(a0, a0 + 180)
 
 
+def line_slot(u0, v0, u1, v1, w):
+    """Closed outline of a straight slot of width w between two centers."""
+    a = math.degrees(math.atan2(v1 - v0, u1 - u0))
+    return arc_points(u1, v1, w / 2, a - 90, a + 90, 16) + arc_points(u0, v0, w / 2, a + 90, a + 270, 16)
+
+
 def view_extent(feats):
     pts = []
     for f in feats:
@@ -123,6 +130,8 @@ def view_extent(feats):
             pts += [(f[2], f[3]), (f[4], f[5])]
         elif k == "arc":
             pts += slot_outline(*f[2:8])
+        elif k == "slot":
+            pts += line_slot(*f[2:7])
     us, vs = [p[0] for p in pts], [p[1] for p in pts]
     return min(us), min(vs), max(us), max(vs)
 
@@ -172,7 +181,7 @@ def draw_part(part, path, page, pages, title):
     # feature IDs: one letter per distinct operation, numbered per instance
     groups = OrderedDict()
     for f in feats:
-        if f[1] in ("hole", "arc", "rect"):
+        if f[1] in ("hole", "arc", "rect", "slot"):
             groups.setdefault((f[0], f[-1]), []).append(f)
     ids = {}
     for gi, (key, fs) in enumerate(groups.items()):
@@ -211,6 +220,13 @@ def draw_part(part, path, page, pages, title):
                 u0, v0, u1, v1 = f[2:6]
                 svg.poly([(tx(u0), ty(v0)), (tx(u1), ty(v0)), (tx(u1), ty(v1)), (tx(u0), ty(v1))])
                 svg.text(tx(u1) + 0.8, ty(v1) - 0.6, ids[id(f)], size=2.4, weight="bold")
+            elif k == "slot":
+                u0, v0, u1, v1, w = f[2:7]
+                svg.poly([(tx(u), ty(v)) for u, v in line_slot(u0, v0, u1, v1, w)], w=0.35)
+                for pu, pv in ((u0, v0), (u1, v1)):
+                    svg.line(tx(pu) - 1, ty(pv), tx(pu) + 1, ty(pv), w=0.15)
+                    svg.line(tx(pu), ty(pv) - 1, tx(pu), ty(pv) + 1, w=0.15)
+                svg.text(tx(max(u0, u1)) + w / 2 * scale + 0.8, ty(max(v0, v1)), ids[id(f)], size=2.4, weight="bold")
             elif k == "arc":
                 cu, cv, r, a0, a1, w = f[2:8]
                 svg.poly([(tx(u), ty(v)) for u, v in slot_outline(cu, cv, r, a0, a1, w)], w=0.35)
@@ -263,6 +279,8 @@ def draw_part(part, path, page, pages, title):
                 rows = [(fid, f[2], f[3])]
             elif f[1] == "rect":
                 rows = [(fid + " corner", f[2], f[3]), ("", f[4], f[5])]
+            elif f[1] == "slot":
+                rows = [(fid + " end", f[2], f[3]), ("  end", f[4], f[5]), (f"  width {inch(f[6], 3)}″", None, None)]
             else:
                 cu, cv, r, a0, a1, w = f[2:8]
                 rows = [(fid + " center", cu, cv)]
@@ -309,7 +327,7 @@ def main():
     stem = os.path.splitext(os.path.basename(scad))[0]
     paths = []
     for i, p in enumerate(parts):
-        slug = "".join(c if c.isalnum() else "-" for c in p[0].lower().split(" (")[0]).strip("-")
+        slug = re.sub(r"-+", "-", "".join(c if c.isalnum() else "-" for c in p[0].lower().split(" (")[0])).strip("-")
         path = os.path.join(outdir, f"{i + 1:02d}-{slug}.svg")
         draw_part(p, path, i + 1, len(parts), stem.replace("_", " "))
         paths.append(path)

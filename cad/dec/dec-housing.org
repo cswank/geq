@@ -4,6 +4,11 @@ Model: =dec_housing.scad= (OpenSCAD, parametric); gear data and shared
 helpers in =../hd17.scad=, from the Harmonic Drive CSF/CSG catalog
 (tables 28, 29, 31, 33) and drawing =csf-17-xx-2uh.pdf=.
 
+Shop drawings (inches, one page per part, hole tables from a datum):
+=drawings/dec_housing-drawings.pdf=.  Regenerate after changing the model:
+
+  python3 ../drawings.py dec_housing.scad drawings
+
 * Layout
 
 A bolted box of 6061 plate.  +X is the Dec axis toward the saddle.
@@ -16,8 +21,9 @@ A bolted box of 6061 plate.  +X is the Dec axis toward the saddle.
   generator.  The belt never loads the wave generator.
 - NEMA 17 on the counterweight plate, 20T → 60T GT2 (3:1), 170 mm closed
   belt, ~43 mm centers.  Total Dec ratio 300:1.
-- Counterweight shaft threads M16 into the counterweight plate, on the Dec
-  axis.
+- Counterweight shaft (3/4″ rod, 5/8-11 end) threads into the counterweight
+  plate on the Dec axis; a screw and fender washer in its free end stop a
+  loose weight from sliding off.
 - Base plate bolts to the RA output flange (6x M5 on ø27, ø10 dowel)
   through a 5 mm spacer.  Every box joint is a horizontal screw, so the box
   assembles onto a base already bolted to RA.
@@ -29,12 +35,13 @@ Overall ~112 × 104 × 124 mm, Dec axis 54 mm above the base bottom.
 | Part          | Qty | Stock                  | Machine                         |
 |---------------+-----+------------------------+---------------------------------|
 | Gear plate    |   1 | 1" plate, 104×104      | mill; bore on lathe 4-jaw or boring head |
-| CW plate      |   1 | 3/4" plate, 104×124    | mill, tap M16×2                 |
+| CW plate      |   1 | 3/4" plate, 104×124    | mill, tap 5/8-11                |
 | Side          |   2 | 1/2" plate (10), 74×100 | mill                            |
 | Base          |   1 | 1/2" plate (12), 74×84 | mill                            |
-| Carrier (ø81) |   1 | ø3.25" bar, 35 long    | lathe, one setup; mill the holes |
+| Carrier (ø81) |   1 | ø3.25" bar, 2" long    | lathe, one setup; mill the holes |
 | Output spacer |   2 | ø1.75" bar             | lathe (one for RA, one for Dec) |
 | Input shaft   |   1 | 8 mm h6 linear rod     | cut ~62 mm, mill a D flat       |
+| CW shaft      |   1 | 3/4" steel rod, 9"     | lathe: 5/8-11 end, 1/4-20 in the free end |
 
 * Critical fits
 
@@ -95,16 +102,70 @@ shifts.
   rigidity 7.75e4 Nm/rad).  Slow-changing, so guiding/pointing model absorbs it.
 - Dec motor torque needed: ~5 Nm / 300 / 0.7 ≈ 0.025 Nm.  Any NEMA 17 is fine.
 
-* Buy list
+* Bill of materials
 
-- 2× 608-2RS bearings
-- GT2 pulleys: 20T 5 mm bore, 60T 8 mm bore, 6 mm belt width
-- GT2 closed belt 170 mm × 6 mm
-- NEMA 17, 1.8°, ~0.4 Nm, 24 mm shaft
-- 8 mm h6 rod, 10 mm m6 dowel pin, M16×2 tap
-- 12.9 SHCS per table, Loctite 242 and 641
-- Harmonic grease SK-1A (gear) for the re-grease
+Everything to buy for the Dec housing.  The output spacer is drawn with the
+RA housing (it makes two); the M5 screws and 10 mm dowel joining this base
+plate to the RA output are in the RA BOM.
 
-* Not done yet
+** Aluminum (6061-T6 / T6511)
 
-- Controller: Dec =gearRatio= becomes 300 (=mount.go=).
+| Stock                          | Cut                        | Makes                                              |
+|--------------------------------+----------------------------+----------------------------------------------------|
+| 1″ × 5″ flat bar, 6″ long      | one 5″ piece               | Gear plate (4.094 × 4.094, faced to 0.866″)        |
+| 3/4″ × 5″ flat bar, 5″ long    | one 4-1/2″ piece           | Counterweight / motor plate (4.094 × 4.882, faced to 0.630″) |
+| 1/2″ × 5″ flat bar, 12″ long   | 2 × 3-1/4″, 1 × 3-1/2″     | Side plates (2.913 × 3.937, faced to 0.394″), base plate (2.913 × 3.307, faced to 0.472″) |
+| 3-1/4″ round, 2″ long          | —                          | Bearing carrier (Ø3.189 × 1.181″)                  |
+| 8 mm h6 drill rod or linear shaft, 100 mm | —               | Input shaft (62.5 mm)                              |
+
+The 1″, 3/4″ and 1/2″ × 5″ bars are the same sizes the RA housing uses, so
+one longer bar of each covers both.
+
+** Steel
+
+| Stock                              | Makes                                         |
+|------------------------------------+-----------------------------------------------|
+| 3/4″ 1144 Stressproof or 303 stainless rod, 9″ | Counterweight shaft (8″ overall)  |
+
+** Purchased parts
+
+| Part                                                             | Qty |
+|------------------------------------------------------------------+-----|
+| Harmonic Drive CSF-17-100-2UH (ordered)                          |   1 |
+| NEMA 17 stepper, 40 mm body, ~0.4 Nm, 5 mm × 24 mm shaft         |   1 |
+| 608-2RS ball bearing (8 × 22 × 7 mm)                             |   2 |
+| GT2 pulley, 20 tooth, 5 mm bore, 6 mm belt                       |   1 |
+| GT2 pulley, 60 tooth, 8 mm bore, 6 mm belt                       |   1 |
+| GT2 closed belt, 170 mm, 6 mm wide (and a 166 mm spare)          | 1 + 1 |
+| 8 mm shaft collar                                                |   1 |
+| Counterweight with a 3/4″ (or 20 mm) bore, about 5–8 kg total    | as needed |
+| Harmonic Grease SK-1A, Loctite 242 and 641 (shared with RA)      |   — |
+
+** Hardware (McMaster search terms)
+
+| Search                                       | Spec                     | Need | Where                                  |
+|----------------------------------------------+--------------------------+------+----------------------------------------|
+| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 5/8″             |    6 | gear flange → gear plate (40 in-lb)    |
+| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 1″               |    6 | gear plate → side plates               |
+| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 3/4″             |    6 | counterweight plate → side plates      |
+| Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 1″              |    2 | gear plate → base plate                |
+| Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 3/4″            |    2 | counterweight plate → base plate       |
+| Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 1/2″            |    6 | side plates → base plate               |
+| Alloy Steel Socket Head Screw, class 12.9    | M4 × 0.7 × 30 mm         |    6 | bearing carrier → gear flange (4.5 N·m) |
+| Alloy Steel Socket Head Screw, class 12.9    | M3 × 0.5 × 20 mm         |    4 | motor → counterweight plate            |
+| Black-Oxide Alloy Steel Socket Head Screw    | 1/4″-20 × 1/2″           |    1 | counterweight safety stop              |
+| Zinc-Plated Steel Fender Washer              | 1/4″ screw, 1-1/2″ OD    |    1 | counterweight safety stop              |
+
+** Tools
+
+| Tool                          | For                                               |
+|-------------------------------+---------------------------------------------------|
+| #8-32 tap, #29 drill          | gear flange holes, side-plate end holes           |
+| #10-24 tap, #25 drill         | base plate edge holes                             |
+| 5/8-11 tap, 17/32 drill       | counterweight plate                               |
+| 5/8-11 die                    | counterweight shaft end                           |
+| 1/4-20 tap, #7 drill          | counterweight shaft free end                      |
+| #16, 7/32″, 9/16″ drills; 9/64″ end mill | clearance holes, carrier lip, motor screw slots |
+| 5/16″ and 3/8″ counterbores   | #8 and #10 SHCS heads                             |
+| 10 mm reamer                  | base plate dowel hole                             |
+| Boring bar                    | gear bore (2.480–2.481″), carrier pocket and bearing bore |
