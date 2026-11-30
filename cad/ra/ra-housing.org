@@ -153,6 +153,11 @@ Same list as the Dec housing, plus:
 
 - [ ] How the wave generator holds a shaft (set screw / key / plain) and
       how deep its bore is; sets the sleeve length and =motor_face=.
+- [ ] The wave generator has an Oldham coupling (two hub parts that slide
+      across each other).  The motor shaft is held by its own bearings and
+      by the wave generator; the coupling takes up the misalignment between
+      them (~0.0013″ runout allowed).  Without it, hold the motor adapter's
+      two pockets to ~0.0008″ of each other (catalog table 31).
 
 * Related
 
