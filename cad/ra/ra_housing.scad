@@ -8,7 +8,7 @@
 // Gear data and shared helpers are in ../hd17.scad.
 //
 // Render one part:   openscad -D 'part="adapter"' -o adapter.stl ra_housing.scad
-// Parts: assembly, exploded, gear_plate, cheek, end_wall, bottom, adapter,
+// Parts: assembly, exploded, xray, gear_plate, cheek, end_wall, bottom, adapter,
 //        sleeve, spacer
 
 part = "assembly";
@@ -229,6 +229,18 @@ if (part == "drawing") echo(drawing = drawing());
 
 // ---------------------------------------------------------------- assembly
 
+// See-through housing: the walls ghosted, the drive train solid.
+//   openscad -D 'part="xray"' ra_housing.scad
+module xray() {
+    %gear_plate();
+    %cheek(1); %cheek(-1); %end_wall(1); %end_wall(-1, cable = true, clevis = true);
+    %bottom();
+    hd17();
+    color("tan") { translate([0, 0, hd_out_z]) spacer(); adapter(); }
+    color("white") sleeve();
+    translate([0, 0, motor_face]) nema17();
+}
+
 module assembly(x = 0) {
     color("lightsteelblue") translate([0, 0, x]) gear_plate();
     color("silver") { translate([0, x, 0]) cheek(1); translate([0, -x, 0]) cheek(-1); }
@@ -246,6 +258,7 @@ module assembly(x = 0) {
 }
 
 if (part == "assembly") assembly();
+if (part == "xray") xray();
 if (part == "exploded") assembly(30);
 if (part == "gear_plate") gear_plate();
 if (part == "cheek")      cheek(1);

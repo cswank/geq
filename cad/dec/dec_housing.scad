@@ -7,7 +7,7 @@
 // Gear data and shared helpers are in ../hd17.scad.
 //
 // Render one part:   openscad -D 'part="carrier"' -o carrier.stl dec_housing.scad
-// Parts: assembly, exploded, gear_plate, cw_plate, side, base, carrier,
+// Parts: assembly, exploded, xray, gear_plate, cw_plate, side, base, carrier,
 //        spacer, shaft
 
 part = "assembly";
@@ -270,12 +270,27 @@ module assembly(x = 0) {
     translate([hd_out_z + spacer_t + 1.5*x, 0, 0]) on_axis() saddle_assembly();
 }
 
+// See-through housing: the plates ghosted, the drive train solid.
+//   openscad -D 'part="xray"' dec_housing.scad
+module xray() {
+    %gear_plate(); %cw_plate(); %side(1); %side(-1); %base();
+    gear_unit();
+    color("tan") carrier();
+    color("white") shaft();
+    pulleys();
+    motor();
+    cw_shaft();
+    color("tan") translate([hd_out_z, 0, axis_z]) rotate([0, 90, 0]) spacer();
+    translate([hd_out_z + spacer_t, 0, 0]) on_axis() saddle_assembly(bar = false);
+}
+
 // Saddle corners sweep below the Dec base when pointed down; the RA gear
 // plate is spacer_t + (hd_out_z - gear_t) below it.
 echo(str("saddle clearance over the RA housing: ", axis_z - saddle_reach() + spacer_t + hd_out_z - gear_t, " mm"));
 
 if (part == "assembly")   assembly();
 if (part == "exploded")   assembly(40);
+if (part == "xray")       xray();
 if (part == "gear_plate") gear_plate();
 if (part == "cw_plate")   cw_plate();
 if (part == "side")       side(1);
