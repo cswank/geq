@@ -167,4 +167,13 @@
 <text x="176.000" y="113.300" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
 <text x="176.000" y="116.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• The RA axis is at the plate's center; bolt this plate to</text>
 <text x="178.500" y="120.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the RA output before building the box on it.</text>
+<text x="176.000" y="123.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square to 2.913 × 3.307 and face to 0.472″.</text>
+<text x="176.000" y="127.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Top up, datum at its lower-left: spot, drill 25/64</text>
+<text x="180.000" y="130.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">and ream B (10 mm) through at the RA axis.</text>
+<text x="176.000" y="134.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. The six A holes on the 1.063″ circle around B: drill</text>
+<text x="180.000" y="137.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">7/32 through and counterbore 3/8 × 0.217″ from the top.</text>
+<text x="180.000" y="140.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">The rotary table centered on B is easiest.</text>
+<text x="176.000" y="144.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Stand the plate on each edge in turn and drill and</text>
+<text x="180.000" y="147.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">tap the edge holes: C on both long edges, D on both</text>
+<text x="180.000" y="150.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">ends.</text>
 </svg>

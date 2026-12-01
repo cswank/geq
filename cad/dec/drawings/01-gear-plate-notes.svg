@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
+<text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Gear plate — notes and sequence</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — dec housing   sheet 1</text>
+<text x="8.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="8.000" y="33.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Bore the Ø2.480″ H7 bore and face the inner face in the same setup: square within 0.0006″.</text>
+<text x="8.000" y="37.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• The bore is 2.126″ up from the bottom edge, not centered: the plate is taller than the axis height doubled.</text>
+<text x="8.000" y="40.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square to 4.094 × 4.094 in the vise. Face the outer side, flip, and face the inner side to 0.866″, keeping the faces</text>
+<text x="12.000" y="44.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">parallel. Mark which edge is the bottom: the bore is off center.</text>
+<text x="8.000" y="47.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Outer face up, datum at its lower-left: drill and counterbore B (#10) and C (#8). Center drill the bore center (A,</text>
+<text x="12.000" y="50.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.047, 2.126) and drill a 1/2″ pilot through it.</text>
+<text x="8.000" y="54.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the inner face)</text>
+<text x="12.000" y="57.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">toward the tailstock, and indicate the pilot hole to run true. Take a light facing cut across that face, then bore to</text>
+<text x="12.000" y="60.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Ø2.480″–2.481″ with a boring bar, leaving 0.0039″ for two finishing passes and measuring with a bore gauge. Facing and</text>
+<text x="12.000" y="64.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">boring in one setup is what makes the bore square to the face. If the plate won't chuck, use a boring head on the mill</text>
+<text x="12.000" y="67.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">and fly-cut that face without unclamping.</text>
+<text x="8.000" y="70.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Back on the mill, inner face up (datum per the inner view): drill #29 and tap the six #8-32 holes D, 0.472″ deep, on</text>
+<text x="12.000" y="74.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the 2.795″ circle around the bore; the rotary table is easiest.</text>
+</svg>
