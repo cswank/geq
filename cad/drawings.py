@@ -357,6 +357,13 @@ COVER = [
      "bar between the part and the movable jaw, and mill the second side. Second side down on parallels, first face "
      "against the fixed jaw again: mill the third side. Then the fourth. Ends last, with the part standing on end "
      "against a square or indicated in. Tap the part down onto the parallels with a soft mallet until they won't wiggle."),
+    ("Indicating a part square",
+     "Lines an edge up with the X travel so every hole lands true to it. Put a dial test indicator in the "
+     "spindle. Snug the clamps lightly. Touch the indicator to the edge near one end with about a quarter turn of "
+     "preload and zero the dial. Crank X to the other end (don't touch Y) and read it: tap the plate with a soft "
+     "mallet by about half the reading, go back, re-zero, repeat until it stays within 0.001″ end to end. Tighten "
+     "the clamps a little at a time in a crisscross, then check once more. Use the factory edge for the first "
+     "setup and a milled edge after that. On the rotary table, turn its handwheel instead of moving the part."),
     ("Finding zero with an edge finder",
      "Use a 0.200″ edge finder at 800–1000 rpm. Bring it slowly toward the datum's X edge; when the tip kicks "
      "sideways, the spindle center is 0.100″ from the edge. Raise it, move 0.100″ farther toward the part (in the "
@@ -373,6 +380,13 @@ COVER = [
      "Start taps square: use the mill (power off, turn the chuck by hand) or a spring tap guide in the spindle. "
      "For blind tapped holes, drill about 1/8″ deeper than the thread depth. Spiral-point taps for through holes, "
      "spiral-flute for blind ones."),
+    ("Big plates without a vise",
+     "Clamp them to the mill table: four step clamps near the corners, each stud close to the part, the step "
+     "block a little higher than the part so the clamp tilts slightly down onto it, and aluminum or paper shims "
+     "under the pads. Set the part on a sacrificial board (MDF or plywood) so drills and end mills can go through. "
+     "Before the final tightening, run an indicator along one edge while moving X and tap the part until it reads "
+     "the same end to end. Square the edges with the side of an end mill, re-clamping to reach each one, and "
+     "move clamps out of the way of the holes in each setup."),
     ("Counterbores and depths",
      "Use a counterbore with a pilot, or an end mill of the head size. Touch the tool on the face, zero the "
      "quill or knee there, then go to the depth listed."),

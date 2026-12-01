@@ -118,19 +118,27 @@
 <text x="216.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.0000</text>
 <text x="238.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.0000</text>
 <text x="176.000" y="111.100" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
-<text x="176.000" y="114.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square the 8″ piece to 7.874 × 7.874. Mark the center</text>
-<text x="180.000" y="117.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">(the datum) on both faces.</text>
-<text x="176.000" y="121.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Top up, datum at center: drill 31/64 and ream A</text>
-<text x="180.000" y="124.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.315″ deep, and drill 23/64 and ream B 0.630″ deep.</text>
-<text x="176.000" y="128.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Bolt circles C and D on the rotary table: center A on</text>
-<text x="180.000" y="131.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the table, move out by each radius, index the angles. If</text>
-<text x="180.000" y="134.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the part is too big to clamp, use the X/Y positions in</text>
-<text x="180.000" y="137.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the table instead.</text>
-<text x="176.000" y="141.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Octagon: hold the part at 45° in the vise (a 45°</text>
-<text x="180.000" y="144.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">angle block or a square against the jaw) and mill each</text>
-<text x="180.000" y="147.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">corner until the flat measures 3.937″ from the center</text>
-<text x="180.000" y="151.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">(7.874″ across opposite flats).</text>
-<text x="176.000" y="154.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Bottom up: drill 27/64 0.591″ deep and tap 1/2-13;</text>
-<text x="180.000" y="157.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">there is only about 0.09″ of metal between this hole and</text>
-<text x="180.000" y="161.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A, so stop at depth.</text>
+<text x="176.000" y="114.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Too big for the vise: clamp it to the mill table on a</text>
+<text x="180.000" y="117.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">sacrificial board with four step clamps. Square the</text>
+<text x="180.000" y="121.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">edges to 7.874 × 7.874 with the side of an end mill; it</text>
+<text x="180.000" y="124.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">is wider than the Y travel, so square two edges, then</text>
+<text x="180.000" y="127.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">turn it 90° for the other two. Mark the center, the</text>
+<text x="180.000" y="130.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">datum, on both faces.</text>
+<text x="176.000" y="134.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Top up, part centered under the spindle with the</text>
+<text x="180.000" y="137.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">datum at center: drill 31/64 and ream A 0.315″ deep;</text>
+<text x="180.000" y="140.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">drill 23/64 and ream B 0.630″ deep.</text>
+<text x="176.000" y="144.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Drill and tap C, and drill and counterbore D, from</text>
+<text x="180.000" y="147.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the X/Y positions in the table: they're all within 2.8″</text>
+<text x="180.000" y="150.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">of center, so one setup reaches them. (Or index them on</text>
+<text x="180.000" y="153.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the rotary table if the part clamps to it.)</text>
+<text x="176.000" y="157.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Octagon corners (cosmetic; ±0.020″ is fine): scribe</text>
+<text x="180.000" y="160.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the eight flats, 3.937″ from center, and saw the four</text>
+<text x="180.000" y="163.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">corners off just outside the lines. File to the lines,</text>
+<text x="180.000" y="167.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">or mill them with the plate clamped at 45°. To check 45°</text>
+<text x="180.000" y="170.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">without a DRO: indicate the plate's original edge, move</text>
+<text x="180.000" y="173.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">exactly 1.000″ in X and 1.000″ in Y, and adjust until</text>
+<text x="180.000" y="176.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the indicator reads the same at both points.</text>
+<text x="176.000" y="180.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Bottom up: drill 27/64 0.591″ deep and tap 1/2-13;</text>
+<text x="180.000" y="183.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">there is only about 0.09″ of metal between this hole and</text>
+<text x="180.000" y="186.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A, so stop at depth.</text>
 </svg>

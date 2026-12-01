@@ -1,0 +1,213 @@
+#+title: Anodizing the mount parts at home (Type II, black)
+
+Sulfuric-acid anodizing of the 6061 parts, dyed black and sealed.  Black is
+the hardest color to get right: it needs a thicker coating than other
+colors, so most of what follows is about getting that coating even and
+thick enough.
+
+Only the aluminum parts get anodized.  The counterweight shaft, dowels,
+screws, shoulder bolts and the shaft sleeve stay as they are.
+
+* Safety first
+
+- *Always add acid to water*, slowly, never water to acid; it gets hot and
+  can spatter.
+- Goggles (not glasses), nitrile or neoprene gloves, long sleeves, and an
+  apron.  Keep a box of baking soda and a hose or bucket of water nearby.
+- Work outdoors or with strong ventilation.  Anodizing makes hydrogen at
+  the cathode and an acid mist; no flames or sparks near the tank, and
+  connect and disconnect the power supply with it switched off.
+- The lye (sodium hydroxide) etch is just as dangerous as the acid, and
+  makes hydrogen when it eats aluminum.  Never mix the lye and the acid
+  directly.
+- Label every container.  Keep pets and kids away.
+
+* Equipment
+
+| Item                 | Notes                                                                 |
+|----------------------+-----------------------------------------------------------------------|
+| Tank                 | Polyethylene or polypropylene.  A 5-gallon bucket fits every part, the base plate standing on end. |
+| Power supply         | Adjustable, *constant current*, 0–30 V.  10 A covers every part (the big two at half current, below). |
+| Ammeter / timer      | The supply's meter is fine.  A kitchen timer.                         |
+| Thermometer          | Glass or digital probe, read to ±1 °F.                                |
+| Cooling              | Frozen water bottles sealed in bags, or the tank in an ice chest.     |
+| Cathode              | Aluminum sheet (6061 or 1100), about as much area as the part, on both sides of plates.  316 stainless sheet also works; aluminum is better. |
+| Racking wire         | Titanium (what you have): reusable for years.  12–14 gauge (0.064–0.081″) carries even the base plate's current; if it were thinner than about 0.040″, use two wires on the base plate and adapter.  Never steel or stainless touching the part. |
+| Water                | Distilled, for the bath, every rinse, the dye and the seal.           |
+| Etch                 | Lye (sodium hydroxide), from the hardware store's drain-opener aisle, pure. |
+| Dye                  | Your black anodizing dye.                                             |
+| Seal pot             | A stainless pot you never cook in again.                              |
+| Masking              | Anodizing/plating tape (3M 470), silicone plugs and caps, nail polish for small spots. |
+
+* Mixing the bath
+
+Aim for 15% sulfuric acid by weight (about 165 g per liter).
+
+| Your acid                                  | Per liter of finished bath        |
+|--------------------------------------------+-----------------------------------|
+| 93–98% (clear drain opener, reagent grade) | about 90 mL acid, the rest distilled water |
+| 35% battery acid                           | about 375 mL acid, the rest distilled water |
+
+Fill the tank most of the way with distilled water first, add the acid
+slowly while stirring, then top up.  Let it cool to room temperature.  A
+5-gallon bucket takes about 15 L, so about 1.4 L of concentrated acid.
+
+The bath lasts many runs.  It slowly fills with dissolved aluminum; when
+coatings get soft or results drift, replace it.
+
+* The process
+
+** 1. Before you start: test-fit, then finish
+
+- Assemble every part with its mates and check every fit *before*
+  anodizing.  Anodize grows into bores and threads, so anything already
+  tight will be tighter.
+- Deburr every edge.  Scratches and tool marks show *more* after
+  anodizing, not less.
+- For an even look, bead blast or Scotch-Brite every face in one direction
+  just before.
+- Run test pieces first: offcuts from the same bars, through the whole
+  process, until you like the color.
+
+** 2. Mask
+
+Anodize adds 0.0002–0.0005″ per surface, so a bore shrinks by up to
+0.001″.  Mask these, or plan to ream or bore them after:
+
+| Feature                                   | Parts                                   |
+|-------------------------------------------+-----------------------------------------|
+| Gear bore (2.480–2.481″)                  | RA and Dec gear plates                  |
+| Gear-spigot pocket (1.890–1.891″)         | Motor adapter, bearing carrier          |
+| Motor boss / bearing bore (0.866–0.867″)  | Motor adapter, bearing carrier          |
+| 1/2″ reamed pivot holes                   | Uprights, base plate                    |
+| 1/4″ reamed pin holes                     | Clevis A, clevis B                      |
+| Dowel press holes (1/2″, 3/8″, 10 mm)     | Tripod adapter, Dec base plate          |
+| Faces the gears seat against              | Gear plates (gear side), output spacers |
+
+Silicone plugs or caps for bores, tape for faces, nail polish for small
+holes.  Press tape edges down hard with a fingernail.  Threaded holes can
+stay unmasked; run the tap back through afterward.
+
+** 3. Rack
+
+- The contact point stays bare, so put it somewhere hidden: a tapped
+  hole works well.  Wedge the titanium wire tightly into the hole, bending
+  it so its spring presses against the threads, and chase the thread
+  afterward.  Good spots: the base plate's #4-40 hanger holes, the edge
+  holes in the walls, the blocks' side holes.
+- The connection must be *tight*.  A loose contact arcs and burns a spot,
+  or stops anodizing partway.
+- Hang parts so holes and pockets face up or sideways, so gas bubbles
+  escape instead of leaving bare patches.
+- Titanium builds a thin oxide film each run that adds resistance at the
+  contact: scrub the tips with Scotch-Brite or sandpaper before every run.
+  (Aluminum wire anodizes completely; strip it in the lye before reuse.)
+
+** 4. Clean
+
+1. Degrease: hot water and dish soap (or Simple Green), scrub, rinse.
+2. Water-break test: rinse and watch.  Water should sheet off evenly.  If
+   it beads up anywhere, that spot is still greasy; clean again.
+3. From here on, handle the parts only by the rack wire, with gloves.
+
+** 5. Etch (optional, gives an even matte finish)
+
+Lye at about 1–2 tablespoons per gallon of water, at room temperature,
+30–60 seconds.  The part fizzes and turns matte gray.  Longer etches more:
+it softens tool marks but rounds edges and eats into fits, so stay short
+on the precision parts.  Rinse well.  Skip this step if you bead blasted.
+
+** 6. Desmut
+
+The etch leaves a dark film (smut) on 6061.  Dip the part in the anodizing
+bath itself for 1–2 minutes *with no current*, or in a desmutter, until it
+turns uniformly light.  Rinse.
+
+** 7. Anodize
+
+- Part to *positive* (+), cathode to *negative* (−).
+- Bath at *68–72 °F*.  Warmer gives a soft, powdery coating that won't
+  hold black dye; cooler is fine but slower.  Check every 10 minutes and
+  add ice bottles as needed: the bath heats up while you run.
+- Use constant current, set from the part's area (table below).  Expect
+  the voltage to start low, then settle between about 12 and 20 V.
+- Thickness rule: coating (thousandths) ≈ amps per ft² × minutes ÷ 720.
+  *Black needs about 0.001″*: 12 A/ft² for 60 minutes, or 6 A/ft² for
+  120 minutes.
+- Gentle agitation (moving the part now and then, or an aquarium air pump
+  with plastic tubing) keeps the bath even.
+
+| Part                   | Area (ft², est.) | Amps at 12 A/ft², 60 min | Amps at 6 A/ft², 120 min |
+|------------------------+------------------+--------------------------+--------------------------|
+| Base plate             |            1.25  | 15.0                     | 7.5                      |
+| Tripod adapter         |            1.03  | 12.3                     | 6.2                      |
+| Upright (each)         |            0.46  | 5.5                      | 2.7                      |
+| RA gear plate          |            0.42  | 5.0                      | 2.5                      |
+| Dec counterweight plate |           0.41  | 4.9                      | 2.5                      |
+| Dec gear plate         |            0.38  | 4.6                      | 2.3                      |
+| RA bottom plate        |            0.37  | 4.4                      | 2.2                      |
+| RA side plate (each)   |            0.32  | 3.9                      | 1.9                      |
+| RA end wall (each)     |            0.24  | 2.9                      | 1.5                      |
+| Saddle body            |            0.23  | 2.7                      | 1.4                      |
+| Dec side plate (each)  |            0.23  | 2.7                      | 1.4                      |
+| Bearing carrier        |            0.22  | 2.7                      | 1.3                      |
+| Clevis A               |            0.22  | 2.6                      | 1.3                      |
+| Motor adapter          |            0.20  | 2.4                      | 1.2                      |
+| Dec base plate         |            0.20  | 2.4                      | 1.2                      |
+| Clevis B               |            0.15  | 1.8                      | 0.9                      |
+| Azimuth block          |            0.08  | 0.9                      | 0.5                      |
+| Swivel block A         |            0.05  | 0.6                      | 0.3                      |
+| Saddle clamp bar       |            0.04  | 0.5                      | 0.2                      |
+| Nut block B            |            0.04  | 0.5                      | 0.2                      |
+| Output spacer (each)   |            0.04  | 0.4                      | 0.2                      |
+
+Areas are both faces and all edges, plus 15% for holes, pockets and slots.
+Small parts can share a run: add up their areas and rack them all to the
+positive lead.  Don't mix very different sizes in one run; the small part
+gets more than its share.
+
+** 8. Rinse
+
+Straight from the bath into distilled water, two rinses.  Go to the dye
+right away: the pores start closing as the part sits.
+
+** 9. Dye
+
+Follow your dye's instructions; black is typically 120–140 °F for 15–30
+minutes.  Pull the part out and look.  It should be deep black, not blue
+or brown.  If it's still brown after 30 minutes, the coating is too thin:
+next time anodize longer or colder.  Rinse in distilled water.
+
+** 10. Seal
+
+Seal immediately: simmer in distilled water at a rolling boil for 30–60
+minutes (thicker coatings want longer).  Some dye bleeds into the water at
+first; that's normal.  A nickel acetate seal at about 195 °F for 15–20
+minutes holds black dye better and fades less in sunlight, if you want to
+buy it.
+
+** 11. After
+
+Remove the masking, rinse, and dry.  Chase every threaded hole with its tap.
+Check the masked fits.  Sealed parts are scratch-resistant but not
+scratch-proof; wrap them until assembly.
+
+* Troubleshooting
+
+| Problem                                   | Likely cause                                    | Fix                                             |
+|-------------------------------------------+-------------------------------------------------+-------------------------------------------------|
+| Blotchy or streaky color                  | Grease, fingerprints, uneven etch               | Better degreasing, water-break test, gloves     |
+| Brown, purple or blue instead of black    | Coating too thin                                | More amp-minutes, or a colder bath              |
+| Powdery surface that rubs off             | Bath too hot, or current too high               | Keep 68–72 °F; lower current, longer time       |
+| Dye won't take at all                     | No coating (bad contact), or the part sat too long before dyeing | Check the rack contact; dye right after rinsing |
+| Burned or pitted spot near the wire       | Loose contact, dirty titanium, or steel/stainless wire | Scrub the titanium tips; make the contact tight |
+| Bare spots inside holes or pockets        | Trapped gas                                     | Hang holes facing up; agitate                   |
+| Color rubs off later                      | Not sealed, or sealed too briefly               | Seal longer at a full boil                      |
+| Voltage climbs past 25 V and current drops | Bad contact, or coating already very thick     | Check the rack; don't run past ~1.5 mil         |
+
+* Disposal
+
+Neutralize used acid by slowly stirring in baking soda until it stops
+fizzing and pH paper reads about 7, then dispose of it per your local
+rules.  Neutralize used lye the same way with plain vinegar.  Never pour
+either straight down a drain.
