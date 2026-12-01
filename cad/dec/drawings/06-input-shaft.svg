@@ -1,49 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
 <rect width="100%" height="100%" fill="white"/>
-<line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
+<line x1="8.000" y1="25.000" x2="271.400" y2="25.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Input shaft</text>
-<text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 8 mm h6 drill rod or linear shaft   ·   Finished 2.461 × 0.315 × 0.315 in</text>
+<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 8 mm h6 drill rod or linear shaft   ·   Finished 2.461 × 0.315 × 0.315 in</text>
+<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Saw blank: 2-5/8″ long plus what the chuck needs to grip   ·   turn to finish</text>
 <text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — dec housing   sheet 6</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:1 · break all edges</text>
-<polygon points="24.000,38.000 86.500,38.000 86.500,30.000 24.000,30.000" fill="none" stroke="black" stroke-width="0.45"/>
-<polygon points="24.000,30.700 36.000,30.700 36.000,30.000 24.000,30.000" fill="none" stroke="black" stroke-width="0.35"/>
-<text x="36.800" y="29.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A</text>
-<circle cx="24.000" cy="38.000" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="22.000" y1="38.000" x2="26.000" y2="38.000" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="36.000" x2="24.000" y2="40.000" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="39.000" x2="24.000" y2="45.000" stroke="black" stroke-width="0.15"/>
-<line x1="86.500" y1="39.000" x2="86.500" y2="45.000" stroke="black" stroke-width="0.15"/>
-<line x1="24.000" y1="44.000" x2="86.500" y2="44.000" stroke="black" stroke-width="0.2"/>
-<polygon points="24.000,44.000 26.000,44.600 26.000,43.400" fill="black"/>
-<polygon points="86.500,44.000 84.500,43.400 84.500,44.600" fill="black"/>
-<text x="55.250" y="43.200" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">2.461″</text>
-<line x1="23.000" y1="38.000" x2="17.000" y2="38.000" stroke="black" stroke-width="0.15"/>
-<line x1="23.000" y1="30.000" x2="17.000" y2="30.000" stroke="black" stroke-width="0.15"/>
-<line x1="18.000" y1="38.000" x2="18.000" y2="30.000" stroke="black" stroke-width="0.2"/>
-<polygon points="18.000,30.000 17.400,32.000 18.600,32.000" fill="black"/>
-<polygon points="18.000,38.000 18.600,36.000 17.400,36.000" fill="black"/>
-<text x="17.200" y="34.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 34.000)">0.315″</text>
-<text x="24.000" y="49.000" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">FRONT (y=0 face)</text>
-<text x="176.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">ID</text>
-<text x="198.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">view</text>
-<text x="216.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">X in</text>
-<text x="238.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Y in</text>
-<line x1="176.000" y1="31.500" x2="272.000" y2="31.500" stroke="black" stroke-width="0.3"/>
-<text x="176.000" y="35.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">D-flat 0.028″ deep × 0.472″ long at the gear end</text>
-<text x="176.000" y="38.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">(wave generator set screw)</text>
-<text x="176.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A corner</text>
-<text x="198.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
-<text x="216.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.0000</text>
-<text x="238.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2874</text>
-<text x="176.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal"></text>
-<text x="198.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
-<text x="216.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.4724</text>
-<text x="238.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.3150</text>
-<text x="176.000" y="52.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
-<text x="176.000" y="56.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Cut to 2.461″. The 60T pulley goes on the far end, the</text>
-<text x="178.500" y="59.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">shaft collar against the inner bearing.</text>
-<text x="176.000" y="63.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Cut the 8 mm rod a little long, face both ends to</text>
-<text x="180.000" y="66.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.461″ in the lathe, and chamfer them.</text>
-<text x="176.000" y="69.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Hold it in a V-block in the vise and mill the D-flat</text>
-<text x="180.000" y="73.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A, 0.028″ deep × 0.472″ long.</text>
+<polygon points="24.000,41.000 86.500,41.000 86.500,33.000 24.000,33.000" fill="none" stroke="black" stroke-width="0.45"/>
+<polygon points="24.000,33.700 36.000,33.700 36.000,33.000 24.000,33.000" fill="none" stroke="black" stroke-width="0.35"/>
+<text x="36.800" y="32.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A</text>
+<circle cx="24.000" cy="41.000" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="22.000" y1="41.000" x2="26.000" y2="41.000" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="39.000" x2="24.000" y2="43.000" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="42.000" x2="24.000" y2="48.000" stroke="black" stroke-width="0.15"/>
+<line x1="86.500" y1="42.000" x2="86.500" y2="48.000" stroke="black" stroke-width="0.15"/>
+<line x1="24.000" y1="47.000" x2="86.500" y2="47.000" stroke="black" stroke-width="0.2"/>
+<polygon points="24.000,47.000 26.000,47.600 26.000,46.400" fill="black"/>
+<polygon points="86.500,47.000 84.500,46.400 84.500,47.600" fill="black"/>
+<text x="55.250" y="46.200" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">2.461″</text>
+<line x1="23.000" y1="41.000" x2="17.000" y2="41.000" stroke="black" stroke-width="0.15"/>
+<line x1="23.000" y1="33.000" x2="17.000" y2="33.000" stroke="black" stroke-width="0.15"/>
+<line x1="18.000" y1="41.000" x2="18.000" y2="33.000" stroke="black" stroke-width="0.2"/>
+<polygon points="18.000,33.000 17.400,35.000 18.600,35.000" fill="black"/>
+<polygon points="18.000,41.000 18.600,39.000 17.400,39.000" fill="black"/>
+<text x="17.200" y="37.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 37.000)">0.315″</text>
+<text x="24.000" y="52.000" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">FRONT (y=0 face)</text>
+<text x="176.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">ID</text>
+<text x="198.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">view</text>
+<text x="216.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">X in</text>
+<text x="238.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Y in</text>
+<line x1="176.000" y1="34.500" x2="272.000" y2="34.500" stroke="black" stroke-width="0.3"/>
+<text x="176.000" y="38.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">D-flat 0.028″ deep × 0.472″ long at the gear end</text>
+<text x="176.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">(wave generator set screw)</text>
+<text x="176.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A corner</text>
+<text x="198.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
+<text x="216.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.0000</text>
+<text x="238.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2874</text>
+<text x="176.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal"></text>
+<text x="198.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
+<text x="216.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.4724</text>
+<text x="238.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.3150</text>
+<text x="176.000" y="55.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="176.000" y="59.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Cut to 2.461″. The 60T pulley goes on the far end, the</text>
+<text x="178.500" y="62.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">shaft collar against the inner bearing.</text>
+<text x="176.000" y="66.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Cut the 8 mm rod a little long, face both ends to</text>
+<text x="180.000" y="69.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.461″ in the lathe, and chamfer them.</text>
+<text x="176.000" y="72.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Hold it in a V-block in the vise and mill the D-flat</text>
+<text x="180.000" y="76.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A, 0.028″ deep × 0.472″ long.</text>
 </svg>

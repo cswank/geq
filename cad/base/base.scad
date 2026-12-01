@@ -282,7 +282,7 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["*", "note", "1. Square a block to 1.181 × 2.181 × 3.296."],
     ["*", "note", "2. Mill the slot from the top end with an end mill no wider than the slot, in several depth passes."],
     ["*", "note", "3. Drill and ream A straight through both cheeks in one pass, so the pin holes line up."],
-    ["*", "note", "4. Bottom up: drill and tap B1–B4."],
+    ["*", "note", "4. Bottom up: drill and tap the four 1/4-20 holes (C1–C4)."],
   ]],
   ["Swivel block A", 1, "1″ square 6061-T6511 bar", [24, 30, 24], [
     ["top", "outline", rect(24, 30)],

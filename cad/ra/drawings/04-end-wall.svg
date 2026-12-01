@@ -1,195 +1,196 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
 <rect width="100%" height="100%" fill="white"/>
-<line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
+<line x1="8.000" y1="25.000" x2="271.400" y2="25.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">End wall (south: cable and clevis B)</text>
-<text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1/2″ 6061 plate, faced to 0.394″   ·   Finished 3.331 × 0.394 × 3.740 in</text>
+<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1/2″ × 5″ 6061-T6511 flat bar, faced to 0.394″   ·   Finished 3.331 × 0.394 × 3.740 in</text>
+<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Saw blank: 3-1/2″ long   ·   rip the 5″ side to 3-7/8″</text>
 <text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — ra housing   sheet 4</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:2 · break all edges</text>
-<polygon points="24.000,77.500 66.300,77.500 66.300,72.500 24.000,72.500" fill="none" stroke="black" stroke-width="0.45"/>
-<circle cx="32.650" cy="75.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="30.587" y1="75.000" x2="34.712" y2="75.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="32.650" y1="72.938" x2="32.650" y2="77.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="34.312" y="73.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A1</text>
-<circle cx="57.650" cy="75.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="55.587" y1="75.000" x2="59.712" y2="75.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="57.650" y1="72.938" x2="57.650" y2="77.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="59.312" y="73.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A2</text>
-<circle cx="24.000" cy="77.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="22.000" y1="77.500" x2="26.000" y2="77.500" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="75.500" x2="24.000" y2="79.500" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="78.500" x2="24.000" y2="84.500" stroke="black" stroke-width="0.15"/>
-<line x1="66.300" y1="78.500" x2="66.300" y2="84.500" stroke="black" stroke-width="0.15"/>
-<line x1="24.000" y1="83.500" x2="66.300" y2="83.500" stroke="black" stroke-width="0.2"/>
-<polygon points="24.000,83.500 26.000,84.100 26.000,82.900" fill="black"/>
-<polygon points="66.300,83.500 64.300,82.900 64.300,84.100" fill="black"/>
-<text x="45.150" y="82.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.331″</text>
-<line x1="23.000" y1="77.500" x2="17.000" y2="77.500" stroke="black" stroke-width="0.15"/>
-<line x1="23.000" y1="72.500" x2="17.000" y2="72.500" stroke="black" stroke-width="0.15"/>
-<line x1="18.000" y1="77.500" x2="18.000" y2="72.500" stroke="black" stroke-width="0.2"/>
-<polygon points="18.000,72.500 17.400,74.500 18.600,74.500" fill="black"/>
-<polygon points="18.000,77.500 18.600,75.500 17.400,75.500" fill="black"/>
-<text x="17.200" y="75.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 75.000)">0.394″</text>
-<text x="24.000" y="88.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">TOP</text>
-<polygon points="88.300,77.500 130.600,77.500 130.600,30.000 88.300,30.000" fill="none" stroke="black" stroke-width="0.45"/>
-<circle cx="109.450" cy="71.500" r="4.000" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="104.250" y1="71.500" x2="114.650" y2="71.500" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="109.450" y1="66.300" x2="109.450" y2="76.700" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="114.250" y="66.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">D</text>
-<circle cx="98.600" cy="61.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="96.025" y1="61.000" x2="101.175" y2="61.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="98.600" y1="58.425" x2="98.600" y2="63.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="100.775" y="59.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E1</text>
-<circle cx="98.600" cy="49.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="96.025" y1="49.000" x2="101.175" y2="49.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="98.600" y1="46.425" x2="98.600" y2="51.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="100.775" y="47.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E2</text>
-<circle cx="120.300" cy="61.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="117.725" y1="61.000" x2="122.875" y2="61.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="120.300" y1="58.425" x2="120.300" y2="63.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="122.475" y="59.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E3</text>
-<circle cx="120.300" cy="49.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="117.725" y1="49.000" x2="122.875" y2="49.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="120.300" y1="46.425" x2="120.300" y2="51.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="122.475" y="47.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E4</text>
-<circle cx="88.300" cy="77.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="86.300" y1="77.500" x2="90.300" y2="77.500" stroke="black" stroke-width="0.3"/>
-<line x1="88.300" y1="75.500" x2="88.300" y2="79.500" stroke="black" stroke-width="0.3"/>
-<line x1="88.300" y1="78.500" x2="88.300" y2="84.500" stroke="black" stroke-width="0.15"/>
-<line x1="130.600" y1="78.500" x2="130.600" y2="84.500" stroke="black" stroke-width="0.15"/>
-<line x1="88.300" y1="83.500" x2="130.600" y2="83.500" stroke="black" stroke-width="0.2"/>
-<polygon points="88.300,83.500 90.300,84.100 90.300,82.900" fill="black"/>
-<polygon points="130.600,83.500 128.600,82.900 128.600,84.100" fill="black"/>
-<text x="109.450" y="82.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.331″</text>
-<line x1="87.300" y1="77.500" x2="81.300" y2="77.500" stroke="black" stroke-width="0.15"/>
-<line x1="87.300" y1="30.000" x2="81.300" y2="30.000" stroke="black" stroke-width="0.15"/>
-<line x1="82.300" y1="77.500" x2="82.300" y2="30.000" stroke="black" stroke-width="0.2"/>
-<polygon points="82.300,30.000 81.700,32.000 82.900,32.000" fill="black"/>
-<polygon points="82.300,77.500 82.900,75.500 81.700,75.500" fill="black"/>
-<text x="81.500" y="53.750" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 81.500 53.750)">3.740″</text>
-<text x="88.300" y="88.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">FRONT (y=0 face)</text>
-<polygon points="152.600,77.500 157.600,77.500 157.600,30.000 152.600,30.000" fill="none" stroke="black" stroke-width="0.45"/>
-<circle cx="155.100" cy="40.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="153.037" y1="40.000" x2="157.162" y2="40.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="155.100" y1="37.938" x2="155.100" y2="42.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="156.763" y="38.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C1</text>
-<circle cx="155.100" cy="53.750" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="153.037" y1="53.750" x2="157.162" y2="53.750" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="155.100" y1="51.688" x2="155.100" y2="55.812" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="156.763" y="52.288" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C2</text>
-<circle cx="155.100" cy="67.500" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="153.037" y1="67.500" x2="157.162" y2="67.500" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="155.100" y1="65.438" x2="155.100" y2="69.562" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="156.763" y="66.038" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C3</text>
-<circle cx="152.600" cy="77.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="150.600" y1="77.500" x2="154.600" y2="77.500" stroke="black" stroke-width="0.3"/>
-<line x1="152.600" y1="75.500" x2="152.600" y2="79.500" stroke="black" stroke-width="0.3"/>
-<line x1="152.600" y1="78.500" x2="152.600" y2="84.500" stroke="black" stroke-width="0.15"/>
-<line x1="157.600" y1="78.500" x2="157.600" y2="84.500" stroke="black" stroke-width="0.15"/>
-<line x1="152.600" y1="83.500" x2="157.600" y2="83.500" stroke="black" stroke-width="0.2"/>
-<polygon points="152.600,83.500 154.600,84.100 154.600,82.900" fill="black"/>
-<polygon points="157.600,83.500 155.600,82.900 155.600,84.100" fill="black"/>
-<text x="155.100" y="82.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">0.394″</text>
-<line x1="151.600" y1="77.500" x2="145.600" y2="77.500" stroke="black" stroke-width="0.15"/>
-<line x1="151.600" y1="30.000" x2="145.600" y2="30.000" stroke="black" stroke-width="0.15"/>
-<line x1="146.600" y1="77.500" x2="146.600" y2="30.000" stroke="black" stroke-width="0.2"/>
-<polygon points="146.600,30.000 146.000,32.000 147.200,32.000" fill="black"/>
-<polygon points="146.600,77.500 147.200,75.500 146.000,75.500" fill="black"/>
-<text x="145.800" y="53.750" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 145.800 53.750)">3.740″</text>
-<text x="152.600" y="88.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">SIDE (x=0 face)</text>
-<polygon points="24.000,108.500 66.300,108.500 66.300,103.500 24.000,103.500" fill="none" stroke="black" stroke-width="0.45"/>
-<circle cx="32.650" cy="106.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="30.587" y1="106.000" x2="34.712" y2="106.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="32.650" y1="103.938" x2="32.650" y2="108.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="34.312" y="104.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">B1</text>
-<circle cx="57.650" cy="106.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="55.587" y1="106.000" x2="59.712" y2="106.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="57.650" y1="103.938" x2="57.650" y2="108.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="59.312" y="104.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">B2</text>
-<circle cx="24.000" cy="108.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="22.000" y1="108.500" x2="26.000" y2="108.500" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="106.500" x2="24.000" y2="110.500" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="109.500" x2="24.000" y2="115.500" stroke="black" stroke-width="0.15"/>
-<line x1="66.300" y1="109.500" x2="66.300" y2="115.500" stroke="black" stroke-width="0.15"/>
-<line x1="24.000" y1="114.500" x2="66.300" y2="114.500" stroke="black" stroke-width="0.2"/>
-<polygon points="24.000,114.500 26.000,115.100 26.000,113.900" fill="black"/>
-<polygon points="66.300,114.500 64.300,113.900 64.300,115.100" fill="black"/>
-<text x="45.150" y="113.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.331″</text>
-<line x1="23.000" y1="108.500" x2="17.000" y2="108.500" stroke="black" stroke-width="0.15"/>
-<line x1="23.000" y1="103.500" x2="17.000" y2="103.500" stroke="black" stroke-width="0.15"/>
-<line x1="18.000" y1="108.500" x2="18.000" y2="103.500" stroke="black" stroke-width="0.2"/>
-<polygon points="18.000,103.500 17.400,105.500 18.600,105.500" fill="black"/>
-<polygon points="18.000,108.500 18.600,106.500 17.400,106.500" fill="black"/>
-<text x="17.200" y="106.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 106.000)">0.394″</text>
-<text x="24.000" y="119.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">BOTTOM (part flipped over its X axis)</text>
-<text x="176.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">ID</text>
-<text x="198.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">view</text>
-<text x="216.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">X in</text>
-<text x="238.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Y in</text>
-<line x1="176.000" y1="31.500" x2="272.000" y2="31.500" stroke="black" stroke-width="0.3"/>
-<text x="176.000" y="35.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep (gear plate)</text>
-<text x="176.000" y="38.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A1</text>
-<text x="198.000" y="38.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
-<text x="216.000" y="38.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.6811</text>
-<text x="238.000" y="38.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="176.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A2</text>
-<text x="198.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
-<text x="216.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.6496</text>
-<text x="238.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="176.000" y="49.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep (bottom plate)</text>
-<text x="176.000" y="52.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">B1</text>
-<text x="198.000" y="52.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
-<text x="216.000" y="52.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.6811</text>
-<text x="238.000" y="52.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="176.000" y="55.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">B2</text>
-<text x="198.000" y="55.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
-<text x="216.000" y="55.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.6496</text>
-<text x="238.000" y="55.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="176.000" y="63.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep, both ends (side</text>
-<text x="176.000" y="66.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">plates)</text>
-<text x="176.000" y="69.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">C1</text>
-<text x="198.000" y="69.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">side</text>
-<text x="216.000" y="69.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="238.000" y="69.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.9528</text>
-<text x="176.000" y="72.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">C2</text>
-<text x="198.000" y="72.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">side</text>
-<text x="216.000" y="72.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="238.000" y="72.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.8701</text>
-<text x="176.000" y="76.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">C3</text>
-<text x="198.000" y="76.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">side</text>
-<text x="216.000" y="76.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="238.000" y="76.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
-<text x="176.000" y="83.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Ø5/8 drill thru (motor cable; fit a grommet)</text>
-<text x="176.000" y="86.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D</text>
-<text x="198.000" y="86.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
-<text x="216.000" y="86.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.6654</text>
-<text x="238.000" y="86.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.4724</text>
-<text x="176.000" y="94.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Ø7/32 drill thru (#10-24 SHCS from inside into</text>
-<text x="176.000" y="97.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">clevis B)</text>
-<text x="176.000" y="100.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E1</text>
-<text x="198.000" y="100.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
-<text x="216.000" y="100.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.8110</text>
-<text x="238.000" y="100.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.2992</text>
-<text x="176.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E2</text>
-<text x="198.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
-<text x="216.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.8110</text>
-<text x="238.000" y="103.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.2441</text>
-<text x="176.000" y="106.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E3</text>
-<text x="198.000" y="106.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
-<text x="216.000" y="106.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.5197</text>
-<text x="238.000" y="106.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.2992</text>
-<text x="176.000" y="110.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E4</text>
-<text x="198.000" y="110.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
-<text x="216.000" y="110.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.5197</text>
-<text x="238.000" y="110.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.2441</text>
-<text x="176.000" y="117.500" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
-<text x="176.000" y="121.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square to 3.331 × 3.740 and face both sides equally</text>
-<text x="180.000" y="124.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">to 0.394″.</text>
-<text x="176.000" y="127.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Stand on its bottom edge in the vise: drill and tap</text>
-<text x="180.000" y="131.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the two A holes in the top edge. Flip end for end for</text>
-<text x="180.000" y="134.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the B holes in the bottom edge.</text>
-<text x="176.000" y="137.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Stand it on each end in turn (clamp it against a</text>
-<text x="180.000" y="141.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">parallel or angle plate, it's tall) and drill and tap</text>
-<text x="180.000" y="144.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the three C holes in that end.</text>
-<text x="176.000" y="147.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Clevis B (base drawings) bolts to the outside face;</text>
-<text x="178.500" y="151.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">screws go in from inside the housing.</text>
+<polygon points="24.000,80.500 66.300,80.500 66.300,75.500 24.000,75.500" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="32.650" cy="78.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="30.587" y1="78.000" x2="34.712" y2="78.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="32.650" y1="75.938" x2="32.650" y2="80.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="34.312" y="76.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A1</text>
+<circle cx="57.650" cy="78.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="55.587" y1="78.000" x2="59.712" y2="78.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="57.650" y1="75.938" x2="57.650" y2="80.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="59.312" y="76.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A2</text>
+<circle cx="24.000" cy="80.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="22.000" y1="80.500" x2="26.000" y2="80.500" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="78.500" x2="24.000" y2="82.500" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="81.500" x2="24.000" y2="87.500" stroke="black" stroke-width="0.15"/>
+<line x1="66.300" y1="81.500" x2="66.300" y2="87.500" stroke="black" stroke-width="0.15"/>
+<line x1="24.000" y1="86.500" x2="66.300" y2="86.500" stroke="black" stroke-width="0.2"/>
+<polygon points="24.000,86.500 26.000,87.100 26.000,85.900" fill="black"/>
+<polygon points="66.300,86.500 64.300,85.900 64.300,87.100" fill="black"/>
+<text x="45.150" y="85.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.331″</text>
+<line x1="23.000" y1="80.500" x2="17.000" y2="80.500" stroke="black" stroke-width="0.15"/>
+<line x1="23.000" y1="75.500" x2="17.000" y2="75.500" stroke="black" stroke-width="0.15"/>
+<line x1="18.000" y1="80.500" x2="18.000" y2="75.500" stroke="black" stroke-width="0.2"/>
+<polygon points="18.000,75.500 17.400,77.500 18.600,77.500" fill="black"/>
+<polygon points="18.000,80.500 18.600,78.500 17.400,78.500" fill="black"/>
+<text x="17.200" y="78.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 78.000)">0.394″</text>
+<text x="24.000" y="91.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">TOP</text>
+<polygon points="88.300,80.500 130.600,80.500 130.600,33.000 88.300,33.000" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="109.450" cy="74.500" r="4.000" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="104.250" y1="74.500" x2="114.650" y2="74.500" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="109.450" y1="69.300" x2="109.450" y2="79.700" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="114.250" y="69.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">D</text>
+<circle cx="98.600" cy="64.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="96.025" y1="64.000" x2="101.175" y2="64.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="98.600" y1="61.425" x2="98.600" y2="66.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="100.775" y="62.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E1</text>
+<circle cx="98.600" cy="52.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="96.025" y1="52.000" x2="101.175" y2="52.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="98.600" y1="49.425" x2="98.600" y2="54.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="100.775" y="50.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E2</text>
+<circle cx="120.300" cy="64.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="117.725" y1="64.000" x2="122.875" y2="64.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="120.300" y1="61.425" x2="120.300" y2="66.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="122.475" y="62.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E3</text>
+<circle cx="120.300" cy="52.000" r="1.375" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="117.725" y1="52.000" x2="122.875" y2="52.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="120.300" y1="49.425" x2="120.300" y2="54.575" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="122.475" y="50.025" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">E4</text>
+<circle cx="88.300" cy="80.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="86.300" y1="80.500" x2="90.300" y2="80.500" stroke="black" stroke-width="0.3"/>
+<line x1="88.300" y1="78.500" x2="88.300" y2="82.500" stroke="black" stroke-width="0.3"/>
+<line x1="88.300" y1="81.500" x2="88.300" y2="87.500" stroke="black" stroke-width="0.15"/>
+<line x1="130.600" y1="81.500" x2="130.600" y2="87.500" stroke="black" stroke-width="0.15"/>
+<line x1="88.300" y1="86.500" x2="130.600" y2="86.500" stroke="black" stroke-width="0.2"/>
+<polygon points="88.300,86.500 90.300,87.100 90.300,85.900" fill="black"/>
+<polygon points="130.600,86.500 128.600,85.900 128.600,87.100" fill="black"/>
+<text x="109.450" y="85.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.331″</text>
+<line x1="87.300" y1="80.500" x2="81.300" y2="80.500" stroke="black" stroke-width="0.15"/>
+<line x1="87.300" y1="33.000" x2="81.300" y2="33.000" stroke="black" stroke-width="0.15"/>
+<line x1="82.300" y1="80.500" x2="82.300" y2="33.000" stroke="black" stroke-width="0.2"/>
+<polygon points="82.300,33.000 81.700,35.000 82.900,35.000" fill="black"/>
+<polygon points="82.300,80.500 82.900,78.500 81.700,78.500" fill="black"/>
+<text x="81.500" y="56.750" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 81.500 56.750)">3.740″</text>
+<text x="88.300" y="91.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">FRONT (y=0 face)</text>
+<polygon points="152.600,80.500 157.600,80.500 157.600,33.000 152.600,33.000" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="155.100" cy="43.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="153.037" y1="43.000" x2="157.162" y2="43.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="155.100" y1="40.938" x2="155.100" y2="45.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="156.763" y="41.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C1</text>
+<circle cx="155.100" cy="56.750" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="153.037" y1="56.750" x2="157.162" y2="56.750" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="155.100" y1="54.688" x2="155.100" y2="58.812" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="156.763" y="55.288" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C2</text>
+<circle cx="155.100" cy="70.500" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="153.037" y1="70.500" x2="157.162" y2="70.500" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="155.100" y1="68.438" x2="155.100" y2="72.562" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="156.763" y="69.038" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C3</text>
+<circle cx="152.600" cy="80.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="150.600" y1="80.500" x2="154.600" y2="80.500" stroke="black" stroke-width="0.3"/>
+<line x1="152.600" y1="78.500" x2="152.600" y2="82.500" stroke="black" stroke-width="0.3"/>
+<line x1="152.600" y1="81.500" x2="152.600" y2="87.500" stroke="black" stroke-width="0.15"/>
+<line x1="157.600" y1="81.500" x2="157.600" y2="87.500" stroke="black" stroke-width="0.15"/>
+<line x1="152.600" y1="86.500" x2="157.600" y2="86.500" stroke="black" stroke-width="0.2"/>
+<polygon points="152.600,86.500 154.600,87.100 154.600,85.900" fill="black"/>
+<polygon points="157.600,86.500 155.600,85.900 155.600,87.100" fill="black"/>
+<text x="155.100" y="85.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">0.394″</text>
+<line x1="151.600" y1="80.500" x2="145.600" y2="80.500" stroke="black" stroke-width="0.15"/>
+<line x1="151.600" y1="33.000" x2="145.600" y2="33.000" stroke="black" stroke-width="0.15"/>
+<line x1="146.600" y1="80.500" x2="146.600" y2="33.000" stroke="black" stroke-width="0.2"/>
+<polygon points="146.600,33.000 146.000,35.000 147.200,35.000" fill="black"/>
+<polygon points="146.600,80.500 147.200,78.500 146.000,78.500" fill="black"/>
+<text x="145.800" y="56.750" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 145.800 56.750)">3.740″</text>
+<text x="152.600" y="91.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">SIDE (x=0 face)</text>
+<polygon points="24.000,111.500 66.300,111.500 66.300,106.500 24.000,106.500" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="32.650" cy="109.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="30.587" y1="109.000" x2="34.712" y2="109.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="32.650" y1="106.938" x2="32.650" y2="111.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="34.312" y="107.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">B1</text>
+<circle cx="57.650" cy="109.000" r="0.863" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="55.587" y1="109.000" x2="59.712" y2="109.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="57.650" y1="106.938" x2="57.650" y2="111.062" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="59.312" y="107.538" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">B2</text>
+<circle cx="24.000" cy="111.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="22.000" y1="111.500" x2="26.000" y2="111.500" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="109.500" x2="24.000" y2="113.500" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="112.500" x2="24.000" y2="118.500" stroke="black" stroke-width="0.15"/>
+<line x1="66.300" y1="112.500" x2="66.300" y2="118.500" stroke="black" stroke-width="0.15"/>
+<line x1="24.000" y1="117.500" x2="66.300" y2="117.500" stroke="black" stroke-width="0.2"/>
+<polygon points="24.000,117.500 26.000,118.100 26.000,116.900" fill="black"/>
+<polygon points="66.300,117.500 64.300,116.900 64.300,118.100" fill="black"/>
+<text x="45.150" y="116.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.331″</text>
+<line x1="23.000" y1="111.500" x2="17.000" y2="111.500" stroke="black" stroke-width="0.15"/>
+<line x1="23.000" y1="106.500" x2="17.000" y2="106.500" stroke="black" stroke-width="0.15"/>
+<line x1="18.000" y1="111.500" x2="18.000" y2="106.500" stroke="black" stroke-width="0.2"/>
+<polygon points="18.000,106.500 17.400,108.500 18.600,108.500" fill="black"/>
+<polygon points="18.000,111.500 18.600,109.500 17.400,109.500" fill="black"/>
+<text x="17.200" y="109.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 109.000)">0.394″</text>
+<text x="24.000" y="122.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">BOTTOM (part flipped over its X axis)</text>
+<text x="176.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">ID</text>
+<text x="198.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">view</text>
+<text x="216.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">X in</text>
+<text x="238.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Y in</text>
+<line x1="176.000" y1="34.500" x2="272.000" y2="34.500" stroke="black" stroke-width="0.3"/>
+<text x="176.000" y="38.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep (gear plate)</text>
+<text x="176.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A1</text>
+<text x="198.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
+<text x="216.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.6811</text>
+<text x="238.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="176.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A2</text>
+<text x="198.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
+<text x="216.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.6496</text>
+<text x="238.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="176.000" y="52.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep (bottom plate)</text>
+<text x="176.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">B1</text>
+<text x="198.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
+<text x="216.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.6811</text>
+<text x="238.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="176.000" y="58.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">B2</text>
+<text x="198.000" y="58.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
+<text x="216.000" y="58.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.6496</text>
+<text x="238.000" y="58.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="176.000" y="66.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep, both ends (side</text>
+<text x="176.000" y="69.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">plates)</text>
+<text x="176.000" y="72.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">C1</text>
+<text x="198.000" y="72.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">side</text>
+<text x="216.000" y="72.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="238.000" y="72.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.9528</text>
+<text x="176.000" y="75.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">C2</text>
+<text x="198.000" y="75.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">side</text>
+<text x="216.000" y="75.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="238.000" y="75.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.8701</text>
+<text x="176.000" y="79.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">C3</text>
+<text x="198.000" y="79.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">side</text>
+<text x="216.000" y="79.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="238.000" y="79.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
+<text x="176.000" y="86.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Ø5/8 drill thru (motor cable; fit a grommet)</text>
+<text x="176.000" y="89.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D</text>
+<text x="198.000" y="89.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
+<text x="216.000" y="89.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.6654</text>
+<text x="238.000" y="89.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.4724</text>
+<text x="176.000" y="97.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Ø7/32 drill thru (#10-24 SHCS from inside into</text>
+<text x="176.000" y="100.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">clevis B)</text>
+<text x="176.000" y="103.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E1</text>
+<text x="198.000" y="103.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
+<text x="216.000" y="103.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.8110</text>
+<text x="238.000" y="103.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.2992</text>
+<text x="176.000" y="106.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E2</text>
+<text x="198.000" y="106.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
+<text x="216.000" y="106.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.8110</text>
+<text x="238.000" y="106.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.2441</text>
+<text x="176.000" y="109.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E3</text>
+<text x="198.000" y="109.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
+<text x="216.000" y="109.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.5197</text>
+<text x="238.000" y="109.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.2992</text>
+<text x="176.000" y="113.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E4</text>
+<text x="198.000" y="113.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
+<text x="216.000" y="113.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.5197</text>
+<text x="238.000" y="113.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.2441</text>
+<text x="176.000" y="120.500" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="176.000" y="124.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square to 3.331 × 3.740 and face both sides equally</text>
+<text x="180.000" y="127.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">to 0.394″.</text>
+<text x="176.000" y="130.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Stand on its bottom edge in the vise: drill and tap</text>
+<text x="180.000" y="134.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the two A holes in the top edge. Flip end for end for</text>
+<text x="180.000" y="137.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the B holes in the bottom edge.</text>
+<text x="176.000" y="140.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Stand it on each end in turn (clamp it against a</text>
+<text x="180.000" y="144.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">parallel or angle plate, it's tall) and drill and tap</text>
+<text x="180.000" y="147.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the three C holes in that end.</text>
+<text x="176.000" y="150.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Clevis B (base drawings) bolts to the outside face;</text>
+<text x="178.500" y="154.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">screws go in from inside the housing.</text>
 </svg>

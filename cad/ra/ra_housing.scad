@@ -156,7 +156,7 @@ let(h = W/2,
     wall_pts = concat([for (x = cheek_xs, s = [-1, 1]) [x, s*cy]], [for (s = [-1, 1], y = end_ys) [s*(h - end_t/2), y]]),
     ring = function(pcd, a0) [for (i = [0:5]) let(a = a0 + 60*i) [pcd/2*cos(a), pcd/2*sin(a)]],
     ew = function(south) [str("End wall (", south ? "south: cable and clevis B" : "north", ")"), 1,
-        "1/2″ 6061 plate, faced to 0.394″", [inner_y, end_t, depth], concat([
+        "1/2″ × 5″ 6061-T6511 flat bar, faced to 0.394″", [inner_y, end_t, depth], concat([
         ["front", "outline", rect(inner_y, depth)],
         ["top", "outline", rect(inner_y, end_t)],
         for (y = end_ys) ["top", "hole", y + inner_y/2, end_t/2, tap_8_32, str(T832, " (gear plate)")],
@@ -174,7 +174,7 @@ let(h = W/2,
         ["*", "note", "Clevis B (base drawings) bolts to the outside face; screws go in from inside the housing."],
         ] : [])])
 [
-  ["Gear plate", 1, "1″ 6061 plate, faced to 0.866″", [W, W, gear_t], [
+  ["Gear plate", 1, "1″ × 5″ 6061-T6511 flat bar, faced to 0.866″", [W, W, gear_t], [
     ["top", "outline", rect(W, W)],
     ["top", "hole", h, h, hd_body_d, "Ø{63.000}–{63.030} bore thru (63 H7: the gear's case fit)"],
     for (p = wall_pts) ["top", "hole", p[0] + h, p[1] + h, clr_8, str(CB8, " (into the walls)")],
@@ -188,7 +188,7 @@ let(h = W/2,
     ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the one the flange seats on) toward the tailstock, and indicate the pilot hole to run true. Take a light facing cut across that face, then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. Facing and boring in one setup is what makes the bore square to the face. If the plate won't chuck, use a boring head on the mill and fly-cut that face without unclamping."],
     ["*", "note", "4. Back on the mill, underside up (datum per the bottom view): drill #29 and tap the six #8-32 holes C, {12} deep. They're on a 2.795″ circle at 30° + every 60°; the rotary table is easiest, centered on the bore."],
   ]],
-  ["Side plate (cheek)", 2, "1/2″ 6061 plate", [W, cheek_t, depth], [
+  ["Side plate (cheek)", 2, "1/2″ × 5″ 6061-T6511 flat bar", [W, cheek_t, depth], [
     ["front", "outline", rect(W, depth)],
     ["front", "hole", h, pivot_z + depth, tap_38_16, "3/8-16 tap (5/16 drill) thru (latitude pivot shoulder bolt)"],
     ["front", "hole", lock_xz[0] + h, lock_xz[1] + depth, tap_38_16, "3/8-16 tap (5/16 drill) thru (latitude lock bolt)"],
@@ -206,13 +206,13 @@ let(h = W/2,
   ]],
   ew(false),
   ew(true),
-  ["Bottom plate", 1, "1/2″ 6061 plate", [W, W, bottom_t], [
+  ["Bottom plate", 1, "1/2″ × 5″ 6061-T6511 flat bar, faced to 0.472″", [W, W, bottom_t], [
     ["bottom", "outline", rect(W, W)],
     for (p = wall_pts) ["bottom", "hole", p[0] + h, h - p[1], clr_8, str(CB8, " from the bottom (into the walls)")],
     ["*", "note", "1. Square to 4.331 × 4.331 and face to 0.472″."],
     ["*", "note", "2. Bottom face up: drill #16 and counterbore the ten A holes, {4.5} deep."],
   ]],
-  ["Motor adapter (datum at center)", 1, "3-1/4″ 6061 round, 1-1/4″ long", [pilot_disk_d, pilot_disk_d, adapter_t], [
+  ["Motor adapter (datum at center)", 1, "3-1/4″ 6061 round", [pilot_disk_d, pilot_disk_d, adapter_t], [
     ["top", "outline", circ(pilot_disk_d)],
     ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot)")],
     ["top", "hole", 0, 0, 16, "Ø5/8 drill thru (shaft and sleeve)"],

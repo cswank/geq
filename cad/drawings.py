@@ -21,7 +21,7 @@ from collections import OrderedDict
 from xml.sax.saxutils import escape
 
 PAGE_W, PAGE_H = 279.4, 215.9
-VIEW_BOX = (8, 26, 160, 207)          # x0, y0, x1, y1 for the views
+VIEW_BOX = (8, 29, 160, 207)          # x0, y0, x1, y1 for the views
 TABLE_X0, TABLE_X1 = 176, 272
 SCALES = [1, 0.5, 0.4, 0.25]          # 1:1, 1:2, 1:2.5, 1:4
 VIEW_ORDER = ["top", "outer", "front", "side", "bottom", "inner"]
@@ -191,7 +191,7 @@ def draw_part(part, path, page, title):
 
     svg = Svg()
     header(svg, name, f"Qty {qty}   ·   Stock: {stock}   ·   Finished {inch(size[0], 3)} × {inch(size[1], 3)} × "
-           f"{inch(size[2], 3)} in", title, page)
+           f"{inch(size[2], 3)} in", title, page, line2=saw_blank(name, stock, size))
     svg.text(PAGE_W - 8, 17, f"inches · ⊕ = datum (0,0) · scale 1:{fmt(1 / scale)} · break all edges",
              size=3, anchor="end")
 
@@ -256,7 +256,7 @@ def draw_part(part, path, page, title):
         svg.text(tx(umin), yb + 5, VIEW_TITLE[vname], size=2.8, weight="bold")
 
     # feature table
-    y = 30
+    y = 33
     cols = [TABLE_X0, TABLE_X0 + 22, TABLE_X0 + 40, TABLE_X0 + 62]
     svg.text(cols[0], y, "ID", size=2.6, weight="bold")
     svg.text(cols[1], y, "view", size=2.6, weight="bold")
@@ -301,7 +301,7 @@ def draw_part(part, path, page, title):
             svg.text(cols[0], y + 6, "Notes and machining sequence: next page", size=2.6, weight="bold")
             cont = Svg()
             header(cont, f"{name} — notes and sequence", "", title, page)
-            write_notes(cont, 8, 30, notes, 120)
+            write_notes(cont, 8, 33, notes, 120)
             extra_path = path.replace(".svg", "-notes.svg")
             cont.save(extra_path)
             extra.append(extra_path)
@@ -332,11 +332,13 @@ def write_notes(svg, x, y, notes, width):
     return y
 
 
-def header(svg, name, subtitle, title, page):
-    svg.line(8, 22, PAGE_W - 8, 22, w=0.4)
+def header(svg, name, subtitle, title, page, line2=""):
+    svg.line(8, 25, PAGE_W - 8, 25, w=0.4)
     svg.text(8, 10, name, size=5, weight="bold")
     if subtitle:
-        svg.text(8, 17, subtitle, size=3)
+        svg.text(8, 16, subtitle, size=3)
+    if line2:
+        svg.text(8, 21.5, line2, size=3, weight="bold")
     sheet = f"   sheet {page}" if page else ""
     svg.text(PAGE_W - 8, 10, f"GEQ mount — {title}{sheet}", size=3, anchor="end")
 
@@ -409,12 +411,12 @@ def cover(path, title, n_parts):
     header(svg, "How to use these drawings", f"{n_parts} parts · dimensions in inches · shop practice for a manual mill and lathe",
            title, 0)
     col_w, cols = 128, [8, 8 + 128 + 7.4]
-    col, y = 0, 32
+    col, y = 0, 35
     for head, para in COVER:
         lines = wrap(para, 92)
         need = 4 + 3.4 * len(lines) + 3
         if y + need > PAGE_H - 8 and col == 0:
-            col, y = 1, 32
+            col, y = 1, 35
         svg.text(cols[col], y, head, size=3, weight="bold")
         y += 4
         for line in lines:
@@ -422,6 +424,73 @@ def cover(path, title, n_parts):
             y += 3.4
         y += 3
     svg.save(path)
+
+
+def frac16(x):
+    """Inches rounded up to the next 1/16, as a mixed fraction: 11-5/16″."""
+    n = math.ceil(x * 16 - 1e-6)
+    whole, rem = divmod(n, 16)
+    if rem == 0:
+        return f"{whole}″"
+    g = math.gcd(rem, 16)
+    f = f"{rem // g}/{16 // g}"
+    return f"{whole}-{f}″" if whole else f"{f}″"
+
+
+def parse_len(s):
+    """'1-3/4' -> 1.75, '3/4' -> 0.75, '6' -> 6.0 (inches)."""
+    whole, _, frac = s.partition("-") if "/" in s and "-" in s else ("0", "", s) if "/" in s else (s, "", "")
+    val = float(whole)
+    if frac:
+        n, den = frac.split("/")
+        val += float(n) / float(den)
+    return val
+
+
+def stock_section(stock):
+    """The stock's cross-section in inches: [t] for plate, [t, w] for flat
+    bar, [a, a] for square bar, [d, d] for round bar or rod; None if unknown."""
+    m = re.match(r"\s*(\d+(?:\.\d+)?)\s*mm\b", stock)
+    if m:
+        a = float(m.group(1)) / 25.4
+        return [a, a]
+    m = re.match(r"\s*([\d/\-]+)″(?:\s*×\s*([\d/\-]+)″|\s+(square))?", stock)
+    if not m:
+        return None
+    a = parse_len(m.group(1))
+    if m.group(2):
+        return sorted([a, parse_len(m.group(2))])
+    if m.group(3) or re.search(r"\b(round|rod)\b", stock):
+        return [a, a]
+    return [a]
+
+
+def saw_blank(name, stock, size):
+    """What to saw: the stock's section supplies the finished sizes it can
+    (milled down), and every other size gets 1/16″ a side to mill clean."""
+    dims = [s / 25.4 for s in size]
+    section = stock_section(stock)
+    if section is None:
+        return ""
+    free = list(dims)
+    rips = []
+    for c in sorted(section):                     # each stock size covers the largest finished size that fits
+        fits = [x for x in free if x <= c + 1e-3]
+        if fits:
+            x = max(fits)
+            free.remove(x)
+            if c - x > 0.5:                       # a lot to mill off: saw it narrower first
+                rips.append(f"rip the {frac16(c)} side to {frac16(x + 0.125)}")
+    cuts = [frac16(x + 0.125) for x in sorted(free, reverse=True)]
+    round_stock = bool(re.search(r"\b(round|rod)\b", stock)) or "mm" in stock.split(" ")[1:2]
+    grip = " plus what the chuck needs to grip" if round_stock and free and max(free) < 3 else ""
+    rip = ("; " + ", ".join(rips)) if rips else ""
+    if not cuts:
+        return "Saw blank: use the stock as-is" + rip
+    if len(cuts) == 1:
+        tail = rip[2:] if rips else ("turn to finish" if grip or round_stock else "the stock's section gives the other sizes; mill to finish")
+        return f"Saw blank: {cuts[0]} long{grip}   ·   {tail}"
+    return f"Saw blank: {' × '.join(cuts)} from the plate   ·   finished + 1/16″ a side to mill clean"
 
 
 def wrap(s, n):

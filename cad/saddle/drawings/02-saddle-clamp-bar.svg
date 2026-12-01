@@ -1,72 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
 <rect width="100%" height="100%" fill="white"/>
-<line x1="8.000" y1="22.000" x2="271.400" y2="22.000" stroke="black" stroke-width="0.4"/>
+<line x1="8.000" y1="25.000" x2="271.400" y2="25.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Saddle clamp bar</text>
-<text x="8.000" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1/2″ square 6061 bar   ·   Finished 0.381 × 3.150 × 0.394 in</text>
+<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1/2″ square 6061 bar   ·   Finished 0.381 × 3.150 × 0.394 in</text>
+<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Saw blank: 3-5/16″ long   ·   the stock's section gives the other sizes; mill to finish</text>
 <text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — saddle   sheet 2</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:1 · break all edges</text>
-<polygon points="24.000,40.000 104.000,40.000 104.000,30.000 24.000,30.000" fill="none" stroke="black" stroke-width="0.45"/>
-<circle cx="44.000" cy="35.000" r="3.250" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="39.550" y1="35.000" x2="48.450" y2="35.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="44.000" y1="30.550" x2="44.000" y2="39.450" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="48.050" y="31.150" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A1</text>
-<circle cx="84.000" cy="35.000" r="3.250" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="79.550" y1="35.000" x2="88.450" y2="35.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<line x1="84.000" y1="30.550" x2="84.000" y2="39.450" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
-<text x="88.050" y="31.150" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A2</text>
-<circle cx="24.000" cy="40.000" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="22.000" y1="40.000" x2="26.000" y2="40.000" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="38.000" x2="24.000" y2="42.000" stroke="black" stroke-width="0.3"/>
-<line x1="24.000" y1="41.000" x2="24.000" y2="47.000" stroke="black" stroke-width="0.15"/>
-<line x1="104.000" y1="41.000" x2="104.000" y2="47.000" stroke="black" stroke-width="0.15"/>
-<line x1="24.000" y1="46.000" x2="104.000" y2="46.000" stroke="black" stroke-width="0.2"/>
-<polygon points="24.000,46.000 26.000,46.600 26.000,45.400" fill="black"/>
-<polygon points="104.000,46.000 102.000,45.400 102.000,46.600" fill="black"/>
-<text x="64.000" y="45.200" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.150″</text>
-<line x1="23.000" y1="40.000" x2="17.000" y2="40.000" stroke="black" stroke-width="0.15"/>
-<line x1="23.000" y1="30.000" x2="17.000" y2="30.000" stroke="black" stroke-width="0.15"/>
-<line x1="18.000" y1="40.000" x2="18.000" y2="30.000" stroke="black" stroke-width="0.2"/>
-<polygon points="18.000,30.000 17.400,32.000 18.600,32.000" fill="black"/>
-<polygon points="18.000,40.000 18.600,38.000 17.400,38.000" fill="black"/>
-<text x="17.200" y="35.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 35.000)">0.394″</text>
-<text x="24.000" y="51.000" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">OUTER FACE</text>
-<polygon points="128.679,40.000 135.679,40.000 135.679,30.000 126.000,30.000" fill="none" stroke="black" stroke-width="0.45"/>
-<circle cx="126.000" cy="40.000" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
-<line x1="124.000" y1="40.000" x2="128.000" y2="40.000" stroke="black" stroke-width="0.3"/>
-<line x1="126.000" y1="38.000" x2="126.000" y2="42.000" stroke="black" stroke-width="0.3"/>
-<line x1="126.000" y1="41.000" x2="126.000" y2="47.000" stroke="black" stroke-width="0.15"/>
-<line x1="135.679" y1="41.000" x2="135.679" y2="47.000" stroke="black" stroke-width="0.15"/>
-<line x1="126.000" y1="46.000" x2="135.679" y2="46.000" stroke="black" stroke-width="0.2"/>
-<polygon points="126.000,46.000 128.000,46.600 128.000,45.400" fill="black"/>
-<polygon points="135.679,46.000 133.679,45.400 133.679,46.600" fill="black"/>
-<text x="130.840" y="45.200" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">0.381″</text>
-<line x1="125.000" y1="40.000" x2="119.000" y2="40.000" stroke="black" stroke-width="0.15"/>
-<line x1="125.000" y1="30.000" x2="119.000" y2="30.000" stroke="black" stroke-width="0.15"/>
-<line x1="120.000" y1="40.000" x2="120.000" y2="30.000" stroke="black" stroke-width="0.2"/>
-<polygon points="120.000,30.000 119.400,32.000 120.600,32.000" fill="black"/>
-<polygon points="120.000,40.000 120.600,38.000 119.400,38.000" fill="black"/>
-<text x="119.200" y="35.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 119.200 35.000)">0.394″</text>
-<text x="126.000" y="51.000" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">FRONT (y=0 face)</text>
-<text x="176.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">ID</text>
-<text x="198.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">view</text>
-<text x="216.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">X in</text>
-<text x="238.000" y="30.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Y in</text>
-<line x1="176.000" y1="31.500" x2="272.000" y2="31.500" stroke="black" stroke-width="0.3"/>
-<text x="176.000" y="35.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Ø0.256″ × 0.059″ deep seats for the knob tips (on</text>
-<text x="176.000" y="38.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">the back face)</text>
-<text x="176.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A1</text>
-<text x="198.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">outer</text>
-<text x="216.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
-<text x="238.000" y="42.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="176.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A2</text>
-<text x="198.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">outer</text>
-<text x="216.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.3622</text>
-<text x="238.000" y="45.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
-<text x="176.000" y="52.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
-<text x="176.000" y="56.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square the 1/2″ bar to 3.150″ long and to the</text>
-<text x="180.000" y="59.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">finished width and height.</text>
-<text x="176.000" y="63.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Mill the 15° face in the same setup as the body's</text>
-<text x="180.000" y="66.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">fixed jaw: 0.276″ wide at the bottom, 0.381″ at the top.</text>
-<text x="176.000" y="69.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Back face up: the two shallow seats, lined up with</text>
-<text x="180.000" y="73.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the body's knob holes. Break all edges.</text>
+<polygon points="24.000,43.000 104.000,43.000 104.000,33.000 24.000,33.000" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="44.000" cy="38.000" r="3.250" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="39.550" y1="38.000" x2="48.450" y2="38.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="44.000" y1="33.550" x2="44.000" y2="42.450" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="48.050" y="34.150" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A1</text>
+<circle cx="84.000" cy="38.000" r="3.250" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="79.550" y1="38.000" x2="88.450" y2="38.000" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="84.000" y1="33.550" x2="84.000" y2="42.450" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="88.050" y="34.150" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">A2</text>
+<circle cx="24.000" cy="43.000" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="22.000" y1="43.000" x2="26.000" y2="43.000" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="41.000" x2="24.000" y2="45.000" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="44.000" x2="24.000" y2="50.000" stroke="black" stroke-width="0.15"/>
+<line x1="104.000" y1="44.000" x2="104.000" y2="50.000" stroke="black" stroke-width="0.15"/>
+<line x1="24.000" y1="49.000" x2="104.000" y2="49.000" stroke="black" stroke-width="0.2"/>
+<polygon points="24.000,49.000 26.000,49.600 26.000,48.400" fill="black"/>
+<polygon points="104.000,49.000 102.000,48.400 102.000,49.600" fill="black"/>
+<text x="64.000" y="48.200" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">3.150″</text>
+<line x1="23.000" y1="43.000" x2="17.000" y2="43.000" stroke="black" stroke-width="0.15"/>
+<line x1="23.000" y1="33.000" x2="17.000" y2="33.000" stroke="black" stroke-width="0.15"/>
+<line x1="18.000" y1="43.000" x2="18.000" y2="33.000" stroke="black" stroke-width="0.2"/>
+<polygon points="18.000,33.000 17.400,35.000 18.600,35.000" fill="black"/>
+<polygon points="18.000,43.000 18.600,41.000 17.400,41.000" fill="black"/>
+<text x="17.200" y="38.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 38.000)">0.394″</text>
+<text x="24.000" y="54.000" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">OUTER FACE</text>
+<polygon points="128.679,43.000 135.679,43.000 135.679,33.000 126.000,33.000" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="126.000" cy="43.000" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="124.000" y1="43.000" x2="128.000" y2="43.000" stroke="black" stroke-width="0.3"/>
+<line x1="126.000" y1="41.000" x2="126.000" y2="45.000" stroke="black" stroke-width="0.3"/>
+<line x1="126.000" y1="44.000" x2="126.000" y2="50.000" stroke="black" stroke-width="0.15"/>
+<line x1="135.679" y1="44.000" x2="135.679" y2="50.000" stroke="black" stroke-width="0.15"/>
+<line x1="126.000" y1="49.000" x2="135.679" y2="49.000" stroke="black" stroke-width="0.2"/>
+<polygon points="126.000,49.000 128.000,49.600 128.000,48.400" fill="black"/>
+<polygon points="135.679,49.000 133.679,48.400 133.679,49.600" fill="black"/>
+<text x="130.840" y="48.200" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">0.381″</text>
+<line x1="125.000" y1="43.000" x2="119.000" y2="43.000" stroke="black" stroke-width="0.15"/>
+<line x1="125.000" y1="33.000" x2="119.000" y2="33.000" stroke="black" stroke-width="0.15"/>
+<line x1="120.000" y1="43.000" x2="120.000" y2="33.000" stroke="black" stroke-width="0.2"/>
+<polygon points="120.000,33.000 119.400,35.000 120.600,35.000" fill="black"/>
+<polygon points="120.000,43.000 120.600,41.000 119.400,41.000" fill="black"/>
+<text x="119.200" y="38.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 119.200 38.000)">0.394″</text>
+<text x="126.000" y="54.000" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">FRONT (y=0 face)</text>
+<text x="176.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">ID</text>
+<text x="198.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">view</text>
+<text x="216.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">X in</text>
+<text x="238.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Y in</text>
+<line x1="176.000" y1="34.500" x2="272.000" y2="34.500" stroke="black" stroke-width="0.3"/>
+<text x="176.000" y="38.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Ø0.256″ × 0.059″ deep seats for the knob tips (on</text>
+<text x="176.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">the back face)</text>
+<text x="176.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A1</text>
+<text x="198.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">outer</text>
+<text x="216.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
+<text x="238.000" y="45.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="176.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A2</text>
+<text x="198.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">outer</text>
+<text x="216.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.3622</text>
+<text x="238.000" y="48.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.1969</text>
+<text x="176.000" y="55.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="176.000" y="59.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square the 1/2″ bar to 3.150″ long and to the</text>
+<text x="180.000" y="62.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">finished width and height.</text>
+<text x="176.000" y="66.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Mill the 15° face in the same setup as the body's</text>
+<text x="180.000" y="69.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">fixed jaw: 0.276″ wide at the bottom, 0.381″ at the top.</text>
+<text x="176.000" y="72.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Back face up: the two shallow seats, lined up with</text>
+<text x="180.000" y="76.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the body's knob holes. Break all edges.</text>
 </svg>
