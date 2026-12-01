@@ -28,13 +28,51 @@ Cutting the 15° faces on the G0704: lay the part with its length along the
 table's Y axis, tilt the head 15°, and side-mill.  Re-tram afterwards.  Or
 hold it in the vise on a 15° angle block with the head square.
 
-* Hardware
+* Shop drawings
 
-| Joint              | Hardware                                   | Qty |
-|--------------------+--------------------------------------------+-----|
-| Saddle → Dec output | M5 × 20 SHCS (through the spacer)         |   6 |
-| Locating dowel     | ø10 m6 × 14 (check the output bore depth)  |   1 |
-| Clamp              | 1/4-20 × 1" thumb screw or knob            |   2 |
+Inches, one page per part, with machining sequences:
+=drawings/saddle-drawings.pdf=.  Regenerate after changing the model:
 
-Fit a safety screw in the end of the dovetail bar so a loose clamp can't
-drop the scope.
+  python3 ../drawings.py saddle.scad drawings
+
+* Bill of materials
+
+** Aluminum (6061-T6 / T6511)
+
+| Stock                       | Makes                                         |
+|-----------------------------+-----------------------------------------------|
+| 1″ × 3″ flat bar, 3-1/2″    | Saddle body (2.854 × 3.150 × 0.866″)          |
+| 1/2″ square bar, 3-1/2″     | Clamp bar (0.381 × 3.150 × 0.394″)            |
+
+The output spacer under the saddle is drawn with the RA housing (it makes
+two).
+
+** Purchased parts
+
+| Part                                                         | Qty |
+|--------------------------------------------------------------+-----|
+| Vixen-style dovetail bar for the scope (44 mm base), if it doesn't have one | 1 |
+
+** Hardware (McMaster search terms)
+
+| Search                                       | Spec                       | Need | Where                                    |
+|----------------------------------------------+----------------------------+------+------------------------------------------|
+| Alloy Steel Socket Head Screw, class 12.9    | M5 × 0.8 × 20 mm           |    6 | saddle → Dec output, through the spacer (10.8 N·m) |
+| Dowel Pin, alloy steel                       | 10 mm × 14 mm              |    1 | saddle → Dec output center bore (check its depth) |
+| Knurled-Head Thumb Screw (or a 1/4-20 clamping knob) | 1/4″-20 × 1″      |    2 | clamp knobs                              |
+| Socket Head Screw or Thumb Screw             | 1/4″-20 or #10-24, short   |    1 | safety stop in the end of the dovetail bar |
+
+Fit the safety stop so a loose clamp can't let the bar slide out and drop the
+scope.
+
+The M5 screws and dowel here are separate from the RA/Dec ones in the RA BOM,
+which join the Dec base plate to the RA output.
+
+** Tools
+
+| Tool                             | For                                       |
+|----------------------------------+-------------------------------------------|
+| 15° angle block (or tilt the head) | the jaw and clamp bar faces             |
+| 1/4-20 tap, #7 drill             | clamp knob holes                          |
+| 7/32″ drill, 3/8″ counterbore    | M5 holes                                  |
+| 10 mm reamer                     | dowel hole (same as the Dec base plate)   |
