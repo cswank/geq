@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="8.000" y1="25.000" x2="271.400" y2="25.000" stroke="black" stroke-width="0.4"/>
+<text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Tripod adapter (datum at center) — notes and sequence</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   sheet 8</text>
+<text x="8.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="8.000" y="36.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Too big for the vise: clamp it to the mill table on two riser bars (equal height, see the first page) running across</text>
+<text x="12.000" y="39.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the plate, centered 1.25″ left of center and 3.0″ right of center (on the D2 side and the B/C side). Only the three D</text>
+<text x="12.000" y="43.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">holes go through, and both lanes miss them; A, B, C and E are blind. Two step clamps on each bar, pads directly over the</text>
+<text x="12.000" y="46.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bars. Square the edges to 7.874 × 7.874 with the side of an end mill; it is wider than the Y travel, so square two</text>
+<text x="12.000" y="49.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">edges, then turn it 90° for the other two. Mark the center, the datum, on both faces.</text>
+<text x="8.000" y="53.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Top up, part centered under the spindle with the datum at center: drill 31/64 and ream A 0.315″ deep; drill 23/64 and</text>
+<text x="12.000" y="56.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">ream B 0.630″ deep.</text>
+<text x="8.000" y="59.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Drill and tap C, and drill and counterbore D, from the X/Y positions in the table: they're all within 2.8″ of center,</text>
+<text x="12.000" y="63.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">so one setup reaches them. (Or index them on the rotary table if the part clamps to it.)</text>
+<text x="8.000" y="66.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Octagon corners (cosmetic; ±0.020″ is fine): scribe the eight flats, 3.937″ from center, and saw the four corners off</text>
+<text x="12.000" y="69.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">just outside the lines. File to the lines, or mill them with the plate clamped at 45°. To check 45° without a DRO:</text>
+<text x="12.000" y="73.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">indicate the plate's original edge, move exactly 1.000″ in X and 1.000″ in Y, and adjust until the indicator reads the</text>
+<text x="12.000" y="76.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">same at both points.</text>
+<text x="8.000" y="79.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Bottom up: drill 27/64 0.591″ deep and tap 1/2-13; there is only about 0.09″ of metal between this hole and A, so</text>
+<text x="12.000" y="83.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">stop at depth.</text>
+</svg>

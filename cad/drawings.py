@@ -385,10 +385,14 @@ COVER = [
     ("Big plates without a vise",
      "Clamp them to the mill table: four step clamps near the corners, each stud close to the part, the step "
      "block a little higher than the part so the clamp tilts slightly down onto it, and aluminum or paper shims "
-     "under the pads. Set the part on a sacrificial board (MDF or plywood) so drills and end mills can go through. "
+     "under the pads. Set the part on riser bars so drills and end mills can go through into air: aluminum bars "
+     "about 1″ square, a little longer than the part is wide, with their tops milled in one vise setup so they "
+     "are exactly the same height (or a matched set of parallels or 1-2-3 blocks). Each drawing says where the "
+     "bars go: in lanes no through hole or slot crosses, inside the outline so the edges can be squared. Put "
+     "every clamp pad directly over a bar, or the clamp bends the plate. "
      "Before the final tightening, run an indicator along one edge while moving X and tap the part until it reads "
      "the same end to end. Square the edges with the side of an end mill, re-clamping to reach each one, and "
-     "move clamps out of the way of the holes in each setup."),
+     "move clamps out of the way of the holes in each setup, always to another spot over a bar."),
     ("Counterbores and depths",
      "Use a counterbore with a pilot, or an end mill of the head size. Touch the tool on the face, zero the "
      "quill or knee there, then go to the depth listed."),
