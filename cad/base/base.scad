@@ -74,7 +74,7 @@ hold_a   = 35;
 az_sweep = 8;            // ± degrees of azimuth the slots allow (the screws allow ±7)
 
 adapter_t  = 25.4;       // 1" plate
-adapter_af = 203.2;      // octagon across flats: the 8" bar's own width, so its edges need no milling
+adapter_af = 203.2;      // octagon across flats: the 8" × 8" piece as cut, so its edges need no milling
 tripod_pcd = 129.5;      // head has 6 holes at 60°, measured 4.837" inner /
                          // 5.362" outer edges (5/16-18, test-fitted).  We use 3.
 tripod_a0  = 60;         // clocking; clears the pins and hold-downs.  The
@@ -328,7 +328,7 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["*", "note", "3. Drill #7 straight through both posts in one pass and tap 1/4-20 through both, so the thumb screws line up."],
     ["*", "note", "4. Bottom up: drill and tap the two mounting holes in the posts."],
   ]],
-  ["Tripod adapter (datum at center)", 1, "1″ × 8″ 6061-T6511 flat bar, 8″ long", [adapter_af, adapter_af, adapter_t], [
+  ["Tripod adapter (datum at center)", 1, "1″ × 8″ × 8″ 6061 plate, cut to size by the supplier", [adapter_af, adapter_af, adapter_t], [
     ["top", "outline", [for (i = [0:7]) let(a = 22.5 + 45*i, r = adapter_af/2/cos(22.5)) [r*cos(a), r*sin(a)]]],
     ["top", "hole", 0, 0, 12.7, "Ø1/2 ream × {8} deep (press in the 1/2 × 1 azimuth pivot dowel)"],
     ["top", "hole", az_pin_x - az_x, 0, az_pin_d, "Ø3/8 ream × {16} deep (press in the 3/8 × 2-1/4 dowel)"],
@@ -339,14 +339,14 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
          "Ø21/64 drill thru, cbore Ø17/32 × {8.5} deep for 5/16 SHCS (tripod head)"],
     ["bottom", "outline", [for (i = [0:7]) let(a = 22.5 + 45*i, r = adapter_af/2/cos(22.5)) [r*cos(a), r*sin(a)]]],
     ["bottom", "hole", 0, 0, tap_12_13, "1/2-13 tap (27/64 drill) × {15} deep (Meade tension rod)"],
-    ["*", "blank", "Saw blank: 8″ long, as square as the saw cuts it   ·   no squaring: the outline is cosmetic and the datum is the center"],
-    ["*", "note", "1. No squaring: the outline is cosmetic, and every hole is located from the center. The bar's two factory edges are two of the flats; the two sawn ends are two more (within 1/32″ of 8″ is fine). File the saw marks and break the edges. Measure the width and length with calipers and write them down."],
-    ["*", "note", "2. Clamp it to the mill table on two riser bars (equal height, see the first page) running across the plate, centered 1.25″ left of center and 3.0″ right of center (on the D2 side and the B/C side). Only the three D holes go through, and both lanes miss them; A, B, C and E are blind. Two step clamps on each bar, pads directly over the bars. Indicate one factory edge parallel to X."],
-    ["*", "note", "3. Find the center: the plate is wider than the Y travel, so the edge finder can't touch both factory edges. Pick up the near factory edge and move half the measured width in Y; pick up one sawn end and move half the measured length in X. Zero both dials there, the datum. Spot it, and scribe the center lines on both faces for later."],
+    ["*", "blank", "No saw cut: use the 8″ × 8″ piece as it came   ·   no squaring: the outline is cosmetic and the datum is the center"],
+    ["*", "note", "1. No squaring: the outline is cosmetic, and every hole is located from the center. The piece's four cut edges are four of the flats as they come (within 1/32″ of 8″ is fine). File the saw marks and break the edges. Measure the width and length with calipers and write them down."],
+    ["*", "note", "2. Clamp it to the mill table on two riser bars (equal height, see the first page) running across the plate, centered 1.25″ left of center and 3.0″ right of center (on the D2 side and the B/C side). Only the three D holes go through, and both lanes miss them; A, B, C and E are blind. Two step clamps on each bar, pads directly over the bars. Indicate one edge parallel to X."],
+    ["*", "note", "3. Find the center: the plate is wider than the Y travel, so the edge finder can't touch both edges in Y. Pick up the near edge and move half the measured width in Y; pick up one end and move half the measured length in X. Zero both dials there, the datum. Spot it, and scribe the center lines on both faces for later."],
     ["*", "note", "4. Drill 31/64 and ream A {8} deep; drill 23/64 and ream B {16} deep."],
     ["*", "note", "5. Drill and tap C, and drill and counterbore D, from the X/Y positions in the table: they're all within 2.8″ of center, so one setup reaches them without moving the part."],
     ["*", "note", "6. Octagon corners (cosmetic; ±0.020″ is fine): scribe the four 45° flats, 4.000″ from center (from the center lines: a line through the points 5.657″ out along each center line), and saw the corners off just outside the lines. File to the lines."],
-    ["*", "note", "7. Bottom up: find the center again the same way (near factory edge plus half the width, one end plus half the length); check it against the scribed lines. Drill 27/64 {15} deep and tap 1/2-13; there is only about 0.09″ of metal between this hole and A, so stop at depth."],
+    ["*", "note", "7. Bottom up: find the center again the same way (near edge plus half the width, one end plus half the length); check it against the scribed lines. Drill 27/64 {15} deep and tap 1/2-13; there is only about 0.09″ of metal between this hole and A, so stop at depth."],
   ]],
 ];
 

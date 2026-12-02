@@ -2,8 +2,8 @@
 <rect width="100%" height="100%" fill="white"/>
 <line x1="8.000" y1="25.000" x2="271.400" y2="25.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Tripod adapter (datum at center)</text>
-<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1″ × 8″ 6061-T6511 flat bar, 8″ long   ·   Finished 8.000 × 8.000 × 1.000 in</text>
-<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Saw blank: 8″ long, as square as the saw cuts it   ·   no squaring: the outline is cosmetic and the datum is the center</text>
+<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 1   ·   Stock: 1″ × 8″ × 8″ 6061 plate, cut to size by the supplier   ·   Finished 8.000 × 8.000 × 1.000 in</text>
+<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">No saw cut: use the 8″ × 8″ piece as it came   ·   no squaring: the outline is cosmetic and the datum is the center</text>
 <text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — base   sheet 8</text>
 <text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:4 · break all edges</text>
 <polygon points="74.800,47.879 59.921,33.000 38.879,33.000 24.000,47.879 24.000,68.921 38.879,83.800 59.921,83.800 74.800,68.921" fill="none" stroke="black" stroke-width="0.45"/>
