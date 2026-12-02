@@ -175,7 +175,8 @@ def draw_part(part, path, page, title):
         raise SystemExit(f"{name}: views don't fit the page")
 
     notes = [f[2] for f in feats if f[1] == "note"]
-    feats = [f for f in feats if f[1] != "note"]
+    blank = [f[2] for f in feats if f[1] == "blank"]      # a part can say its own saw cut
+    feats = [f for f in feats if f[1] not in ("note", "blank")]
     by_view = OrderedDict((v, [f for f in feats if f[0] == v]) for v in VIEW_ORDER if any(f[0] == v for f in feats))
 
     # feature IDs: one letter per distinct operation, numbered per instance
@@ -191,7 +192,7 @@ def draw_part(part, path, page, title):
 
     svg = Svg()
     header(svg, name, f"Qty {qty}   ·   Stock: {stock}   ·   Finished {inch(size[0], 3)} × {inch(size[1], 3)} × "
-           f"{inch(size[2], 3)} in", title, page, line2=saw_blank(name, stock, size))
+           f"{inch(size[2], 3)} in", title, page, line2=blank[0] if blank else saw_blank(name, stock, size))
     svg.text(PAGE_W - 8, 17, f"inches · ⊕ = datum (0,0) · scale 1:{fmt(1 / scale)} · break all edges",
              size=3, anchor="end")
 
