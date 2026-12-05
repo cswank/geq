@@ -377,6 +377,14 @@ COVER = [
      "the same direction you approached zero from; if you overshoot, back off half a turn and come in again. Count "
      "whole turns and keep a pencil tally (check how far one turn moves your table, typically 0.100″ or 0.125″). "
      "Lock the axis you aren't moving before drilling."),
+    ("Side cuts: set the dial backing out",
+     "Milling an edge with the side of an end mill (conventional), the cut pulls the part toward the cutter. If "
+     "you set the depth by moving toward the part, the slack is on that side and the table can creep into it, "
+     "locks or not, cutting deeper as it goes (the dial won't show it: it's on the screw, not the table). So set "
+     "it backing away instead. Touch off moving in, then with the locks loose turn back slowly until the table "
+     "just starts to move, and zero there. For each pass, with the cutter clear of the part, go in past the "
+     "number by a quarter turn, back out to it, and lock. Check: turning further out should be tight; turning "
+     "in should be free. Rough in 0.015–0.020″ passes, finish with 0.005″."),
     ("Holes",
      "Spot or center drill first so the drill doesn't wander. Peck deep holes and clear chips. For reamed holes, "
      "drill 1/64″ under, then ream at low rpm with cutting fluid, and don't stop or reverse inside the hole. "
