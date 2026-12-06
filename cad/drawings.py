@@ -377,14 +377,6 @@ COVER = [
      "the same direction you approached zero from; if you overshoot, back off half a turn and come in again. Count "
      "whole turns and keep a pencil tally (check how far one turn moves your table, typically 0.100″ or 0.125″). "
      "Lock the axis you aren't moving before drilling."),
-    ("Side cuts: set the dial backing out",
-     "Milling an edge with the side of an end mill (conventional), the cut pulls the part toward the cutter. If "
-     "you set the depth by moving toward the part, the slack is on that side and the table can creep into it, "
-     "locks or not, cutting deeper as it goes (the dial won't show it: it's on the screw, not the table). So set "
-     "it backing away instead. Touch off moving in, then with the locks loose turn back slowly until the table "
-     "just starts to move, and zero there. For each pass, with the cutter clear of the part, go in past the "
-     "number by a quarter turn, back out to it, and lock. Check: turning further out should be tight; turning "
-     "in should be free. Rough in 0.015–0.020″ passes, finish with 0.005″."),
     ("Holes",
      "Spot or center drill first so the drill doesn't wander. Peck deep holes and clear chips. For reamed holes, "
      "drill 1/64″ under, then ream at low rpm with cutting fluid, and don't stop or reverse inside the hole. "
@@ -400,8 +392,11 @@ COVER = [
      "bars go: in lanes no through hole or slot crosses, inside the outline so the edges can be squared. Put "
      "every clamp pad directly over a bar, or the clamp bends the plate. "
      "Before the final tightening, run an indicator along one edge while moving X and tap the part until it reads "
-     "the same end to end. Square the edges with the side of an end mill, re-clamping to reach each one, and "
-     "move clamps out of the way of the holes in each setup, always to another spot over a bar."),
+     "the same end to end. Moving a clamp can shift the plate a few thousandths even with the others tight, so set "
+     "them so a cut doesn't need a clamp moved; if one must move, watch an indicator on the part while you do it "
+     "and re-indicate before the next pass. Better still, once a plate has through holes near its middle, bolt it "
+     "down through them into a T-slot, on spacers the height of the bars: then the clamps can come off or move "
+     "freely, and the edges and ends can be cut in one pass."),
     ("Counterbores and depths",
      "Use a counterbore with a pilot, or an end mill of the head size. Touch the tool on the face, zero the "
      "quill or knee there, then go to the depth listed."),
