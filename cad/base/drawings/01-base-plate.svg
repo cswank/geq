@@ -27,6 +27,10 @@
 <text x="134.489" y="44.733" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">B2</text>
 <polygon points="130.400,67.920 135.200,67.920 135.200,57.520 130.400,57.520" fill="none" stroke="black" stroke-width="0.35"/>
 <text x="136.000" y="56.920" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C</text>
+<circle cx="32.396" cy="62.720" r="2.220" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="28.976" y1="62.720" x2="35.816" y2="62.720" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<line x1="32.396" y1="59.300" x2="32.396" y2="66.140" stroke="black" stroke-width="0.15" stroke-dasharray="1.2,0.6"/>
+<text x="35.416" y="59.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">H</text>
 <circle cx="24.000" cy="92.440" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
 <line x1="22.000" y1="92.440" x2="26.000" y2="92.440" stroke="black" stroke-width="0.3"/>
 <line x1="24.000" y1="90.440" x2="24.000" y2="94.440" stroke="black" stroke-width="0.3"/>
@@ -239,5 +243,11 @@
 <text x="198.000" y="185.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
 <text x="216.000" y="185.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.3543</text>
 <text x="238.000" y="185.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3.2205</text>
-<text x="176.000" y="194.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes and machining sequence: next page</text>
+<text x="176.000" y="192.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Ø7/16 drill thru (workholding: bolts the plate down</text>
+<text x="176.000" y="196.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">while machining; hidden under clevis A)</text>
+<text x="176.000" y="199.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">H</text>
+<text x="198.000" y="199.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
+<text x="216.000" y="199.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.8264</text>
+<text x="238.000" y="199.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.9252</text>
+<text x="176.000" y="208.500" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes and machining sequence: next page</text>
 </svg>
