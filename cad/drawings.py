@@ -379,7 +379,11 @@ COVER = [
      "Lock the axis you aren't moving before drilling."),
     ("Holes",
      "Spot or center drill first so the drill doesn't wander. Peck deep holes and clear chips. For reamed holes, "
-     "drill 1/64″ under, then ream at low rpm with cutting fluid, and don't stop or reverse inside the hole. "
+     "position by the dials and lock X and Y until the reamer is done: only Z moves between tools. Center drill, "
+     "step up through a smaller drill, finish 1/64″ under, then ream at about a third of the drilling speed "
+     "(300–400 rpm for 1/2″) with plenty of cutting fluid, feeding steadily through without stopping (a "
+     "reamer that dwells cuts oversize). Never reverse it in the hole: feed out the bottom or stop and pull "
+     "straight out. "
      "Start taps square: use the mill (power off, turn the chuck by hand) or a spring tap guide in the spindle. "
      "For blind tapped holes, drill about 1/8″ deeper than the thread depth. Spiral-point taps for through holes, "
      "spiral-flute for blind ones."),
