@@ -15,6 +15,7 @@ under the base plate in the enclosure in =../cad/electronics=.
 | =route.py=            | Freerouting, then GND pours both sides and VMOT pours       |
 | =widen.py=            | widens the router's neck-downs wherever DRC allows          |
 | =drc_summary.py=      | DRC with schematic parity                                   |
+| =jlc.py=              | JLCPCB BOM/placement files with LCSC numbers                |
 | =Makefile=            | =make=, =make route=, =make drc=, =make fab=                |
 
 The =.kicad_sch/.kicad_pcb/.kicad_pro= files open in KiCad as a normal
@@ -53,8 +54,16 @@ table in a headless KiCad).
 - [ ] Look over the layout in KiCad.  Freerouting's result is functional,
       not pretty; some motor-coil runs neck to 0.25–0.4 mm near the drivers
       (fine at ~1 A, or order 2 oz copper for margin).
-- [ ] Add LCSC part numbers for JLCPCB assembly (the BOM has MPNs for the
-      ICs; passives need picking).  Check TMC2209-LA and LMR33640ADDA stock.
+- [X] LCSC part numbers for JLCPCB assembly: =jlc.py= (run by =make fab=)
+      writes =fab/geq-jlc-bom.csv= and =fab/geq-jlc-cpl.csv= in JLCPCB's
+      format, and =fab/geq-hand.csv= for what you solder yourself.  Stock
+      as of December 2026: TMC2209-LA-T (C2150710) about 20,000,
+      LMR33640ADDAR (C2836966) about 1,700.  The 100 µF bulk caps and the
+      6.8 µH inductor weren't found at LCSC, so they're on the hand-solder
+      list (big pads, easy with an iron).
+- [ ] At upload, check pin 1 of Q1, U1, U2, U3, D1, D2 and D3 in JLCPCB's
+      placement preview: =jlc.py= rotates SOIC, HSOP and VQFN parts 270° to
+      JLCPCB's convention, and their preview is the final word.
 - [ ] Hand-solder: Pi 2×20 socket (bottom side), Pico headers/socket,
       JST-XH jacks, barrel jack, terminal, fuse holder.
 - [ ] Pi 5 powered through the header assumes a 3 A supply and limits USB

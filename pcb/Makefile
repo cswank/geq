@@ -3,7 +3,7 @@
 #   make          schematic, netlist check, placed board, ERC
 #   make route    autoroute (Freerouting, 1-15 min), pour GND/VMOT, widen necked-down traces
 #   make drc      design-rule check with schematic parity
-#   make fab      Gerbers, drill, BOM and placement files for assembly
+#   make fab      Gerbers, drill, BOM and placement files, and JLCPCB's versions (jlc.py)
 
 .PHONY: all route drc fab clean
 
@@ -36,6 +36,7 @@ fab:
 	kicad-cli pcb export pos --format csv --units mm --side both -o fab/geq-pos.csv geq.kicad_pcb
 	kicad-cli sch export bom --fields 'Reference,Value,Footprint,MPN,$${QUANTITY}' \
 		--group-by 'Value,Footprint,MPN' -o fab/geq-bom.csv geq.kicad_sch
+	python3 jlc.py
 	cd fab && python3 -c "import glob, zipfile; z = zipfile.ZipFile('geq-gerbers.zip', 'w'); [z.write(f) for f in glob.glob('*.g*') + glob.glob('*.drl')]"
 
 clean:
