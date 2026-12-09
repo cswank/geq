@@ -30,14 +30,18 @@ drc:
 	python3 drc_summary.py
 
 fab:
-	mkdir -p fab
-	kicad-cli pcb export gerbers -o fab/ geq.kicad_pcb
-	kicad-cli pcb export drill -o fab/ geq.kicad_pcb
+	rm -rf fab && mkdir -p fab
+	# only the layers a fab needs: extra User/Fab/Courtyard layers confuse
+	# JLCPCB's board-size detection
+	kicad-cli pcb export gerbers --no-x2 --no-netlist \
+		--layers F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts \
+		-o fab/ geq.kicad_pcb
+	kicad-cli pcb export drill --excellon-separate-th -o fab/ geq.kicad_pcb
 	kicad-cli pcb export pos --format csv --units mm --side both -o fab/geq-pos.csv geq.kicad_pcb
 	kicad-cli sch export bom --fields 'Reference,Value,Footprint,MPN,$${QUANTITY}' \
 		--group-by 'Value,Footprint,MPN' -o fab/geq-bom.csv geq.kicad_sch
 	python3 jlc.py
-	cd fab && python3 -c "import glob, zipfile; z = zipfile.ZipFile('geq-gerbers.zip', 'w'); [z.write(f) for f in glob.glob('*.g*') + glob.glob('*.drl')]"
+	cd fab && python3 -c "import glob, zipfile; z = zipfile.ZipFile('geq-gerbers.zip', 'w'); [z.write(f) for f in glob.glob('*.g[tbm]?') + glob.glob('*.drl')]"
 
 clean:
 	rm -rf fab geq.dsn geq.ses erc.rpt drc.json fp-info-cache
