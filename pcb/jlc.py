@@ -50,12 +50,13 @@ HAND_MPN = {
     ("Pico", "Module:RaspberryPi_Pico_Common_THT"): "Raspberry Pi Pico (soldered, or on 2x20 sockets)",
 }
 
-# JLCPCB's zero orientation differs from KiCad's for some packages
-# (the table kicad-jlcpcb-tools uses).  Check pin 1 of every polarized
-# part in JLCPCB's placement preview before paying.
+# JLCPCB's zero orientation differs from KiCad's for some packages.
+# Checked in JLCPCB's placement preview (December 2026): the SOIC MOSFET
+# and the VQFN drivers need 270; the LMR33640's HSOP model (C2836966)
+# already matches KiCad's.  Check pin 1 of every polarized part in the
+# preview before paying.
 ROTATE = [
     (r"^SOIC-", 270),
-    (r"^Texas_HSOP-", 270),
     (r"^VQFN-", 270),
 ]
 

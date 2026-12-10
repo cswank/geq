@@ -62,8 +62,9 @@ table in a headless KiCad).
       6.8 µH inductor weren't found at LCSC, so they're on the hand-solder
       list (big pads, easy with an iron).
 - [ ] At upload, check pin 1 of Q1, U1, U2, U3, D1, D2 and D3 in JLCPCB's
-      placement preview: =jlc.py= rotates SOIC, HSOP and VQFN parts 270° to
-      JLCPCB's convention, and their preview is the final word.
+      placement preview: =jlc.py= rotates the SOIC and VQFN parts 270° to
+      JLCPCB's convention (checked in their preview, December 2026; the
+      HSOP regulator needs none), and their preview is the final word.
 - [ ] Hand-solder: Pi 2×20 socket (bottom side), Pico headers/socket,
       JST-XH jacks, barrel jack, terminal, fuse holder.
 - [ ] Pi 5 powered through the header assumes a 3 A supply and limits USB
