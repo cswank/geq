@@ -22,7 +22,7 @@ LCSC = {
     ("22u 16V", "Capacitor_SMD:C_1206_3216Metric"): "C12891",       # CL31A226KAHNNNE 25 V, basic
     ("10u 50V", "Capacitor_SMD:C_1210_3225Metric"): "C412253",      # GRM32ER61H106KA12L
     ("100k", "Resistor_SMD:R_0603_1608Metric"): "C25803",           # 0603WAF1003T5E, basic
-    ("24.9k", "Resistor_SMD:R_0603_1608Metric"): "C25962",          # 0603WAF2492T5E 1%
+    ("24.3k", "Resistor_SMD:R_0603_1608Metric"): "0603WAF2432T5E",  # TODO: LCSC number for this 1% part
     ("1k", "Resistor_SMD:R_0603_1608Metric"): "C21190",             # 0603WAF1001T5E, basic
     ("10k", "Resistor_SMD:R_0603_1608Metric"): "C25804",            # 0603WAF1002T5E, basic
     ("27k", "Resistor_SMD:R_0603_1608Metric"): "C22967",            # 0603WAF2702T5E, basic
@@ -108,6 +108,9 @@ def main():
             w.writerow([ref, f"{float(p['PosX']):.4f}mm", f"{float(p['PosY']):.4f}mm",
                         "Top" if p["Side"] == "top" else "Bottom", f"{rotation(p['Package'], float(p['Rot'])):g}"])
 
+    todo = [v for v in LCSC.values() if not re.fullmatch(r"C\d+", v)]
+    if todo:
+        print(f"WARNING: no LCSC number yet for {todo}: look it up before uploading the BOM")
     missing = [k for k in LCSC if not any((r["Value"], r["Footprint"]) == k for r in bom)]
     if missing:
         raise SystemExit(f"LCSC table entries not in the BOM: {missing}")

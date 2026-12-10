@@ -7662,7 +7662,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "24.9k"
+		(property "Value" "24.3k"
 			(at 226.06 59.69 0)
 			(effects
 				(font
@@ -11944,9 +11944,15 @@
 		(at 353.06 198.12)
 		(uuid "50b04a2a-24f5-56ed-9882-7e1ec490b7a1")
 	)
-	(no_connect
-		(at 335.28 152.4)
-		(uuid "26292237-6890-57f5-9ea8-ae0896c17f0d")
+	(label "PICO_3V3"
+		(at 335.28 152.4 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "855b3c40-6ec9-54cd-819d-a5fcd9162384")
 	)
 	(no_connect
 		(at 307.34 170.18)
@@ -12231,6 +12237,88 @@
 			(justify right bottom)
 		)
 		(uuid "7dbf74ad-e290-5c2e-b791-b8540c6eb03b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 299.72 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "846cfd0e-476b-5e85-87ba-c7d2a8185834")
+		(property "Reference" "R8"
+			(at 302.26 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 302.26 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 302.26 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "672d9a75-94b6-52c1-b0f3-dc3d17b23147")
+		)
+		(pin "2"
+			(uuid "9423941d-18b4-5e33-b07d-0de1dca8869b")
+		)
+		(instances
+			(project "geq"
+				(path "/47da87ed-d12f-5cdc-8e49-8b330d5c6fa1"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "PICO_RUN"
+		(at 299.72 115.57 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "33af75b4-ef8a-52aa-b275-aecf3f01fa83")
+	)
+	(label "PICO_3V3"
+		(at 299.72 123.19 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "35643916-bbda-5dce-9baa-50cf98c2d725")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")

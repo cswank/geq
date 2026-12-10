@@ -59,6 +59,7 @@ def add_fp(board, ref, value, fpid, nets, at=None, rot=0, side="F", fields=None,
     fp.SetPath(pcbnew.KIID_PATH(f"/{gen_sch.symbol_uuid(ref)}"))
     for k, v in (fields or {}).items():
         fp.SetField(k, v)
+        fp.GetField(k).SetVisible(False)      # MPNs belong in the BOM, not on the silk
     if at:
         fp.SetPosition(mm(*at))
     if side == "B":
@@ -183,7 +184,7 @@ def main():
 
     outline(board, design.BOARD_W, design.BOARD_H)
     for s, x, y in [("RA", 16, 11), ("DEC", 46, 11), ("A1 A2 B1 B2", 31, 1.8), ("12-24V", 9, 53), ("FUSE 5A", 30, 87.5), ("Pico UART", 104, 3.5),
-                    ("GEQ mount controller", 100, 36)]:
+                    ("GEQ mount controller", 113, 38.5)]:
         text(board, s, x, y)
     text(board, "Raspberry Pi 5 / Zero 2 W", 100, 70, layer=pcbnew.B_SilkS)
 

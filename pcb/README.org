@@ -28,7 +28,7 @@ KiCad, stop regenerating it.
 - *Power in:* 5.5/2.1 barrel jack (2.5 A) or screw terminal (full current) →
   5 A mini blade fuse → P-FET reverse-polarity protection (FDS9435A, 12 V
   gate zener) → VMOT.
-- *5 V, 4 A:* LMR33640 (400 kHz) → Pi 5 V pins (back-powered through the
+- *5.1 V, 4 A:* LMR33640 (400 kHz, 5.12 V to cover the drop to the Pi) → Pi 5 V pins (back-powered through the
   header) and the Pico's VSYS through a Schottky.
 - *Drivers:* TMC2209 ×2 on the UART bus, addresses 0 (RA) and 1 (Dec),
   0.11 Ω sense resistors, VREF from their 5VOUT at 1.35 V (~1 A RMS; UART
@@ -39,12 +39,14 @@ KiCad, stop regenerating it.
   GP9; INDEX → Pico GP15 (RA) / GP13 (Dec); Pico GP14 → Pi GPIO23 (RA),
   GP12 → GPIO24 (Dec).
 - *New, unused by the code so far:* Pi GPIO25 → drivers' ENN (10 kΩ
-  pull-down, so enabled by default); Pi GPIO22 → Pico RUN (reset).
+  pull-down, so enabled by default); Pi GPIO22 → Pico RUN (reset; 10 kΩ
+  pull-up to the Pico's 3V3, so drive it low to reset and leave it an input
+  otherwise).
 - Pico UART0 (GP0/GP1) on a 3-pin header for its log output.
 
 * Status
 
-ERC 0 errors; netlist matches =design.py= (209 pins, 46 nets); routed,
+ERC 0 errors; netlist matches =design.py= (212 pins, 47 nets); routed,
 DRC clean with schematic parity.  The remaining DRC entries are
 silkscreen overlaps and "footprint library not configured" (no library
 table in a headless KiCad).
@@ -61,6 +63,8 @@ table in a headless KiCad).
       LMR33640ADDAR (C2836966) about 1,700.  The 100 µF bulk caps and the
       6.8 µH inductor weren't found at LCSC, so they're on the hand-solder
       list (big pads, easy with an iron).
+- [ ] R4 (24.3 kΩ 1 %, UNI-ROYAL 0603WAF2432T5E) needs its LCSC number in
+      =jlc.py=; =make fab= warns until it has one.
 - [ ] At upload, check pin 1 of Q1, U1, U2, U3, D1, D2 and D3 in JLCPCB's
       placement preview: =jlc.py= rotates the SOIC and VQFN parts 270° to
       JLCPCB's convention (checked in their preview, December 2026; the

@@ -20,7 +20,7 @@ PASSES = next((a for a in sys.argv[1:] if a.isdigit()), "40")
 # board's current, and the drivers' supply pins sit between fine-pitch pins
 # where the router could only reach with narrow traces.
 VMOT_POURS = [
-    (pcbnew.F_Cu, [(24, 70), (40, 70), (40, 84), (24, 84)]),     # Q1 source -> C3/C4/C5 -> U1
+    (pcbnew.F_Cu, [(24, 71), (40, 71), (40, 84), (24, 84)]),     # Q1 source -> C3/C4/C5 -> U1 (clear of C5's GND pad)
     (pcbnew.B_Cu, [(2, 12), (64, 12), (64, 50), (2, 50)]),       # under both drivers and C1/C2
 ]
 

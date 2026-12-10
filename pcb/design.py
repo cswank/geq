@@ -9,7 +9,8 @@ Signals match the existing code:
   - TMC2209 INDEX -> Pico GP15 (RA), GP13 (Dec).
   - Pico GP14 -> Pi GPIO23 (RA), GP12 -> Pi GPIO24 (Dec)   (controller/main.go)
   - Pi GPIO25 drives the drivers' ENN (pulled low = enabled by default).
-  - Pi GPIO22 drives the Pico's RUN pin, so the Pi can reset it.
+  - Pi GPIO22 drives the Pico's RUN pin (10k pull-up), so the Pi can reset it
+    by driving it low; leave it an input otherwise.
 
 Placement: board coordinates in mm from the top-left corner, top side
 unless side="B".  The board is 135 x 100; the Pi hangs under the right
@@ -119,6 +120,7 @@ PICO_PINS.update({
     "19": "RA_SIG",        # GP14
     "20": "RA_INDEX",      # GP15
     "30": "PICO_RUN",
+    "36": "PICO_3V3",      # 3V3 out: RUN pull-up
     "39": "PICO_VSYS",
 })
 for g in (3, 8, 13, 18, 23, 28, 38):
@@ -149,22 +151,24 @@ PARTS = [
          {"1": "VMOT", "2": "GND"}, (120, 40), (42, 44, 90)),
 
     # ------------------------------------------------------------ 5 V, 4 A
-    # LMR33640ADDA (400 kHz, adjustable).  Vout = 1.0 V * (1 + 100k/24.9k) = 5.02 V
+    # LMR33640ADDA (400 kHz, adjustable).  Vout = 1.0 V * (1 + 100k/24.3k) = 5.12 V,
+    # like the Pi's own 5.1 V supply: the run to the Pi header drops ~0.1 V at 3 A.
     Part("U1", "Regulator_Switching:LMR33640ADDA", "LMR33640ADDA",
          "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
          {"1": "GND", "2": "VMOT", "3": "BUCK_EN", "4": None, "5": "BUCK_FB",
           "6": "BUCK_VCC", "7": "BUCK_BOOT", "8": "BUCK_SW", "9": "GND"},
          (170, 45), (44, 72, 0), fields={"MPN": "LMR33640ADDAR"}),
     R("R2", "100k", "VMOT", "BUCK_EN", (150, 30), (38, 66, 90)),
-    C("C3", "10u 50V", "VMOT", "GND", (140, 50), (37, 74, 90), fp=C1210),
-    C("C4", "10u 50V", "VMOT", "GND", (148, 50), (37, 79, 90), fp=C1210),
-    C("C5", "100n 50V", "VMOT", "GND", (156, 50), (40.5, 78.5, 90)),
+    C("C3", "10u 50V", "VMOT", "GND", (140, 50), (37, 75, 90), fp=C1210),
+    C("C4", "10u 50V", "VMOT", "GND", (148, 50), (37, 80, 90), fp=C1210),
+    # right against VIN (pin 2) and PGND (pin 1): the high-frequency input loop
+    C("C5", "100n 50V", "VMOT", "GND", (156, 50), (39.2, 70.72, 90)),
     C("C6", "100n 50V", "BUCK_BOOT", "BUCK_SW", (190, 30), (48, 66, 0)),
     C("C7", "1u 16V", "BUCK_VCC", "GND", (190, 60), (48, 78, 0)),
     Part("L1", "Device:L", "6.8u", "Inductor_SMD:L_Bourns_SRP1038C_10.0x10.0mm",
          {"1": "BUCK_SW", "2": "+5V"}, (205, 40), (57, 70, 0), fields={"MPN": "SRP1038C-6R8M"}),
     R("R3", "100k", "+5V", "BUCK_FB", (215, 60), (48, 81.5, 0)),
-    R("R4", "24.9k", "BUCK_FB", "GND", (223, 60), (48, 84, 0)),
+    R("R4", "24.3k", "BUCK_FB", "GND", (223, 60), (48, 84, 0)),
     C("C8", "22u 16V", "+5V", "GND", (230, 45), (55, 79, 0), fp=C1206),
     C("C9", "22u 16V", "+5V", "GND", (238, 45), (55, 83, 0), fp=C1206),
     C("C10", "22u 16V", "+5V", "GND", (246, 45), (60, 79, 0), fp=C1206),
@@ -189,6 +193,9 @@ PARTS = [
          (280, 230), (78, 36, 0), fields={"MPN": "B5819W"}),
     R("R6", "1k", "PI_TX", "UART", (280, 120), (86, 36, 0)),
     R("R7", "10k", "DRV_EN", "GND", (290, 120), (92, 36, 0)),
+    # RUN's own ~50k pull-up against the Pi GPIO's default ~50k pull-down
+    # would sit mid-rail; this holds the Pico running until the Pi drives it low.
+    R("R8", "10k", "PICO_RUN", "PICO_3V3", (300, 120), (98, 36, 0)),
     Part("J6", "Connector_Generic:Conn_01x03", "Pico UART",
          "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
          {"1": "GND", "2": "PICO_TX", "3": "PICO_RX"}, (380, 230), (118, 4.5, 90))   # next to GP0/GP1,
