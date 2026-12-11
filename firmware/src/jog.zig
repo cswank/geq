@@ -5,16 +5,29 @@
 //!
 //! Wiring (the same single-wire bus as the board: TX through 1k, RX direct):
 //!
-//!   Pico GP8 (UART1 TX) --[1k]--+-- module PDN_UART
-//!   Pico GP9 (UART1 RX) --------+
-//!   Pico 3V3 -> VIO     Pico GND -> GND     module EN -> GND
-//!   MS1, MS2 -> GND for address 0 (MS1 -> VIO for address 1, set `address`)
-//!   GP14 -> button -> GND (forward)     GP15 -> button -> GND (reverse)
-//!   VM: 12-24 V with >= 100 uF across VM/GND at the module. The driver's
-//!   logic runs off VM, so it won't answer until VM is on. Set the current
-//!   with the module's Vref pot. Don't plug or unplug the motor with VM on.
+//!          Pico                             TMC2209 module
+//!   +--------------------+                  +-----------------+
+//!   | GP8  (11) UART1 TX |--[ 1k ]--+------>| PDN_UART        |
+//!   | GP9  (12) UART1 RX |----------+       |                 |
+//!   | 3V3  (36)          |----------------->| VIO             |
+//!   | GND  (38)          |----------------->| GND (logic)     |
+//!   |                    |                  | EN       -> GND |
+//!   | GP14 (19)          |--[FWD]-- GND     | MS1, MS2 -> GND |  address 0
+//!   | GP15 (20)          |--[REV]-- GND     | STEP, DIR  (nc) |
+//!   | GP0  (1)  UART0 TX |--> USB-serial RX |                 |
+//!   +--------------------+   (logs, 115200) | VM              |<--- +12-24 V
+//!                                           | GND (power)     |<--- supply -
+//!                                           | 1A, 1B          |---> coil A
+//!                                           | 2A, 2B          |---> coil B
+//!                                           +-----------------+
 //!
-//! Logs go out on GP0 (UART0 TX) at 115200.
+//!   - Put >= 100 uF across VM/GND right at the module.
+//!   - For address 1, tie MS1 to VIO instead and set `address = 1`.
+//!   - The UART pin may be labeled PDN_UART, UART or PDN, and some modules
+//!     need a solder jumper bridged to bring it out; check the silkscreen.
+//!   - The driver's logic runs off VM, so it won't answer until VM is on.
+//!   - Set the current with the module's Vref pot first.
+//!   - Don't plug or unplug the motor with VM on.
 
 const std = @import("std");
 const microzig = @import("microzig");
