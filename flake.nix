@@ -37,6 +37,7 @@
             freerouting
             python3
             librsvg      # rsvg-convert, for cad/drawings.py PDFs
+            zig_0_17     # 0.17.1, for microzig 0.17.x in firmware/
             ];
           shellHook = ''
             export PICO_SDK_PATH="${pico-sdk140}/lib/pico-sdk"

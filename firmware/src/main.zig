@@ -19,19 +19,23 @@ const dec_index = gpio.num(13);
 const ra_output = gpio.num(14);
 const ra_index = gpio.num(15);
 
-pub const microzig_options = microzig.Options{
+pub const std_options = microzig.std_options(.{
     .log_level = .debug,
     .logFn = rp2xxx.uart.log,
-};
+});
+
+comptime {
+    _ = microzig.export_startup();
+}
 
 var ra_steps: u16 = 0;
 const msg_size = @sizeOf(message);
 
 var core1_stack: [1024]u32 = undefined;
-var buf: [256]u8 = .{0} ** 256;
+var buf: [256]u8 = @splat(0);
 const address: u8 = 0x11;
 
-var timeout = time.Duration.from_ms(100);
+const timeout_ms = 100;
 
 pub const message = packed struct {
     sync: u8 = 0,
@@ -80,20 +84,20 @@ fn recv() !message {
 }
 
 fn read() !void {
-    buf = .{0} ** 256;
+    buf = @splat(0);
 
-    var to: ?time.Duration = null;
+    var deadline: time.Deadline = .no_deadline;
 
     var idx: usize = 0;
     while (idx < 256) {
-        _ = uart2.read_blocking(buf[idx .. idx + 8], to) catch |err| {
+        uart2.read_blocking(buf[idx .. idx + 8], deadline) catch |err| {
             uart2.clear_errors();
             if (err != error.Timeout) {
                 return err;
             }
             return;
         };
-        to = timeout;
+        deadline = ptime.deadline_in_ms(timeout_ms);
         idx += 8;
     }
 }
@@ -159,7 +163,7 @@ fn init() void {
     mc.launch_core1_with_stack(ra_counter, &core1_stack);
 }
 
-pub fn panic(txt: []const u8, _: ?*std.builtin.StackTrace, _: ?usize) noreturn {
+pub fn panic(txt: []const u8, _: ?*std.lang.StackTrace, _: ?usize) noreturn {
     std.log.err("panic: {s}", .{txt});
     @breakpoint();
     while (true) {}

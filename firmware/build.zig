@@ -11,13 +11,16 @@ pub fn build(b: *std.Build) void {
     const target = mb.ports.rp2xxx.boards.raspberrypi.pico;
     const optimize = b.standardOptimizeOption(.{});
 
-    const firmware = mb.add_firmware(.{
-        .name = "geq",
-        .target = target,
-        .optimize = optimize,
-        .root_source_file = b.path("src/main.zig"),
-    });
+    // geq: the mount firmware.  jog: bench jig for one TMC2209 (src/jog.zig).
+    for ([_][]const u8{ "geq", "jog" }, [_][]const u8{ "src/main.zig", "src/jog.zig" }) |name, file| {
+        const firmware = mb.add_firmware(.{
+            .name = name,
+            .target = target,
+            .optimize = optimize,
+            .root_source_file = b.path(file),
+        });
 
-    mb.install_firmware(firmware, .{});
-    mb.install_firmware(firmware, .{ .format = .elf });
+        mb.install_firmware(firmware, .{});
+        mb.install_firmware(firmware, .{ .format = .elf });
+    }
 }
