@@ -302,7 +302,17 @@ def draw_part(part, path, page, title):
             svg.text(cols[0], y + 6, "Notes and machining sequence: next page", size=2.6, weight="bold")
             cont = Svg()
             header(cont, f"{name} — notes and sequence", "", title, page)
-            write_notes(cont, 8, 33, notes, 120)
+            if 33 + notes_height(notes, 120) <= PAGE_H - 10:
+                write_notes(cont, 8, 33, notes, 120)
+            else:                                     # two columns, split between notes
+                w = 96
+                split = len(notes)
+                while split > 1 and 33 + notes_height(notes[:split], w) > PAGE_H - 10:
+                    split -= 1
+                if 33 + notes_height(notes[split:], w) > PAGE_H - 10:
+                    raise SystemExit(f"{name}: notes run off the notes page")
+                write_notes(cont, 8, 33, notes[:split], w)
+                write_notes(cont, PAGE_W / 2 + 2, 33, notes[split:], w, title="Notes (continued)")
             extra_path = path.replace(".svg", "-notes.svg")
             cont.save(extra_path)
             extra.append(extra_path)
@@ -318,9 +328,9 @@ def notes_height(notes, width):
     return 4.2 + sum(3.6 + 3.2 * (len(wrap(note(n), width)) - 1) for n in notes)
 
 
-def write_notes(svg, x, y, notes, width):
+def write_notes(svg, x, y, notes, width, title="Notes"):
     """Bulleted notes; ones starting "1. ", "2. " ... print as numbered steps."""
-    svg.text(x, y, "Notes", size=2.6, weight="bold")
+    svg.text(x, y, title, size=2.6, weight="bold")
     for n in notes:
         y += 3.6
         lines = wrap(note(n), width)
