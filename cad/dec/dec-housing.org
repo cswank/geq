@@ -1,8 +1,13 @@
 #+title: Declination housing — CSF-17-100-2UH
 
-Model: =dec_housing.scad= (OpenSCAD, parametric); gear data and shared
-helpers in =../hd17.scad=, from the Harmonic Drive CSF/CSG catalog
+Model: =dec_housing.scad= (OpenSCAD, parametric, in mm); gear data and
+shared helpers in =../hd17.scad=, from the Harmonic Drive CSF/CSG catalog
 (tables 28, 29, 31, 33) and drawing =csf-17-xx-2uh.pdf=.
+
+Everything here is in inches.  The exceptions are parts that are only sold
+in metric: the gear's own threads (M4, M5), the motor's (M3), the 8 mm
+input shaft and its 608 bearings, the GT2 pulleys and belt, and the 10 mm
+dowel.  Those keep their metric sizes so you can search for them.
 
 Shop drawings (inches, one page per part, hole tables from a datum):
 =drawings/dec_housing-drawings.pdf=.  Regenerate after changing the model:
@@ -13,44 +18,45 @@ Shop drawings (inches, one page per part, hole tables from a datum):
 
 A bolted box of 6061 plate.  +X is the Dec axis toward the saddle.
 
-- Gear plate (22 mm) carries the gear: its ø63 h7 body goes through a
-  ø63 H7 bore from inside the box and the ø79 flange seats on the inner
-  face.  The output flange stands ~3.5 mm proud of the outer face.
-- Bearing carrier pilots on the gear's ø48 h7 input spigot and bolts to the
-  flange's tapped M4 holes, so the 8 mm input shaft runs true to the wave
-  generator.  The belt never loads the wave generator.
+- Gear plate (0.866″ thick) carries the gear: its Ø2.480″ body goes
+  through a matching bore from inside the box and the Ø3.110″ flange seats
+  on the inner face.  The output flange stands about 0.14″ proud of the
+  outer face.
+- Bearing carrier pilots on the gear's Ø1.890″ input spigot and bolts to
+  the flange's tapped M4 holes, so the 8 mm input shaft runs true to the
+  wave generator.  The belt never loads the wave generator.
 - NEMA 17 on the counterweight plate, 20T → 60T GT2 (3:1), 170 mm closed
-  belt, ~43 mm centers.  Total Dec ratio 300:1.
+  belt, about 1.70″ between centers.  Total Dec ratio 300:1.
 - Counterweight shaft (3/4″ rod, 5/8-11 end) threads into the counterweight
   plate on the Dec axis; a screw and fender washer in its free end stop a
   loose weight from sliding off.
-- Base plate bolts to the RA output flange (6x M5 on ø27, ø10 dowel)
-  through a 5 mm spacer.  Every box joint is a horizontal screw, so the box
-  assembles onto a base already bolted to RA.
+- Base plate bolts to the RA output flange (6× M5 on a Ø1.063″ circle,
+  10 mm dowel) through a 0.197″ spacer.  Every box joint is a horizontal
+  screw, so the box assembles onto a base already bolted to RA.
 
-Overall ~112 × 104 × 124 mm, Dec axis 54 mm above the base bottom.
+Overall about 4.41 × 4.09 × 4.88″, Dec axis 2.126″ above the base bottom.
 
 * Parts
 
-| Part          | Qty | Stock                  | Machine                         |
-|---------------+-----+------------------------+---------------------------------|
-| Gear plate    |   1 | 1" plate, 104×104      | mill; bore on lathe 4-jaw or boring head |
-| CW plate      |   1 | 3/4" plate, 104×124    | mill, tap 5/8-11                |
-| Side          |   2 | 1/2" plate (10), 74×100 | mill                            |
-| Base          |   1 | 1/2" plate (12), 74×84 | mill                            |
-| Carrier (ø81) |   1 | ø3.25" bar, 2" long    | lathe, one setup; mill the holes |
-| Output spacer |   2 | ø1.75" bar             | lathe (one for RA, one for Dec) |
-| Input shaft   |   1 | 8 mm h6 linear rod     | cut ~62 mm, mill a D flat       |
-| CW shaft      |   1 | 3/4" steel rod, 9"     | lathe: 5/8-11 end, 1/4-20 in the free end |
+| Part            | Qty | Finished (in)            | Stock                    | Machine                                  |
+|-----------------+-----+--------------------------+--------------------------+------------------------------------------|
+| Gear plate      |   1 | 4.094 × 4.094 × 0.866    | 1″ × 5″ flat bar         | mill; bore on the lathe 4-jaw or a boring head |
+| CW plate        |   1 | 4.094 × 4.882 × 0.630    | 3/4″ × 5″ flat bar       | mill, tap 5/8-11                         |
+| Side            |   2 | 2.913 × 3.937 × 0.394    | 1/2″ × 5″ flat bar       | mill                                     |
+| Base            |   1 | 2.913 × 3.307 × 0.472    | 1/2″ × 5″ flat bar       | mill                                     |
+| Bearing carrier |   1 | Ø3.189 × 1.181           | Ø3-1/4″ round, 2″ long   | lathe, one setup; mill the holes         |
+| Output spacer   |   2 | Ø1.496 × 0.197           | Ø1-3/4″ round            | lathe (one for RA, one for Dec)          |
+| Input shaft     |   1 | 2.461 long               | 8 mm h6 linear rod       | cut to length, mill a D flat             |
+| CW shaft        |   1 | 8.000 long               | 3/4″ steel rod, 9″       | lathe: 5/8-11 end, 1/4-20 in the free end |
 
 * Critical fits
 
-| Feature                     | Size      | Tolerance                      | How                                   |
-|-----------------------------+-----------+--------------------------------+---------------------------------------|
-| Gear plate bore             | ø63 H7    | +0.030/0; ⊥ inner face 0.015   | bore and face in one setup            |
-| Carrier spigot pocket       | ø48 H7    | +0.025/0                       | same setup as bearing bore            |
-| Carrier bearing bore        | ø22 H7    | +0.021/0; coaxial to ø48 0.010 | same setup; Loctite 641 on the races  |
-| Base dowel hole             | ø10 H7    | ream                           | 10 mm m6 dowel into RA output bore    |
+| Feature                     | Size (in)       | Tolerance                          | How                                   |
+|-----------------------------+-----------------+------------------------------------+---------------------------------------|
+| Gear plate bore             | 2.4803–2.4815   | square to the inner face within 0.0006 | bore and face in one setup        |
+| Carrier spigot pocket       | 1.8898–1.8908   |                                    | same setup as the bearing bore        |
+| Carrier bearing bore        | 0.8661–0.8669   | coaxial to the spigot pocket within 0.0004 | same setup; Loctite 641 on the races |
+| Base dowel hole             | 10 mm (0.3937)  | ream                               | 10 mm dowel into the RA output bore   |
 
 Spacer and plate thicknesses aren't critical; the box can be shimmed to
 square Dec to RA (or the pointing model takes up the error).
@@ -61,20 +67,20 @@ Holes we tap are imperial; threads in the gear itself (M4 flange, M5
 output) and the motor (M3) are metric.  Coarse #10-24 holds better in
 aluminum than 10-32.
 
-| Joint                         | Screw        | Qty | Tap drill | Torque          |
-|-------------------------------+--------------+-----+-----------+-----------------|
-| Gear flange → gear plate      | #8-32 × 5/8  |   6 | #29       | 40 in-lb (4.5 Nm) |
-| Carrier → gear flange         | M4 × 30      |   6 | (gear)    | 4.5 Nm          |
-| Base → RA output (via spacer) | M5 × 20      |   6 | (gear)    | 10.8 Nm         |
-| Gear plate → base             | #10-24 × 1   |   2 | #25       | snug            |
-| Gear plate → sides            | #8-32 × 1    |   6 | #29       | snug            |
-| CW plate → base               | #10-24 × 3/4 |   2 | #25       | snug            |
-| CW plate → sides              | #8-32 × 3/4  |   6 | #29       | snug            |
-| Sides → base                  | #10-24 × 1/2 |   6 | #25       | snug            |
-| Motor → CW plate              | M3 × 20      |   4 | —         | snug            |
+| Joint                         | Screw        | Qty | Tap drill | Torque    |
+|-------------------------------+--------------+-----+-----------+-----------|
+| Gear flange → gear plate      | #8-32 × 5/8  |   6 | #29       | 40 in-lb  |
+| Carrier → gear flange         | M4 × 30 mm   |   6 | (gear)    | 40 in-lb  |
+| Base → RA output (via spacer) | M5 × 20 mm   |   6 | (gear)    | 96 in-lb  |
+| Gear plate → base             | #10-24 × 1   |   2 | #25       | snug      |
+| Gear plate → sides            | #8-32 × 1    |   6 | #29       | snug      |
+| CW plate → base               | #10-24 × 3/4 |   2 | #25       | snug      |
+| CW plate → sides              | #8-32 × 3/4  |   6 | #29       | snug      |
+| Sides → base                  | #10-24 × 1/2 |   6 | #25       | snug      |
+| Motor → CW plate              | M3 × 20 mm   |   4 | —         | snug      |
 
-Clearance and counterbores: #8 — 0.177" hole, 5/16" × 0.18" deep;
-#10 — 0.217" hole, 3/8" × 0.21" deep.  Add 2 dowels per box joint if it
+Clearance and counterbores: #8 — 0.177″ hole, 5/16″ × 0.18″ deep;
+#10 — 0.217″ hole, 3/8″ × 0.21″ deep.  Add 2 dowels per box joint if it
 shifts.
 
 * Assembly order
@@ -87,20 +93,25 @@ shifts.
 
 * Check on the real gear before cutting
 
-- [ ] Body ø63 and its length from flange seat to outer-ring face (24.1).
-      Gear plate must stay thinner than this.
+- [ ] Body Ø2.480″ and its length from the flange seat to the outer-ring
+      face (0.949″).  The gear plate must stay thinner than this.
 - [ ] Height of the outer-ring screw heads vs. the output face.  Sets the
-      spacer thickness (5 mm assumed).
-- [ ] Flange thickness (8) and spigot length past it (11.5) → carrier pocket depth.
-- [ ] Wave generator bore ø8: set screw, key, or plain?  Depth from input end.
-- [ ] Clocking of the ø4.5 through holes vs. the M4 tapped holes.
+      spacer thickness (0.197″ assumed).
+- [ ] Flange thickness (0.315″) and spigot length past it (0.453″) → carrier
+      pocket depth.
+- [ ] Wave generator bore (8 mm): set screw, key, or plain?  Depth from the
+      input end.
+- [ ] Clocking of the flange's Ø0.177″ through holes vs. its M4 tapped holes.
 
-* Loads (10 kg scope, 8 kg CW, 2.5 kg Dec, 40° latitude)
+* Loads (22 lb scope, 18 lb counterweight, 5.5 lb Dec, 40° latitude)
 
-- RA crossed-roller moment ≈ 200 N × cos 40° × 0.08 m ≈ 12 Nm, vs. 64 Nm allowed.
-- Dec bearing: scope at ~100 mm ≈ 10 Nm → ~27″ static tilt (moment
-  rigidity 7.75e4 Nm/rad).  Slow-changing, so guiding/pointing model absorbs it.
-- Dec motor torque needed: ~5 Nm / 300 / 0.7 ≈ 0.025 Nm.  Any NEMA 17 is fine.
+- RA crossed-roller moment ≈ 45 lb × cos 40° × 3.1″ ≈ 106 in-lb, vs. 566
+  in-lb allowed.
+- Dec bearing: scope about 4″ out ≈ 88 in-lb → about 27″ (arcseconds) of
+  static tilt (moment rigidity 7.75e4 N·m/rad).  It changes slowly, so
+  guiding and the pointing model absorb it.
+- Dec motor torque needed: about 44 in-lb / 300 / 0.7 ≈ 3.5 oz-in.  Any
+  NEMA 17 is fine.
 
 * Bill of materials
 
@@ -112,14 +123,15 @@ plate to the RA output are in the RA BOM.
 
 | Stock                          | Cut                        | Makes                                              |
 |--------------------------------+----------------------------+----------------------------------------------------|
-| 1″ × 5″ flat bar, 6″ long      | one 5″ piece               | Gear plate (4.094 × 4.094, faced to 0.866″)        |
-| 3/4″ × 5″ flat bar, 5″ long    | one 4-1/2″ piece           | Counterweight / motor plate (4.094 × 4.882, faced to 0.630″) |
-| 1/2″ × 5″ flat bar, 12″ long   | 2 × 3-1/4″, 1 × 3-1/2″     | Side plates (2.913 × 3.937, faced to 0.394″), base plate (2.913 × 3.307, faced to 0.472″) |
+| 1″ × 5″ flat bar, 6″ long      | one 4-1/4″ piece           | Gear plate (4.094 × 4.094, faced to 0.866″)        |
+| 3/4″ × 5″ flat bar, 6″ long    | one 4-1/4″ piece           | Counterweight / motor plate (4.094 × 4.882, faced to 0.630″) |
+| 1/2″ × 5″ flat bar, 12″ long   | 3 × 3-1/16″ (rip the sides to 4-1/16″ wide, the base to 3-7/16″) | Side plates (2.913 × 3.937, faced to 0.394″), base plate (2.913 × 3.307, faced to 0.472″) |
 | 3-1/4″ round, 2″ long          | —                          | Bearing carrier (Ø3.189 × 1.181″)                  |
-| 8 mm h6 drill rod or linear shaft, 100 mm | —               | Input shaft (62.5 mm)                              |
+| 8 mm h6 drill rod or linear shaft, about 4″ | —             | Input shaft (2.461″)                               |
 
 The 1″, 3/4″ and 1/2″ × 5″ bars are the same sizes the RA housing uses, so
-one longer bar of each covers both.
+one longer bar of each covers both.  The cut lengths are each drawing's
+saw-blank size (finished plus 1/16″ a side).
 
 ** Steel
 
@@ -132,13 +144,13 @@ one longer bar of each covers both.
 | Part                                                             | Qty |
 |------------------------------------------------------------------+-----|
 | Harmonic Drive CSF-17-100-2UH (ordered)                          |   1 |
-| NEMA 17 stepper, 40 mm body, ~0.4 Nm, 5 mm × 24 mm shaft         |   1 |
+| NEMA 17 stepper, 1.6″ (40 mm) body, about 55 oz-in, 5 mm × 24 mm shaft | 1 |
 | 608-2RS ball bearing (8 × 22 × 7 mm)                             |   2 |
 | GT2 pulley, 20 tooth, 5 mm bore, 6 mm belt                       |   1 |
 | GT2 pulley, 60 tooth, 8 mm bore, 6 mm belt                       |   1 |
 | GT2 closed belt, 170 mm, 6 mm wide (and a 166 mm spare)          | 1 + 1 |
 | 8 mm shaft collar                                                |   1 |
-| Counterweight with a 3/4″ (or 20 mm) bore, about 5–8 kg total    | as needed |
+| Counterweight with a 3/4″ bore, about 11–18 lb total             | as needed |
 | Harmonic Grease SK-1A, Loctite 242 and 641 (shared with RA)      |   — |
 
 ** Hardware (McMaster search terms)
@@ -151,7 +163,7 @@ one longer bar of each covers both.
 | Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 1″              |    2 | gear plate → base plate                |
 | Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 3/4″            |    2 | counterweight plate → base plate       |
 | Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 1/2″            |    6 | side plates → base plate               |
-| Alloy Steel Socket Head Screw, class 12.9    | M4 × 0.7 × 30 mm         |    6 | bearing carrier → gear flange (4.5 N·m) |
+| Alloy Steel Socket Head Screw, class 12.9    | M4 × 0.7 × 30 mm         |    6 | bearing carrier → gear flange (40 in-lb) |
 | Alloy Steel Socket Head Screw, class 12.9    | M3 × 0.5 × 20 mm         |    4 | motor → counterweight plate            |
 | Black-Oxide Alloy Steel Socket Head Screw    | 1/4″-20 × 1/2″           |    1 | counterweight safety stop              |
 | Zinc-Plated Steel Fender Washer              | 1/4″ screw, 1-1/2″ OD    |    1 | counterweight safety stop              |
