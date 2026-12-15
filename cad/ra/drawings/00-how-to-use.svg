@@ -66,19 +66,22 @@
 <text x="143.400" y="120.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">height of the bars: then the clamps can come off or move freely, and the edges and ends can</text>
 <text x="143.400" y="124.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">be cut in one pass.</text>
 <text x="143.400" y="130.600" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Counterbores and depths</text>
-<text x="143.400" y="134.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Use a counterbore with a pilot, or an end mill of the head size. Touch the tool on the face,</text>
-<text x="143.400" y="138.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">zero the quill or knee there, then go to the depth listed.</text>
-<text x="143.400" y="144.400" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Bolt circles and arcs on the rotary table</text>
-<text x="143.400" y="148.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Center the table under the spindle (indicate its center bore), then center the part on the</text>
-<text x="143.400" y="151.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">table (indicate its bore or pivot hole). Move out by the radius along one axis only, and</text>
-<text x="143.400" y="155.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">index the angles with the table handwheel. Through holes in the part can bolt it to the</text>
-<text x="143.400" y="158.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">T-slots.</text>
-<text x="143.400" y="165.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Tight fits</text>
-<text x="143.400" y="169.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Bores marked H7 (gear bore, pockets, bearing bores) have only about 0.001″ of tolerance.</text>
-<text x="143.400" y="172.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Leave 0.005″, measure with a bore gauge or telescoping gauge and micrometer, then sneak up</text>
-<text x="143.400" y="175.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">with light finishing passes. Calipers are fine for hole positions, not for these fits.</text>
-<text x="143.400" y="182.200" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Before anodizing</text>
-<text x="143.400" y="186.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Deburr every edge. Mask the H7 bores, the reamed pivot and pin holes and the dowel holes, or</text>
-<text x="143.400" y="189.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">ream them after anodizing: anodize shrinks a bore by up to 0.001″. Run taps back through</text>
-<text x="143.400" y="193.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">threaded holes afterward.</text>
+<text x="143.400" y="134.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">A counterbore sinks a socket head flush or below the face. No counterbore tool needed: an</text>
+<text x="143.400" y="138.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">end mill the counterbore's size works (5/16″ for #8, 3/8″ for #10, 7/16″ for 1/4″ heads).</text>
+<text x="143.400" y="141.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Drill the clearance hole, leave X and Y locked so you're still centered on it, and plunge</text>
+<text x="143.400" y="144.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the end mill. A piloted counterbore centers itself and is a little faster. Either way, touch</text>
+<text x="143.400" y="148.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the tool on the face, zero the quill or knee there, then go to the depth listed.</text>
+<text x="143.400" y="154.600" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Bolt circles and arcs on the rotary table</text>
+<text x="143.400" y="158.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Center the table under the spindle (indicate its center bore), then center the part on the</text>
+<text x="143.400" y="162.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">table (indicate its bore or pivot hole). Move out by the radius along one axis only, and</text>
+<text x="143.400" y="165.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">index the angles with the table handwheel. Through holes in the part can bolt it to the</text>
+<text x="143.400" y="168.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">T-slots.</text>
+<text x="143.400" y="175.200" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Tight fits</text>
+<text x="143.400" y="179.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Bores marked H7 (gear bore, pockets, bearing bores) have only about 0.001″ of tolerance.</text>
+<text x="143.400" y="182.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Leave 0.005″, measure with a bore gauge or telescoping gauge and micrometer, then sneak up</text>
+<text x="143.400" y="186.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">with light finishing passes. Calipers are fine for hole positions, not for these fits.</text>
+<text x="143.400" y="192.400" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Before anodizing</text>
+<text x="143.400" y="196.400" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Deburr every edge. Mask the H7 bores, the reamed pivot and pin holes and the dowel holes, or</text>
+<text x="143.400" y="199.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">ream them after anodizing: anodize shrinks a bore by up to 0.001″. Run taps back through</text>
+<text x="143.400" y="203.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">threaded holes afterward.</text>
 </svg>

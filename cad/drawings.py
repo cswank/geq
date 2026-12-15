@@ -412,8 +412,11 @@ COVER = [
      "down through them into a T-slot, on spacers the height of the bars: then the clamps can come off or move "
      "freely, and the edges and ends can be cut in one pass."),
     ("Counterbores and depths",
-     "Use a counterbore with a pilot, or an end mill of the head size. Touch the tool on the face, zero the "
-     "quill or knee there, then go to the depth listed."),
+     "A counterbore sinks a socket head flush or below the face. No counterbore tool needed: an end mill the "
+     "counterbore's size works (5/16″ for #8, 3/8″ for #10, 7/16″ for 1/4″ heads). Drill the clearance hole, "
+     "leave X and Y locked so you're still centered on it, and plunge the end mill. A piloted counterbore "
+     "centers itself and is a little faster. Either way, touch the tool on the face, zero the quill or knee "
+     "there, then go to the depth listed."),
     ("Bolt circles and arcs on the rotary table",
      "Center the table under the spindle (indicate its center bore), then center the part on the table (indicate "
      "its bore or pivot hole). Move out by the radius along one axis only, and index the angles with the table "

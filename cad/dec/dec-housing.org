@@ -155,29 +155,29 @@ saw-blank size (finished plus 1/16″ a side).
 
 ** Hardware (McMaster search terms)
 
-| Search                                       | Spec                     | Need | Where                                  |
-|----------------------------------------------+--------------------------+------+----------------------------------------|
-| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 5/8″             |    6 | gear flange → gear plate (40 in-lb)    |
-| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 1″               |    6 | gear plate → side plates               |
-| Black-Oxide Alloy Steel Socket Head Screw    | #8-32 × 3/4″             |    6 | counterweight plate → side plates      |
-| Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 1″              |    2 | gear plate → base plate                |
-| Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 3/4″            |    2 | counterweight plate → base plate       |
-| Black-Oxide Alloy Steel Socket Head Screw    | #10-24 × 1/2″            |    6 | side plates → base plate               |
-| Alloy Steel Socket Head Screw, class 12.9    | M4 × 0.7 × 30 mm         |    6 | bearing carrier → gear flange (40 in-lb) |
-| Alloy Steel Socket Head Screw, class 12.9    | M3 × 0.5 × 20 mm         |    4 | motor → counterweight plate            |
-| Black-Oxide Alloy Steel Socket Head Screw    | 1/4″-20 × 1/2″           |    1 | counterweight safety stop              |
-| Zinc-Plated Steel Fender Washer              | 1/4″ screw, 1-1/2″ OD    |    1 | counterweight safety stop              |
+| Search                                    | Spec                  | Need | Where                                    |
+|-------------------------------------------+-----------------------+------+------------------------------------------|
+| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 5/8″          |    6 | gear flange → gear plate (40 in-lb)      |
+| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 1″            |    6 | gear plate → side plates                 |
+| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 3/4″          |    6 | counterweight plate → side plates        |
+| Black-Oxide Alloy Steel Socket Head Screw | #10-24 × 1″           |    2 | gear plate → base plate                  |
+| Black-Oxide Alloy Steel Socket Head Screw | #10-24 × 3/4″         |    2 | counterweight plate → base plate         |
+| Black-Oxide Alloy Steel Socket Head Screw | #10-24 × 1/2″         |    6 | side plates → base plate                 |
+| Alloy Steel Socket Head Screw, class 12.9 | M4 × 0.7 × 30 mm      |    6 | bearing carrier → gear flange (40 in-lb) |
+| Alloy Steel Socket Head Screw, class 12.9 | M3 × 0.5 × 20 mm      |    4 | motor → counterweight plate              |
+| Black-Oxide Alloy Steel Socket Head Screw | 1/4″-20 × 1/2″        |    1 | counterweight safety stop                |
+| Zinc-Plated Steel Fender Washer           | 1/4″ screw, 1-1/2″ OD |    1 | counterweight safety stop                |
 
 ** Tools
 
-| Tool                          | For                                               |
-|-------------------------------+---------------------------------------------------|
-| #8-32 tap, #29 drill          | gear flange holes, side-plate end holes           |
-| #10-24 tap, #25 drill         | base plate edge holes                             |
-| 5/8-11 tap, 17/32 drill       | counterweight plate                               |
-| 5/8-11 die                    | counterweight shaft end                           |
-| 1/4-20 tap, #7 drill          | counterweight shaft free end                      |
-| #16, 7/32″, 9/16″ drills; 9/64″ end mill | clearance holes, carrier lip, motor screw slots |
-| 5/16″ and 3/8″ counterbores   | #8 and #10 SHCS heads                             |
-| 10 mm reamer                  | base plate dowel hole                             |
-| Boring bar                    | gear bore (2.480–2.481″), carrier pocket and bearing bore |
+| Tool                                     | For                                                       |
+|------------------------------------------+-----------------------------------------------------------|
+| #8-32 tap, #29 drill                     | gear flange holes, side-plate end holes                   |
+| #10-24 tap, #25 drill                    | base plate edge holes                                     |
+| 5/8-11 tap, 17/32 drill                  | counterweight plate                                       |
+| 5/8-11 die                               | counterweight shaft end                                   |
+| 1/4-20 tap, #7 drill                     | counterweight shaft free end                              |
+| #16, 7/32″, 9/16″ drills; 9/64″ end mill | clearance holes, carrier lip, motor screw slots           |
+| 5/16″ and 3/8″ counterbores              | #8 and #10 SHCS heads                                     |
+| 10 mm reamer                             | base plate dowel hole                                     |
+| Boring bar                               | gear bore (2.480–2.481″), carrier pocket and bearing bore |
