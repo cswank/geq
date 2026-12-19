@@ -1,7 +1,8 @@
 # Run inside `nix develop` (KiCad, Freerouting and the pcbnew bindings).
 #
 #   make          schematic, netlist check, placed board, ERC
-#   make route    autoroute (Freerouting, 1-15 min), pour GND/VMOT, widen necked-down traces
+#   make route    autoroute (Freerouting, 1-15 min), pour GND/VMOT, widen necked-down traces,
+#                 move vias out of SMD pads
 #   make drc      design-rule check with schematic parity
 #   make fab      Gerbers, drill, BOM and placement files, and JLCPCB's versions (jlc.py)
 
@@ -25,6 +26,7 @@ erc: geq.kicad_sch
 route: geq.kicad_pcb
 	python3 route.py 30
 	python3 widen.py 2>&1 | grep -v Debug
+	python3 vias.py 2>&1 | grep -v Debug
 
 drc:
 	python3 drc_summary.py

@@ -14,6 +14,7 @@ under the base plate in the enclosure in =../cad/electronics=.
 | =gen_pcb.py=          | writes the placed board and =geq.kicad_pro= (net classes)   |
 | =route.py=            | Freerouting, then GND pours both sides and VMOT pours       |
 | =widen.py=            | widens the router's neck-downs wherever DRC allows          |
+| =vias.py=             | moves the router's vias out of SMD pads                     |
 | =drc_summary.py=      | DRC with schematic parity                                   |
 | =jlc.py=              | JLCPCB BOM/placement files with LCSC numbers                |
 | =Makefile=            | =make=, =make route=, =make drc=, =make fab=                |

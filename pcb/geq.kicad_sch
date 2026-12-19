@@ -6914,7 +6914,7 @@
 		)
 		(uuid "e3e1b57a-d0ee-522d-b37d-cf93c9cec3c1")
 	)
-	(label "BUCK_EN"
+	(label "VMOT"
 		(at 160.02 44.45 180)
 		(effects
 			(font
@@ -6922,7 +6922,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c69928da-eb10-52c3-8482-26c301a079f0")
+		(uuid "7c2dd0f5-11a6-5dca-9ab9-bdf48704bedb")
 	)
 	(no_connect
 		(at 180.34 49.53)
@@ -6977,88 +6977,6 @@
 			(justify right bottom)
 		)
 		(uuid "629831cf-1c4d-5be0-ae7a-100063463b88")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 30.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6779f2d1-42ce-5ca7-bc34-b9c477e483b6")
-		(property "Reference" "R2"
-			(at 152.4 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 152.4 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 152.4 33.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2c0975b2-79e5-5c63-aba2-422fe4304f9d")
-		)
-		(pin "2"
-			(uuid "01266b7e-daf5-54a6-99bf-1a8da352488b")
-		)
-		(instances
-			(project "geq"
-				(path "/47da87ed-d12f-5cdc-8e49-8b330d5c6fa1"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VMOT"
-		(at 149.86 26.67 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "71348ebc-9c69-58ea-9a8e-46c46713f7a4")
-	)
-	(label "BUCK_EN"
-		(at 149.86 34.29 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "75c8d49a-4c8c-5862-8408-5209425a5d07")
 	)
 	(symbol
 		(lib_id "Device:C")

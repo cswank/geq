@@ -155,10 +155,9 @@ PARTS = [
     # like the Pi's own 5.1 V supply: the run to the Pi header drops ~0.1 V at 3 A.
     Part("U1", "Regulator_Switching:LMR33640ADDA", "LMR33640ADDA",
          "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
-         {"1": "GND", "2": "VMOT", "3": "BUCK_EN", "4": None, "5": "BUCK_FB",
+         {"1": "GND", "2": "VMOT", "3": "VMOT", "4": None, "5": "BUCK_FB",   # EN (3) tied to VIN, as the datasheet allows
           "6": "BUCK_VCC", "7": "BUCK_BOOT", "8": "BUCK_SW", "9": "GND"},
          (170, 45), (44, 72, 0), fields={"MPN": "LMR33640ADDAR"}),
-    R("R2", "100k", "VMOT", "BUCK_EN", (150, 30), (38, 66, 90)),
     C("C3", "10u 50V", "VMOT", "GND", (140, 50), (37, 75, 90), fp=C1210),
     C("C4", "10u 50V", "VMOT", "GND", (148, 50), (37, 80, 90), fp=C1210),
     # right against VIN (pin 2) and PGND (pin 1): the high-frequency input loop
