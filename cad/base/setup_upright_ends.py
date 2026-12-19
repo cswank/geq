@@ -1,13 +1,14 @@
 """Top view, to scale, of the upright's step-4 setup: milling an end with
 the part against a stop.  Writes drawings/setup-upright-ends.svg.
 
-Inches throughout.  The table and T-slot layout are a G0704's (9-1/2 x 32,
-three slots); measure yours and change TABLE_W / SLOT_Y if they differ.
+Inches throughout.  Table width and T-slot layout measured from a photo of
+the table with a rule across it (December 2026): about 7" wide, three
+slots about 0.5" wide on 2.48" (63 mm) centers, the middle one centered.
 """
 
-TABLE_W, TABLE_L = 9.5, 32.0          # Y, X
-SLOT_Y = [2.25, 4.75, 7.25]           # slot centerlines from the front edge (assumed 2-1/2" apart)
-SLOT_W = 0.5
+TABLE_W = 7.0                         # Y
+SLOT_Y = [TABLE_W / 2 - 2.48, TABLE_W / 2, TABLE_W / 2 + 2.48]   # slot centerlines from the front edge
+SLOT_W = 0.47                         # 12 mm
 PART_X, PART_Y = 4.724, 4.567         # finished upright, lying flat
 CUT = 0.375                           # end mill
 Y_TRAVEL = 6.3
@@ -137,7 +138,7 @@ head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f
         'Upright, step 4: milling the left end against the stop (top view, to scale)</text>')
 note = ('<text x="20" y="{y:.0f}" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#444">{s}</text>')
 foot = [
-    "Table and slots as a G0704 (9-1/2 × 32″, three T-slots assumed 2-1/2″ apart): check yours.",
+    "Table and slots as measured: about 7″ wide, three T-slots 2.48″ (63 mm) apart, the middle one centered.",
     "For the right end, move both part clamps to the left end, studs in the same two slots; the stop stays put.",
 ]
 tail = "".join(note.format(y=H - 40 + 18 * i, s=s) for i, s in enumerate(foot))
