@@ -535,7 +535,7 @@ def main():
     stem = os.path.splitext(os.path.basename(scad))[0]
     title = stem.replace("_", " ")
     for old in os.listdir(outdir):
-        if old.endswith(".svg"):
+        if old.endswith(".svg") and not old.startswith("setup-"):   # setup sketches are drawn separately
             os.remove(os.path.join(outdir, old))
     paths = [os.path.join(outdir, "00-how-to-use.svg")]
     cover(paths[0], title, len(parts))
