@@ -101,13 +101,18 @@ fn setup(driver: *TMC2209) !void {
 /// Ramps toward full speed while a button is held, and back to a stop
 /// when it's released.
 fn jog(driver: *TMC2209) !void {
-    const step: f32 = rpm * tick_ms / accel_ms;
+    const step = @as(f32, rpm) * tick_ms / accel_ms;
     var current: f32 = 0;
+    var pressed: struct { f: bool, r: bool } = .{ .f = false, .r = false };
     try driver.set_rpm(0);
 
     while (true) {
         const f = forward.read() == 0;
         const r = reverse.read() == 0;
+        if (f != pressed.f or r != pressed.r) {
+            std.log.info("buttons: fwd {s}, rev {s}", .{ if (f) "down" else "up", if (r) "down" else "up" });
+            pressed = .{ .f = f, .r = r };
+        }
         const target: f32 = if (f and !r) rpm else if (r and !f) -rpm else 0;
 
         if (current != target) {
