@@ -22,12 +22,6 @@ type (
 	}
 )
 
-func (d *Declination) slewing() bool {
-	d.lock.Lock()
-	defer d.lock.Unlock()
-	return d.state == Slew || d.state == SlowSlew
-}
-
 // TODO: make sure motor always moves back across local meridian when slewing
 func (d *Declination) slew(dec float64) (uint16, error) {
 	d.lock.Lock()
@@ -44,7 +38,7 @@ func (d *Declination) slew(dec float64) (uint16, error) {
 	d.dec = dec
 
 	steps := d.radsToSteps(r)
-	if steps < 100 {
+	if steps <= 100 { // the firmware only sends a slow-down for moves over 100
 		d.state = Slew
 	} else {
 		d.state = Ready

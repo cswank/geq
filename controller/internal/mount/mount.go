@@ -20,6 +20,10 @@ type (
 		ra       RA
 		dec      Declination
 		nudging  *sync.Mutex
+
+		// settled is when the firmware will have given up on a slew that
+		// Stop cut short and sent its last toggles
+		settled time.Time
 	}
 
 	message struct {
@@ -49,6 +53,11 @@ const (
 
 	// nudgeTime is how long a nudge takes, whatever its size
 	nudgeTime = time.Second
+
+	// settleTime is how long after a mid-slew Stop the firmware might still
+	// be counting: its stall_ms (firmware/src/main.zig) plus the motors
+	// ramping down
+	settleTime = 2 * time.Second
 )
 
 func New(device string, lat, lon float64, raPin, decPin int) (*Mount, error) {
@@ -145,10 +154,16 @@ func (m *Mount) Move(axis string, hz float64) error {
 	return motor.Move(hz)
 }
 
-// Stop stops both axes, tracking included.
+// Stop stops both axes, tracking included.  If they were slewing, the
+// firmware gives up counting once the motors stop and sends its remaining
+// toggles; the mount stays busy until then so nothing reads them as its own.
 func (m *Mount) Stop() error {
 	m.ra.lock.Lock()
 	defer m.ra.lock.Unlock()
+
+	if m.busy() || m.ra.state == Ready || m.dec.state == Ready {
+		m.settled = time.Now().Add(settleTime)
+	}
 
 	m.ra.state = Idle
 	m.dec.state = Idle
@@ -266,9 +281,11 @@ func (m *Mount) Nudge(axis string, arcmin float64) error {
 	return m.locked(func() error { return motor.Move(base) })
 }
 
-// busy is true while either axis is slewing; the caller holds the lock.
+// busy is true while either axis is slewing, or settling after a Stop cut
+// a slew short; the caller holds the lock.
 func (m *Mount) busy() bool {
-	return m.ra.state == Slew || m.ra.state == SlowSlew || m.dec.state == Slew || m.dec.state == SlowSlew
+	return m.ra.state == Slew || m.ra.state == SlowSlew || m.dec.state == Slew || m.dec.state == SlowSlew ||
+		time.Now().Before(m.settled)
 }
 
 func (m *Mount) locked(f func() error) error {
@@ -284,8 +301,11 @@ func (m *Mount) locked(f func() error) error {
 // }
 
 func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
-	if m.ra.slewing() || m.dec.slewing() {
-		return fmt.Errorf("refusing to goto object while the mount is slewing")
+	m.ra.lock.Lock()
+	busy := m.busy()
+	m.ra.lock.Unlock()
+	if busy {
+		return fmt.Errorf("refusing to goto object while the mount is slewing or stopping")
 	}
 
 	ha, ts := ra()

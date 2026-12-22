@@ -37,6 +37,11 @@ const address: u8 = 0x11;
 
 const timeout_ms = 100;
 
+// count gives up when an axis goes this long without an index pulse (the
+// controller stopped the motor mid-slew, or it stalled).  The controller's
+// settleTime (mount.go) has to be longer than this.
+const stall_ms = 1000;
+
 pub const message = packed struct {
     sync: u8 = 0,
     address: u8 = 0,
@@ -62,8 +67,11 @@ pub fn main() !void {
 
         ra_steps = msg.right_ascension_steps;
         mc.fifo.write_blocking(1);
-        count(msg.declination_steps, dec_output, dec_index);
-        _ = mc.fifo.read_blocking();
+        const dec_done = count(msg.declination_steps, dec_output, dec_index);
+        const ra_done = mc.fifo.read_blocking() == 1;
+        if (!ra_done or !dec_done) {
+            std.log.info("gave up counting (stopped or stalled): ra {}, dec {}", .{ !ra_done, !dec_done });
+        }
     }
 }
 
@@ -105,31 +113,46 @@ fn read() !void {
 fn ra_counter() void {
     while (true) {
         _ = mc.fifo.read_blocking();
-        count(ra_steps, ra_output, ra_index);
-        mc.fifo.write_blocking(1);
+        mc.fifo.write_blocking(@intFromBool(count(ra_steps, ra_output, ra_index)));
     }
 }
 
-fn count(target: u16, output: gpio.Pin, index: gpio.Pin) void {
+/// Counts target index pulses, telling the controller when to start, slow
+/// down and stop.  Returns false if it gave up because the pulses stopped
+/// coming; the controller still gets the rest of its toggles.
+fn count(target: u16, output: gpio.Pin, index: gpio.Pin) bool {
     var i: u32 = 0;
     var state: u1 = 0;
+    var slowed = target <= 100; // short moves start slow (see slew in the controller)
+    var deadline = ptime.deadline_in_ms(stall_ms);
 
     output.toggle(); //tell controller to start motor
 
     while (i < target) {
+        if (deadline.is_reached_by(ptime.get_time_since_boot())) {
+            break;
+        }
+
         ptime.sleep_us(100);
         if (index.read() != state) {
             state = 1 - state;
+            deadline = ptime.deadline_in_ms(stall_ms);
             if (state == 1) {
                 i += 1;
-                if (target > 100 and target - i == 100) {
+                if (!slowed and target - i == 100) {
                     output.toggle(); //tell controller to slow down
+                    slowed = true;
                 }
             }
         }
     }
 
+    if (!slowed) {
+        output.toggle(); //the slow-down it never got, so the stop lines up
+    }
+
     output.toggle(); //tell controller to stop
+    return i == target;
 }
 
 fn init() void {

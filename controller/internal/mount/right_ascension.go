@@ -33,12 +33,6 @@ type (
 	}
 )
 
-func (r *RA) slewing() bool {
-	r.lock.Lock()
-	defer r.lock.Unlock()
-	return r.state == Slew || r.state == SlowSlew
-}
-
 func (r *RA) slew(ha float64, t time.Time) (uint16, error) {
 	r.lock.Lock()
 	defer r.lock.Unlock()
@@ -60,7 +54,7 @@ func (r *RA) slew(ha float64, t time.Time) (uint16, error) {
 	r.ha = ha
 	r.start = t
 
-	if steps < 100 {
+	if steps <= 100 { // the firmware only sends a slow-down for moves over 100
 		r.state = Slew
 	} else {
 		r.state = Ready
