@@ -42,6 +42,10 @@ type (
 		Steps float64 `json:"steps"`
 	}
 
+	nudge struct {
+		Arcmin float64 `json:"arcmin"`
+	}
+
 	index struct {
 		Objects template.JS
 	}
@@ -86,10 +90,15 @@ func New(m *mount.Mount) (*Server, error) {
 	srv.mux.HandleFunc("GET /objects", handle(srv.getObjects))
 	srv.mux.HandleFunc("GET /objects/{id}", handle(srv.getObject))
 	srv.mux.HandleFunc("POST /objects/{id}", handle(srv.gotoObject))
+	srv.mux.HandleFunc("POST /objects/{id}/sync", handle(srv.syncObject))
 	srv.mux.HandleFunc("GET /setup", handle(srv.setup))
 	srv.mux.HandleFunc("POST /setup", handle(srv.doSetup))
 	srv.mux.HandleFunc("POST /ra", handle(srv.move))
 	srv.mux.HandleFunc("POST /dec", handle(srv.move))
+	srv.mux.HandleFunc("POST /ra/nudge", handle(srv.nudge))
+	srv.mux.HandleFunc("POST /dec/nudge", handle(srv.nudge))
+	srv.mux.HandleFunc("POST /home", handle(srv.home))
+	srv.mux.HandleFunc("POST /stop", handle(srv.stop))
 
 	return &srv, nil
 }
@@ -196,6 +205,23 @@ func (s Server) gotoObject(w http.ResponseWriter, r *http.Request) error {
 	return json.NewEncoder(w).Encode(obj)
 }
 
+func (s Server) syncObject(w http.ResponseWriter, r *http.Request) error {
+	obj, err := repo.GetObject(r.PathValue("id"))
+	if err != nil {
+		return err
+	}
+
+	if !obj.Visible {
+		return fmt.Errorf("refusing to sync on object that isn't visible")
+	}
+
+	if err := s.mount.Sync(s.mount.WithRA(obj.RARadians, time.Now()), obj.DecRadians); err != nil {
+		return err
+	}
+
+	return json.NewEncoder(w).Encode(obj)
+}
+
 func (s Server) gotoCoords(w http.ResponseWriter, r *http.Request) error {
 	var obj coords
 	if err := json.NewDecoder(r.Body).Decode(&obj); err != nil {
@@ -216,6 +242,23 @@ func (s *Server) move(w http.ResponseWriter, r *http.Request) error {
 	}
 
 	return s.mount.Move(strings.ReplaceAll(r.URL.Path, "/", ""), m.Hz)
+}
+
+func (s *Server) nudge(w http.ResponseWriter, r *http.Request) error {
+	var n nudge
+	if err := json.NewDecoder(r.Body).Decode(&n); err != nil {
+		return err
+	}
+
+	return s.mount.Nudge(strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/"), "/nudge"), n.Arcmin)
+}
+
+func (s *Server) home(w http.ResponseWriter, r *http.Request) error {
+	return s.mount.Home()
+}
+
+func (s *Server) stop(w http.ResponseWriter, r *http.Request) error {
+	return s.mount.Stop()
 }
 
 func (s Server) doGetObjects(r *http.Request) (objs repo.Objects, err error) {

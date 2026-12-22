@@ -34,22 +34,23 @@
   <body>
     <div class="axes">
       <div>Right Ascension</div>
-      <div><button class="speed" type="text" onclick="steps('ra', -100)"><<</button></div>
-      <div><button class="speed" type="text" onclick="steps('ra', -10)"><</button></div>
+      <div><button class="speed" type="text" title="100′" onclick="nudge('ra', -100)"><<</button></div>
+      <div><button class="speed" type="text" title="10′" onclick="nudge('ra', -10)"><</button></div>
       <div><button class="speed" type="text" onclick="move('ra', -0.1)">-</button></div>
       <div><button class="speed" type="text" onclick="move('ra', 0)">stop</button></div>
       <div><button class="speed" type="text" onclick="move('ra', 0.1)">+</button></div>
-      <div><button class="speed" type="text" onclick="steps('ra', 10)">></button></div>
-      <div><button class="speed" type="text" onclick="steps('ra', 100)">>></button></div>
+      <div><button class="speed" type="text" title="10′" onclick="nudge('ra', 10)">></button></div>
+      <div><button class="speed" type="text" title="100′" onclick="nudge('ra', 100)">>></button></div>
       <div>Declination</div>
-      <div><button class="speed" type="text" onclick="steps('dec', -100)"><<</button></div>
-      <div><button class="speed" type="text" onclick="steps('dec', -10)"><</button></div>
+      <div><button class="speed" type="text" title="100′" onclick="nudge('dec', -100)"><<</button></div>
+      <div><button class="speed" type="text" title="10′" onclick="nudge('dec', -10)"><</button></div>
       <div><button class="speed" type="text" onclick="move('dec', -0.1)">-</button></div>
       <div><button class="speed" type="text" onclick="move('dec', 0)">stop</button></div>
       <div><button class="speed" type="text" onclick="move('dec', 0.1)">+</button></div>
-      <div><button class="speed" type="text" onclick="steps('dec', 10)">></button></div>
-      <div><button class="speed" type="text" onclick="steps('dec', 100)">>></button></div>
+      <div><button class="speed" type="text" title="10′" onclick="nudge('dec', 10)">></button></div>
+      <div><button class="speed" type="text" title="100′" onclick="nudge('dec', 100)">>></button></div>
     </div>
+    <button onclick="home()">Set home</button> (counterweight down, scope at the pole)
     <div class="coords">
       <div>Latitude</div>
       <div><input type="text" id="latitude" value="{{.Latitude}}"/></div>
@@ -89,13 +90,23 @@
        post(`/${axis}`, {hz: axes[axis]}, null);
    }
 
+   function nudge(axis, arcmin) {
+       post(`/${axis}/nudge`, {arcmin: arcmin}, null);
+   }
+
+   function home() {
+       if (confirm('Is the mount at home: counterweight down, scope pointing at the pole?')) {
+           post('/home', {}, null);
+       }
+   }
+
    function coords() {
        const lat = document.getElementById('latitude');
        const lon = document.getElementById('longitude');
        const data = {latitude: parseFloat(lat.value), longitude: parseFloat(lon.value)};
 
        if (setTime) {
-           const time = document.getElementById('longitude');
+           const time = document.getElementById('datetime');
            data.time = time.value;
        }
 
