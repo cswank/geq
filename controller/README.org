@@ -1,0 +1,71 @@
+#+title: Mount controller
+
+* Satellite tracking (future)
+
+Not implemented.  Notes from working out whether the mount could track
+satellites by driving both axes at once.
+
+** Speed and resolution
+
+The hardware is fast enough.
+
+|                                      | RA     | Dec    |
+|--------------------------------------+--------+--------|
+| gear ratio                           | 100:1  | 300:1  |
+| slew speed (=Move(5)=, 5 motor rev/s) | 18°/s  | 6°/s   |
+| step size at 256 microsteps          | ~0.25″ | ~0.08″ |
+
+A low-orbit satellite moves at most about 1°/s across the sky (the ISS is
+about 1.1°/s straight overhead), and its acceleration peaks around
+0.01–0.02°/s².  There's plenty of speed and torque.
+
+** Control model
+
+Gotos are point-to-point: the Pico counts index pulses and toggles a line to
+start, slow and stop the motors.  Satellite tracking needs continuous
+velocity control instead, which the TMC2209's VACTUAL mode already gives us
+(=Mount.Move=, =firmware/src/jog.zig=).
+
+1. Get a TLE from CelesTrak and propagate it with SGP4 (e.g.
+   =github.com/joshuaferrara/go-satellite=) to get the satellite's RA/Dec
+   as seen from the site.
+2. Convert to hour angle (local sidereal time − RA) and Dec.  Sidereal
+   rate is then built in, so don't add =trackingSpeed()= on top.
+3. 10–20 times a second, finite-difference each axis's rate over the next
+   interval and send it with =motor.Move(hz)=.  Both drivers share the UART
+   bus and a write is 8 bytes (~0.7 ms), so that rate is easy.
+4. Before the pass, slew to where the satellite will appear and start the
+   axes moving a few seconds early, so they don't jump from zero to full
+   speed: the TMC2209 has no ramp generator.
+5. Afterwards, update =ra.ha= and =dec.dec= by integrating the commanded
+   speeds, or the mount loses track of where it is (nudges and jogs
+   aren't counted today).
+
+Also needed:
+- Dec never leaves 1 microstep.  RA switches to 256 for tracking
+  (=internal/mount/right_ascension.go=); Dec needs the same for smooth slow
+  motion.
+- A pass should go through the same =busy()= check as gotos, nudges and
+  jogs.
+
+** Limits from the equatorial mount
+
+- Near the celestial pole the hour-angle rate is the sky rate ÷ cos(Dec).
+  At 1°/s on the sky, RA's 18°/s runs out around Dec 87°, so polar-orbit
+  passes near the NCP will briefly be too fast to follow.
+- There's no meridian flip mid-pass.  Pick the pier side at the start so
+  the whole pass fits within RA's reach.
+
+** Accuracy
+
+Tracking is open loop (no position feedback), and TLE timing errors are
+often several arcminutes along the satellite's path.  Expect it to work
+with a finder or a camera with a ~1° field.  For high-magnification ISS
+imaging, add a "time offset" control to slide along the path, and
+eventually guide from a camera.  A cheaper source of feedback: have the
+Pico stream its index-pulse counts back to the controller.
+
+** Where to start
+
+A =Mount.TrackSatellite(tle, start, end)=, tested against a recorded ISS
+pass using the nil-motor path (no =device=) so it runs without hardware.
