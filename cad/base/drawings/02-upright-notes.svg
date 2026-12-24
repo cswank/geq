@@ -25,5 +25,12 @@
 <text x="12.000" y="95.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">up.</text>
 <text x="8.000" y="99.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">6. Arc slot B on the rotary table, one upright at a time: center A on the table, then cut from −23° to +13° at 1.392″</text>
 <text x="12.000" y="102.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">radius with a 13/32 end mill.</text>
-<text x="8.000" y="106.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">7. Stand each upright on its top edge in the vise and drill and tap C1–C3 into the bottom edge.</text>
+<text x="8.000" y="106.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">7. C1–C3, both uprights at once, standing on the table (the vise is too tall): stand them face to face on their top</text>
+<text x="12.000" y="109.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">edges, bottom edges up, ends and bottom edges flush, and clamp them together low at each end (C-clamps or parallel</text>
+<text x="12.000" y="112.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">clamps). Push the pair against the stop bar (still bolted down and indicated to X) and clamp it there sideways; add a</text>
+<text x="12.000" y="115.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">step clamp on each end of the top edge, clear of C1–C3, if your step blocks stack that high. Check the faces are</text>
+<text x="12.000" y="119.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">vertical with a square on the table. Edge-find one end and the outer face: each upright's holes are on its centerline,</text>
+<text x="12.000" y="122.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.375″ in from its outer face, so the second part's are 0.750″ further in Y. Center drill, #7 drill, then tap 1/4-20</text>
+<text x="12.000" y="125.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">with the spindle as a guide (power off, turn the chuck by hand), backing off every turn: the tap twists the setup harder</text>
+<text x="12.000" y="128.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">than the drill does.</text>
 </svg>
