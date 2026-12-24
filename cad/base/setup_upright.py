@@ -1,6 +1,7 @@
 """Top views, to scale, of the upright's table setups against a stop:
   drawings/setup-upright-edges.svg   step 3, milling a long edge
   drawings/setup-upright-ends.svg    step 4, milling an end
+  drawings/setup-upright-drill.svg   step 7, drilling C1-C3, both uprights standing on edge
 
 Inches throughout.  Table width and T-slot layout measured from a photo of
 the table with a rule across it (December 2026): about 7" wide, three
@@ -13,6 +14,8 @@ TABLE_W = 7.0                         # Y
 SLOT_Y = [TABLE_W / 2 - 2.48, TABLE_W / 2, TABLE_W / 2 + 2.48]   # slot centerlines from the front edge
 SLOT_W = 0.47                         # 12 mm
 PART_X, PART_Y = 4.724, 4.567         # finished upright, lying flat
+PART_T = 0.75                         # its thickness
+C_X = [0.591, 2.362, 4.134]           # C1-C3 from the left end (base.scad up_screw_x - up_x[0])
 CUT = 0.375                           # end mill
 Y_TRAVEL = 6.3
 
@@ -69,17 +72,38 @@ def step_clamp(stud_x, stud_y, pad_x, pad_y):
     circle(pad_x - ux * 0.25, pad_y - uy * 0.25, 0.18, fill="#c33", stroke="#811", w=1)        # pad
 
 
-def table_part_stop():
-    """Table, slots, the upright against the stop; returns the part's corners."""
+def table():
     rect(VIEW_X0 - 0.5, 0, VIEW_X1 + 0.5, TABLE_W, fill="#e8e8e8", w=2)
     for y in SLOT_Y:
         rect(VIEW_X0 - 0.5, y - SLOT_W / 2, VIEW_X1 + 0.5, y + SLOT_W / 2, fill="#b9b9b9", w=0.8)
     text(VIEW_X0 - 0.4, TABLE_W + 0.25, "back of the table (column side)", size=12)
     text(VIEW_X0 - 0.4, -0.45, "front of the table (you)", size=12)
 
-    x0 = 13.5
+
+def stop(x0, x1, y1, labels=True):
+    """4" of 1" square bar, shorter than the part so the cutter clears it at
+    both ends in step 4, bolted through two holes into the back slot."""
+    sx0, sx1 = x0 + 0.35, x1 - 0.35
+    rect(sx0, y1, sx1, y1 + 1.0, fill="#9db08a", stroke="#353", w=2)
+    for bx in (sx0 + 0.6, sx1 - 0.6):
+        circle(bx, SLOT_Y[2], 0.25, fill="#ddd", stroke="#111")
+        circle(bx, SLOT_Y[2], 0.1, fill="#111", stroke="#111", w=0.5)
+    if labels:
+        text((sx0 + sx1) / 2, y1 + 1.3, "stop: 4″ of 1″ square bar, bolted through two holes into the slot", size=11, anchor="middle")
+        text((sx0 + sx1) / 2, y1 + 1.65, "shorter than the part, so the end mill clears it at both ends", size=11, anchor="middle")
+    return sx0, sx1
+
+
+X0 = 13.5                              # part's left end on the table
+STOP_FRONT = SLOT_Y[2] - 0.5           # stop bar's front face
+
+
+def table_part_stop():
+    """Table, slots, the upright against the stop; returns the part's corners."""
+    table()
+    x0 = X0
     x1 = x0 + PART_X
-    y1 = SLOT_Y[2] - 0.5               # stop bar's front face
+    y1 = STOP_FRONT
     y0 = y1 - PART_Y
 
     rect(x0, y0, x1, y1, fill="#cfd8e6", stroke="#234", w=2)
@@ -89,19 +113,11 @@ def table_part_stop():
     text((x0 + x1) / 2, (y0 + y1) / 2 - 0.25, "4.724 × 4.567, lying flat", size=11, anchor="middle")
     text((x0 + x1) / 2, y0 + 0.3, "parallels underneath (dashed)", size=10, anchor="middle", fill="#46a")
 
-    # stop: 4" of 1" square bar, shorter than the part so the cutter clears it
-    # at both ends in step 4, bolted through two holes into the back slot
-    sx0, sx1 = x0 + 0.35, x1 - 0.35
-    rect(sx0, y1, sx1, y1 + 1.0, fill="#9db08a", stroke="#353", w=2)
-    for bx in (sx0 + 0.6, sx1 - 0.6):
-        circle(bx, SLOT_Y[2], 0.25, fill="#ddd", stroke="#111")
-        circle(bx, SLOT_Y[2], 0.1, fill="#111", stroke="#111", w=0.5)
-    text((sx0 + sx1) / 2, y1 + 1.3, "stop: 4″ of 1″ square bar, bolted through two holes into the slot", size=11, anchor="middle")
-    text((sx0 + sx1) / 2, y1 + 1.65, "shorter than the part, so the end mill clears it at both ends", size=11, anchor="middle")
+    stop(x0, x1, y1)
     return x0, x1, y0, y1
 
 
-def finish(name, title, foot):
+def finish(name, title, foot, extra=0):
     bx, by = VIEW_X0, -1.1              # scale bar
     line(bx, by, bx + 2, by, w=2)
     for i in range(3):
@@ -109,7 +125,7 @@ def finish(name, title, foot):
     text(bx + 2.2, by - 0.1, "2 in", size=11)
 
     W = (VIEW_X1 - VIEW_X0 + 2 * M) * S
-    H = (TABLE_W + 2 * M) * S + 92 + 18 * len(foot)
+    H = (TABLE_W + 2 * M) * S + 92 + 18 * len(foot) + extra
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}">'
             '<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">'
             '<path d="M0,0 L8,3 L0,6 z" fill="#a07800"/></marker></defs>'
@@ -173,6 +189,78 @@ def ends():
     ])
 
 
+def drill():
+    """Step 7: both uprights standing on their top edges, face to face, against the stop."""
+    out.clear()
+    table()
+    x0, x1 = X0, X0 + PART_X
+    yb = STOP_FRONT                      # back upright against the stop
+    ym = yb - PART_T
+    yf = ym - PART_T
+    stop(x0, x1, yb, labels=False)
+    text((x0 + x1) / 2, yb + 1.3, "stop bar, bolted into the back slot", size=11, anchor="middle")
+    for a, b, lab in ((ym, yb, "back upright"), (yf, ym, "front upright")):
+        rect(x0, a, x1, b, fill="#cfd8e6", stroke="#234", w=2)
+        for cx_ in C_X:
+            circle(x0 + cx_, (a + b) / 2, 0.1, fill="#fff", stroke="#c33", w=1.5)
+    text(x1 + 0.2, yb - 0.5, "back upright", size=10)
+    text(x1 + 0.2, ym - 0.5, "front upright", size=10)
+    text((x0 + x1) / 2 - 1.2, yf - 2.0, "C1, C2, C3 (red) on the bottom edges, facing up", size=11, anchor="middle", fill="#c33")
+    # C-clamps between the holes, low down: pair together and against the stop
+    for cx_ in (x0 + (C_X[0] + C_X[1]) / 2, x0 + (C_X[1] + C_X[2]) / 2):
+        rect(cx_ - 0.18, yf - 0.55, cx_ + 0.18, yb + 1.2, fill="#7a5", op=0.55, stroke="#353", w=1.2)
+        circle(cx_, yf - 0.75, 0.2, fill="#ddd", stroke="#111")
+    text(x1 + 0.4, yf - 1.55, "two C-clamps between the holes, lying flat low down:", size=11)
+    text(x1 + 0.4, yf - 1.9, "each grips the stop and both uprights,", size=11)
+    text(x1 + 0.4, yf - 2.25, "below the drill, so they never cover a hole", size=11)
+    text(x0 - 0.3, yf + 0.3, "datum: edge-find the left end", size=11, anchor="end", fill="#a07800")
+    text(x0 - 0.3, yf - 0.05, "and the front face", size=11, anchor="end", fill="#a07800")
+    circle(x0, yf, 0.12, fill="none", stroke="#a07800", w=2)
+
+    # end view, looking along +X from the left, drawn below the table
+    sc = S
+    ox, oz = 160, (TABLE_W + 2 * M) * S + 130 + 4.567 * S + 40     # table line px
+
+    def ev(y, z):
+        return ox + (y - (yf - 1.5)) * sc, oz - z * sc
+
+    def erect(y0, z0, y1, z1, fill, stroke="#234", w=1.5, op=1.0):
+        (a, b), (c, d) = ev(y0, z1), ev(y1, z0)
+        out.append(f'<rect x="{a:.1f}" y="{b:.1f}" width="{c - a:.1f}" height="{d - b:.1f}" fill="{fill}" '
+                   f'fill-opacity="{op}" stroke="{stroke}" stroke-width="{w}"/>')
+
+    def etext(y, z, s_, size=11, anchor="start", fill="#222"):
+        a, b = ev(y, z)
+        out.append(f'<text x="{a:.1f}" y="{b:.1f}" font-family="DejaVu Sans, sans-serif" font-size="{size}" '
+                   f'text-anchor="{anchor}" fill="{fill}">{s_}</text>')
+
+    a, b = ev(yf - 1.5, 0); c, _ = ev(yb + 2.5, 0)
+    out.append(f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{c:.1f}" y2="{b:.1f}" stroke="#222" stroke-width="3"/>')
+    etext(yf - 1.5, -0.35, "table", size=10)
+    erect(yb, 0, yb + 1, 1, "#9db08a", "#353", 2)
+    erect(ym, 0, yb, PART_Y, "#cfd8e6", "#234", 2)
+    erect(yf, 0, ym, PART_Y, "#cfd8e6", "#234", 2)
+    erect(yf - 0.35, 0.35, yb + 1.15, 0.75, "#7a5", "#353", 1.2, 0.55)                    # C-clamp, low down
+    for yc in ((yf + ym) / 2, (ym + yb) / 2):
+        a, b = ev(yc, PART_Y); _, d = ev(yc, PART_Y - 0.59)
+        out.append(f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{a:.1f}" y2="{d:.1f}" stroke="#c33" stroke-width="2" stroke-dasharray="4,2"/>')
+    a, b = ev((yf + ym) / 2, PART_Y + 1.2); _, d = ev((yf + ym) / 2, PART_Y + 0.15)
+    out.append(f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{a:.1f}" y2="{d:.1f}" stroke="#a07800" stroke-width="3" marker-end="url(#arr)"/>')
+    etext((yf + ym) / 2 + 0.3, PART_Y + 0.9, "#7 drill, then 1/4-20 tap (spindle as a guide)", fill="#a07800")
+    etext(yb + 1.25, 0.45, "C-clamp low down")
+    etext(yb + 1.25, 1.5, "stop bar")
+    etext(yb + 0.15, PART_Y + 0.25, "C holes 0.59″ deep, dashed", fill="#c33", size=10)
+    etext(yf - 1.5, PART_Y + 2.3, "End view from the left (front of the table on the left): the pair stands on the table on its top edges, 4.567″ tall", size=12)
+    etext(yf - 1.5, PART_Y + 1.9, "Check the faces are vertical with a square on the table.", size=11)
+
+    finish("drill", "Upright, step 7: drilling C1–C3, both uprights at once (to scale)", [
+        "Each upright's holes are on its centerline, 0.375″ in from its outer face: the back upright's are 0.750″ further back in Y.",
+        "Back the tap off every turn: the tap twists the setup harder than the drill. Optional: a step clamp on each end of the top, clear of C1 and C3.",
+        TABLE_NOTE,
+    ], extra=4.567 * S + 150)
+
+
 if __name__ == "__main__":
     edges()
     ends()
+    drill()
