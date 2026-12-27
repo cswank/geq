@@ -82,7 +82,12 @@ func (r RA) position(t time.Time) float64 {
 	if r.state != Tracking {
 		return r.angle
 	}
-	return r.angle + 2*math.Pi*t.Sub(r.start).Seconds()/siderealDay
+	return r.angle + sidereal(t.Sub(r.start))
+}
+
+// sidereal is how far the sky turns in d, in radians.
+func sidereal(d time.Duration) float64 {
+	return 2 * math.Pi * d.Seconds() / siderealDay
 }
 
 // trackingSpeed is the motor speed, in revolutions per second, that turns

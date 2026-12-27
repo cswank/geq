@@ -14,6 +14,24 @@ mount at home (counterweight down, scope at the pole), on the setup page:
 Put those words in and rebuild.  Changing a motor's wiring means testing it
 again.
 
+* Travel limits
+
+=raLimit= and =horizon= in =internal/mount/mount.go=, checked in
+=internal/mount/limits.go=:
+
+- Gotos below the horizon are refused.
+- Tracking stops when the RA axis is =raLimit= degrees from home (95: the
+  counterweight 5° above level, about 20 minutes past the meridian), or when
+  the scope gets down to the horizon.  Another goto to the same object
+  carries on from the other side of the pier.
+- A goto whose direct path would swing the scope below the horizon goes by
+  way of the pole instead: Dec back to the pole, then RA, then Dec.
+
+They go by where the mount thinks it is, so they're only as good as the last
+home or sync.  Jogs and nudges aren't limited, and neither is a scope long
+enough to reach the tripod before 95°: with the motors off, turn the scope to
+the limit by hand at a few declinations and lower =raLimit= if it's close.
+
 * Satellite tracking (future)
 
 Not implemented.  Notes from working out whether the mount could track

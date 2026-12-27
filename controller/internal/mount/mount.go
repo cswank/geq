@@ -23,6 +23,9 @@ type (
 		// nudge is the one in progress, or nil
 		nudge *nudge
 
+		// route is what's left of a goto that takes more than one slew, or nil
+		route *route
+
 		// settled is when the firmware will have given up on a slew that
 		// Stop cut short and sent its last toggles
 		settled time.Time
@@ -70,6 +73,13 @@ const (
 	unknown = 0.0
 	west    = 1.0
 	east    = -1.0
+
+	// Travel limits, in degrees (see limits.go).  raLimit is how far the RA
+	// axis may turn from home; at 90 the counterweight shaft is level, and past
+	// it the scope hangs below it, closer to the tripod.  horizon is the lowest
+	// altitude the scope may point at.
+	raLimit = 95.0
+	horizon = 0.0
 
 	// nudgeTime is how long a nudge takes, whatever its size
 	nudgeTime = time.Second
@@ -132,6 +142,10 @@ func New(device string, lat, lon float64, raPin, decPin int) (*Mount, error) {
 		}
 	}
 
+	if device != "" {
+		go m.watch()
+	}
+
 	return &m, nil
 }
 
@@ -178,6 +192,7 @@ func (m *Mount) Stop() error {
 	if m.busy() {
 		m.settled = time.Now().Add(settleTime)
 	}
+	m.route = nil
 
 	m.ra.angle = m.ra.position(time.Now()) // keep what it tracked
 	m.ra.state = Idle
@@ -325,10 +340,10 @@ func (m *Mount) axis(name string) (motor *tmc2209.Motor, gearRatio, base float64
 }
 
 // busy is true while either axis is slewing or waiting for the firmware to
-// start it, or settling after a Stop cut a slew short; the caller holds the
-// lock.
+// start it, between the slews of a goto, or settling after a Stop cut a slew
+// short; the caller holds the lock.
 func (m *Mount) busy() bool {
-	return m.ra.state.slewing() || m.dec.state.slewing() || time.Now().Before(m.settled)
+	return m.ra.state.slewing() || m.dec.state.slewing() || m.route != nil || time.Now().Before(m.settled)
 }
 
 func (s state) slewing() bool {
@@ -347,6 +362,7 @@ func (m *Mount) locked(f func() error) error {
 // 	}
 // }
 
+// Goto slews to a point and tracks it.  It returns once the mount is moving.
 func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
 	if m.ra.west == unknown || m.dec.west == unknown {
 		return fmt.Errorf("refusing to goto object until raDirection and decDirection are set (mount.go)")
@@ -366,8 +382,33 @@ func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
 		return fmt.Errorf("refusing to goto object during a nudge")
 	}
 
-	raBefore, decBefore := m.ra, m.dec
+	if math.Abs(dec) > math.Pi/2 {
+		return fmt.Errorf("refusing to goto a declination past the pole")
+	}
+
 	raAngle, decAngle := axes(ha, dec)
+	if err := m.inTravel(raAngle, decAngle); err != nil {
+		return fmt.Errorf("refusing to goto object: %w", err)
+	}
+
+	now := m.ra.position(time.Now())
+	if m.clear(now, m.dec.angle, raAngle, decAngle) {
+		return m.slew(raAngle, decAngle, ts)
+	}
+
+	log.Printf("going by way of the pole to stay above the horizon")
+	if err := m.slew(now, 0, time.Now()); err != nil {
+		return err
+	}
+	m.route = &route{ra: raAngle, dec: decAngle, start: ts}
+	go m.follow(m.route)
+	return nil
+}
+
+// slew starts both axes toward a pair of axis angles, right for time ts; the
+// caller holds the lock.
+func (m *Mount) slew(raAngle, decAngle float64, ts time.Time) error {
+	raBefore, decBefore := m.ra, m.dec
 	rSteps, err := m.ra.slew(raAngle, ts)
 	if err != nil {
 		return err
@@ -378,7 +419,7 @@ func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
 		return err
 	}
 
-	log.Printf("ha: %f, ra steps: %d, dec steps: %d, dec: %f", ha, rSteps, dSteps, dec)
+	log.Printf("ra axis: %f, dec axis: %f, ra steps: %d, dec steps: %d", raAngle, decAngle, rSteps, dSteps)
 	if rSteps == 0 && dSteps == 0 {
 		return nil
 	}
