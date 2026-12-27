@@ -10,12 +10,16 @@ import (
 
 type (
 	Declination struct {
-		lock       *sync.Mutex
-		motor      *tmc2209.Motor
-		line       *gpiocdev.Line
-		address    int
-		state      state
-		dec        float64
+		lock    *sync.Mutex
+		motor   *tmc2209.Motor
+		line    *gpiocdev.Line
+		address int
+		state   state
+		// angle is the axis angle in radians: 0 at the pole, positive toward
+		// the west when the mount is at home
+		angle float64
+		// west is the sign of the motor speed that turns the axis positive
+		west       float64
 		direction  float64
 		microsteps int
 		gearRatio  float64
@@ -23,21 +27,25 @@ type (
 )
 
 // TODO: make sure motor always moves back across local meridian when slewing
-func (d *Declination) slew(dec float64) (uint16, error) {
+func (d *Declination) slew(angle float64) (uint16, error) {
 	d.lock.Lock()
 	defer d.lock.Unlock()
-	r := dec - d.dec
+	r := angle - d.angle
 
 	if r < 0 {
-		d.direction = -1
+		d.direction = -d.west
 		r *= -1
 	} else {
-		d.direction = 1
+		d.direction = d.west
 	}
 
-	d.dec = dec
-
 	steps := d.radsToSteps(r)
+	if steps == 0 { // already there: the firmware won't toggle for this axis
+		d.state = Idle
+		return 0, nil
+	}
+
+	d.angle = angle
 	if steps <= 100 { // the firmware only sends a slow-down for moves over 100
 		d.state = Slew
 	} else {

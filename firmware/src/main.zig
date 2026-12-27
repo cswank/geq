@@ -42,6 +42,10 @@ const timeout_ms = 100;
 // settleTime (mount.go) has to be longer than this.
 const stall_ms = 1000;
 
+// The least time between two toggles of an output.  The controller sees them
+// as interrupts, and closer together it can miss one and lose its place.
+const toggle_ms = 10;
+
 pub const message = packed struct {
     sync: u8 = 0,
     address: u8 = 0,
@@ -119,8 +123,12 @@ fn ra_counter() void {
 
 /// Counts target index pulses, telling the controller when to start, slow
 /// down and stop.  Returns false if it gave up because the pulses stopped
-/// coming; the controller still gets the rest of its toggles.
+/// coming; the controller still gets the rest of its toggles.  An axis with
+/// nothing to count gets no toggles: the controller doesn't wait for any (see
+/// slew in the controller).
 fn count(target: u16, output: gpio.Pin, index: gpio.Pin) bool {
+    if (target == 0) return true;
+
     var i: u32 = 0;
     var state: u1 = 0;
     var slowed = target <= 100; // short moves start slow (see slew in the controller)
@@ -149,6 +157,7 @@ fn count(target: u16, output: gpio.Pin, index: gpio.Pin) bool {
 
     if (!slowed) {
         output.toggle(); //the slow-down it never got, so the stop lines up
+        ptime.sleep_ms(toggle_ms);
     }
 
     output.toggle(); //tell controller to stop

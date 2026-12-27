@@ -51,6 +51,20 @@ const (
 	raGearRatio  = 100.0       // CSF-17-100, motor coupled straight to the wave generator
 	decGearRatio = 100.0 * 3.0 // CSF-17-100 behind a 20T:60T GT2 belt
 
+	// Which way each motor turns the scope at a positive speed.  It depends
+	// on the coil wiring as well as the gears, so it has to be observed: with
+	// the mount at home (counterweight down, scope at the pole) press + for
+	// the axis on the setup page and put what the scope does here, west or
+	// east.  Jogs and nudges ignore these, so the test always reads the same.
+	//   RA:  west is counterclockwise around the polar axis, looking north
+	//   Dec: the side the scope swings down toward
+	raDirection  = unknown
+	decDirection = unknown
+
+	unknown = 0.0
+	west    = 1.0
+	east    = -1.0
+
 	// nudgeTime is how long a nudge takes, whatever its size
 	nudgeTime = time.Second
 
@@ -96,8 +110,8 @@ func New(device string, lat, lon float64, raPin, decPin int) (*Mount, error) {
 	m := Mount{
 		port:     port,
 		latitude: lat,
-		ra:       RA{lock: &lock, motor: raMotor, state: Idle, ha: 0, longitude: lon, gearRatio: raGearRatio},
-		dec:      Declination{dec: math.Pi / 2, lock: &lock, motor: decMotor, gearRatio: decGearRatio},
+		ra:       RA{lock: &lock, motor: raMotor, state: Idle, longitude: lon, gearRatio: raGearRatio, west: raDirection},
+		dec:      Declination{lock: &lock, motor: decMotor, gearRatio: decGearRatio, west: decDirection},
 		nudging:  &sync.Mutex{},
 	}
 
@@ -165,6 +179,7 @@ func (m *Mount) Stop() error {
 		m.settled = time.Now().Add(settleTime)
 	}
 
+	m.ra.angle = m.ra.position(time.Now()) // keep what it tracked
 	m.ra.state = Idle
 	m.dec.state = Idle
 	for _, motor := range []*tmc2209.Motor{m.ra.motor, m.dec.motor} {
@@ -181,7 +196,7 @@ func (m *Mount) Stop() error {
 
 func (m Mount) WithRA(ra float64, ts time.Time) func() (float64, time.Time) {
 	return func() (float64, time.Time) {
-		return hoursToRadians(m.ra.localSiderealTime(ts)) - ra, ts
+		return hoursToRadians(wrapHours(m.ra.localSiderealTime(ts) - radiansToHours(ra))), ts
 	}
 }
 
@@ -192,7 +207,7 @@ func (m Mount) WithHA(ha float64, ts time.Time) func() (float64, time.Time) {
 }
 
 // Home tells the mount that it's at the home position (counterweight down,
-// scope pointing at the pole: hour angle 0, dec +90°) and stops both axes.
+// scope pointing at the pole: both axes at 0) and stops both axes.
 func (m *Mount) Home() error {
 	m.ra.lock.Lock()
 	defer m.ra.lock.Unlock()
@@ -211,15 +226,17 @@ func (m *Mount) Home() error {
 	}
 
 	m.ra.state = Idle
-	m.ra.ha = 0
+	m.ra.angle = 0
 	m.ra.start = time.Now()
 	m.dec.state = Idle
-	m.dec.dec = math.Pi / 2
+	m.dec.angle = 0
 	return nil
 }
 
 // Sync tells the mount that it's pointing at ra and dec, without moving it.
-// Tracking, if it's on, carries on from here.
+// Tracking, if it's on, carries on from here.  Every point can be reached
+// from either side of the pier; Sync takes the one that's nearer to where the
+// mount thinks it is.
 func (m *Mount) Sync(ra func() (float64, time.Time), dec float64) error {
 	ha, ts := ra()
 
@@ -230,10 +247,12 @@ func (m *Mount) Sync(ra func() (float64, time.Time), dec float64) error {
 		return fmt.Errorf("refusing to sync while the mount is slewing")
 	}
 
-	log.Printf("sync: ha %f -> %f, dec %f -> %f", m.ra.ha, ha, m.dec.dec, dec)
-	m.ra.ha = ha
+	now := m.ra.position(ts)
+	raAngle, decAngle := nearestAxes(ha, dec, now)
+	log.Printf("sync: ra axis %f -> %f, dec axis %f -> %f", now, raAngle, m.dec.angle, decAngle)
+	m.ra.angle = raAngle
 	m.ra.start = ts
-	m.dec.dec = dec
+	m.dec.angle = decAngle
 	return nil
 }
 
@@ -301,6 +320,10 @@ func (m *Mount) locked(f func() error) error {
 // }
 
 func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
+	if m.ra.west == unknown || m.dec.west == unknown {
+		return fmt.Errorf("refusing to goto object until raDirection and decDirection are set (mount.go)")
+	}
+
 	m.ra.lock.Lock()
 	busy := m.busy()
 	m.ra.lock.Unlock()
@@ -309,26 +332,33 @@ func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
 	}
 
 	ha, ts := ra()
-	rSteps, err := m.ra.slew(ha, ts)
+	raAngle, decAngle := axes(ha, dec)
+	rSteps, err := m.ra.slew(raAngle, ts)
 	if err != nil {
 		return err
 	}
 
-	dSteps, err := m.dec.slew(dec)
+	dSteps, err := m.dec.slew(decAngle)
 	if err != nil {
 		return err
 	}
 
 	log.Printf("ha: %f, ra steps: %d, dec steps: %d, dec: %f", ha, rSteps, dSteps, dec)
+	if rSteps == 0 && dSteps == 0 {
+		return nil
+	}
 	return m.count(rSteps, dSteps)
 }
 
 func (m *Mount) HourAngle(ra float64, ts time.Time) string {
-	ha := m.ra.localSiderealTime(ts) - radiansToHours(ra)
-	hah := math.Floor(ha)
-	ham := (ha - hah) * 60
+	ha := wrapHours(m.ra.localSiderealTime(ts) - radiansToHours(ra))
+	sign := ""
+	if ha < 0 {
+		sign = "-"
+	}
+	minutes := int(math.Abs(ha) * 60)
 
-	return fmt.Sprintf("%02d:%02d", int(hah), int(ham))
+	return fmt.Sprintf("%s%02d:%02d", sign, minutes/60, minutes%60)
 }
 
 func (m Mount) LocalSiderealTime(ts time.Time) float64 {
@@ -376,6 +406,44 @@ func (m Mount) StepsToRads(axis string, s uint16) float64 {
 		return stepsToRadians(s, m.ra.gearRatio)
 	}
 	return stepsToRadians(s, m.dec.gearRatio)
+}
+
+// wrapHours brings an hour angle into [-12, 12): negative is east of the
+// meridian, positive is west.
+func wrapHours(h float64) float64 {
+	return h - 24*math.Floor((h+12)/24)
+}
+
+// axes returns the axis angles that point the scope at hour angle ha and
+// declination dec, with the counterweight no higher than the scope.
+//
+// Both angles are 0 at home.  There the Dec axis lies in the meridian plane,
+// so turning it swings the scope from the pole down toward due west
+// (positive) or due east (negative), 6h from the meridian; the RA axis,
+// positive toward the west, supplies the rest.  Things west of the meridian
+// are seen from the east side of the pier and the other way around.
+func axes(ha, dec float64) (raAngle, decAngle float64) {
+	ha = wrapRadians(ha)
+	if ha >= 0 {
+		return ha - math.Pi/2, math.Pi/2 - dec
+	}
+	return ha + math.Pi/2, dec - math.Pi/2
+}
+
+// nearestAxes is like axes, but picks the side of the pier that puts the RA
+// axis nearest to raNow.
+func nearestAxes(ha, dec, raNow float64) (raAngle, decAngle float64) {
+	raAngle, decAngle = axes(ha, dec)
+	turn := wrapRadians(raAngle - raNow)
+	if math.Abs(turn) > math.Pi/2 { // the other side is half a turn away
+		turn = wrapRadians(turn + math.Pi)
+		decAngle = -decAngle
+	}
+	return raNow + turn, decAngle
+}
+
+func wrapRadians(r float64) float64 {
+	return hoursToRadians(wrapHours(radiansToHours(r)))
 }
 
 func radiansToHours(r float64) float64 {

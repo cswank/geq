@@ -26,32 +26,41 @@ type (
 		microsteps int
 		gearRatio  float64
 
+		// west is the sign of the motor speed that turns the axis west
+		west float64
+
 		// start is the time at which tracking began
 		start time.Time
-		// ha is the hour angle of the object being tracked
-		ha float64
+		// angle is the axis angle in radians, at start if it's tracking: 0 at
+		// home (counterweight down), positive toward the west
+		angle float64
 	}
 )
 
-func (r *RA) slew(ha float64, t time.Time) (uint16, error) {
+func (r *RA) slew(angle float64, t time.Time) (uint16, error) {
 	r.lock.Lock()
 	defer r.lock.Unlock()
-	rads := ha - r.ha
-	if r.state == Tracking {
-		rads += degreesToRadians(15 * time.Since(r.start).Minutes() / 60)
-	}
+	now := r.position(time.Now())
+	rads := angle - now
 
 	if rads < 0 {
-		r.direction = -1
+		r.direction = -r.west
 		rads *= -1
 	} else {
-		r.direction = 1
+		r.direction = r.west
 	}
 
 	steps := r.radsToSteps(rads)
-	log.Printf("ra: current ha: %f, ha: %f, radians: %f, steps: %d, diration: %f\n", r.ha, ha, rads, steps, r.direction)
+	log.Printf("ra: current angle: %f, angle: %f, radians: %f, steps: %d, direction: %f\n", now, angle, rads, steps, r.direction)
 
-	r.ha = ha
+	if steps == 0 { // already there: the firmware won't toggle for this axis
+		if r.state == Tracking {
+			return 0, nil
+		}
+		return 0, r.track()
+	}
+
+	r.angle = angle
 	r.start = t
 
 	if steps <= 100 { // the firmware only sends a slow-down for moves over 100
@@ -68,10 +77,18 @@ func (r RA) radsToSteps(rads float64) uint16 {
 	return radiansToSteps(rads, r.gearRatio)
 }
 
+// position is the axis angle at t, counting what it has tracked since start.
+func (r RA) position(t time.Time) float64 {
+	if r.state != Tracking {
+		return r.angle
+	}
+	return r.angle + 2*math.Pi*t.Sub(r.start).Seconds()/siderealDay
+}
+
 // trackingSpeed is the motor speed, in revolutions per second, that turns
-// the RA axis once per sidereal day.
+// the RA axis west once per sidereal day.
 func (r RA) trackingSpeed() float64 {
-	return -r.gearRatio / siderealDay
+	return r.west * r.gearRatio / siderealDay
 }
 
 func (r RA) localSiderealTime(datetime time.Time) float64 {
@@ -86,13 +103,27 @@ func (r RA) localSiderealTime(datetime time.Time) float64 {
 	return 24.0 * d
 }
 
+// track starts tracking from the current angle; the caller holds the lock.
+func (r *RA) track() error {
+	r.state = Tracking
+	r.start = time.Now()
+	if err := r.setMicrosteps(256); err != nil {
+		return err
+	}
+	if err := r.motor.Move(r.trackingSpeed()); err != nil {
+		return err
+	}
+	r.start = time.Now()
+	return nil
+}
+
 func (r *RA) listen(evt gpiocdev.LineEvent) {
 	r.lock.Lock()
 
 	switch r.state {
 	case Ready:
 		r.state++
-		if err := r.motor.Microsteps(1); err != nil {
+		if err := r.setMicrosteps(1); err != nil {
 			log.Printf("error setting microsteps: %s", err)
 		}
 		if err := r.motor.Move(5 * r.direction); err != nil {
@@ -100,18 +131,17 @@ func (r *RA) listen(evt gpiocdev.LineEvent) {
 		}
 	case Slew:
 		r.state++
+		// short moves start here, maybe straight from tracking
+		if err := r.setMicrosteps(1); err != nil {
+			log.Printf("error setting microsteps: %s", err)
+		}
 		if err := r.motor.Move(1 * r.direction); err != nil {
 			log.Printf("error slowing down motor: %s", err)
 		}
 	case SlowSlew:
-		r.state++
-		if err := r.motor.Microsteps(256); err != nil {
-			log.Printf("error setting microsteps: %s", err)
-		}
-		if err := r.motor.Move(r.trackingSpeed()); err != nil {
+		if err := r.track(); err != nil {
 			log.Printf("error tracking motor: %s", err)
 		}
-		r.start = time.Now()
 	default:
 		r.state = Idle
 		if err := r.motor.Move(0); err != nil {
@@ -122,7 +152,21 @@ func (r *RA) listen(evt gpiocdev.LineEvent) {
 	r.lock.Unlock()
 }
 
+// setMicrosteps changes the motor's microstepping if it isn't already ms;
+// the caller holds the lock.
+func (r *RA) setMicrosteps(ms int) error {
+	if r.microsteps == ms {
+		return nil
+	}
+	if err := r.motor.Microsteps(uint32(ms)); err != nil {
+		return err
+	}
+	r.microsteps = ms
+	return nil
+}
+
 func greenwichSiderealTime(datetime time.Time) float64 {
+	datetime = datetime.UTC() // the year, month and day below have to be UTC's
 	jd := julianDate(datetime)
 	jd0 := julianDate(time.Date(datetime.Year(), 1, 0, 0, 0, 0, 0, time.UTC))
 	t := (jd0 - 2415020.0) / 36525

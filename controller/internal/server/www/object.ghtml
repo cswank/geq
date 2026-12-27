@@ -39,7 +39,7 @@
     </div>
     <button {{if .Visible}}onclick="goto()"{{else}}onclick="alert('object not visible')"{{end}}>Goto</button>
     <button {{if .Visible}}onclick="sync()"{{else}}onclick="alert('object not visible')"{{end}}>Sync</button>
-    <button {{if .Visible}}onclick="stop()"{{else}}onclick="alert('object not visible')"{{end}}>Stop</button>
+    <button onclick="stop()">Stop</button>
   </body>
   <script>
    function goto() {

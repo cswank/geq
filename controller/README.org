@@ -1,5 +1,19 @@
 #+title: Mount controller
 
+* Motor directions (set these before the first goto)
+
+Gotos are refused until =raDirection= and =decDirection= in
+=internal/mount/mount.go= say which way the motors turn the scope.  With the
+mount at home (counterweight down, scope at the pole), on the setup page:
+
+1. Press + for RA.  Looking north, counterclockwise around the polar axis is
+   =west=, clockwise is =east=.
+2. Go back home and press + for Dec.  The scope swings down toward the =west=
+   or the =east=.
+
+Put those words in and rebuild.  Changing a motor's wiring means testing it
+again.
+
 * Satellite tracking (future)
 
 Not implemented.  Notes from working out whether the mount could track
@@ -37,7 +51,7 @@ velocity control instead, which the TMC2209's VACTUAL mode already gives us
 4. Before the pass, slew to where the satellite will appear and start the
    axes moving a few seconds early, so they don't jump from zero to full
    speed: the TMC2209 has no ramp generator.
-5. Afterwards, update =ra.ha= and =dec.dec= by integrating the commanded
+5. Afterwards, update =ra.angle= and =dec.angle= by integrating the commanded
    speeds, or the mount loses track of where it is (nudges and jogs
    aren't counted today).
 

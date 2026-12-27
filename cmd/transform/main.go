@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"math"
 	"strconv"
 	"strings"
 
@@ -19,7 +20,7 @@ type object struct {
 }
 
 func main() {
-	db, err := sql.Open("sqlite", "file:../../controller/internal/server/files/objects.db")
+	db, err := sql.Open("sqlite", "file:../../controller/internal/repo/files/objects.db")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -44,19 +45,25 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-		if _, err := db.Exec("UPDATE objects SET ra_degrees = ?, dec_degrees = ? WHERE id = ?", ra, dec, o.id); err != nil {
+		if _, err := db.Exec("UPDATE objects SET ra_radians = ?, dec_radians = ? WHERE id = ?", ra, dec, o.id); err != nil {
 			log.Fatal(err)
 		}
 	}
 }
 
+// coords converts ra (h:m:s) and dec (d:m:s) to radians.
 func coords(ra, dec string) (float64, float64, error) {
 	degrees, minutes, seconds, err := hms(dec)
 	if err != nil {
 		return 0, 0, err
 	}
 
-	dd := degrees + (minutes / 60) + (seconds / 3600)
+	// the sign applies to the minutes and seconds too, and "-00" parses to a
+	// zero that doesn't compare as negative
+	dd := math.Abs(degrees) + (minutes / 60) + (seconds / 3600)
+	if strings.HasPrefix(strings.TrimSpace(dec), "-") {
+		dd = -dd
+	}
 
 	hours, minutes, seconds, err := hms(ra)
 	if err != nil {
@@ -65,7 +72,7 @@ func coords(ra, dec string) (float64, float64, error) {
 
 	rd := (15 * hours) + (15 * (minutes / 60)) + (15 * (seconds / 3600))
 
-	return rd, dd, nil
+	return rd * math.Pi / 180, dd * math.Pi / 180, nil
 }
 
 func hms(s string) (float64, float64, float64, error) {
