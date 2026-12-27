@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/alecthomas/kingpin/v2 v2.4.0
-	github.com/cswank/tmc2209 v0.0.0-00010101000000-000000000000
+	github.com/cswank/tmc2209 v0.0.0-20261227143545-a938469eae4a
 	github.com/parsyl/sqrl v0.3.0
 	github.com/warthog618/go-gpiocdev v0.9.1
 	go.bug.st/serial v1.6.4
@@ -33,5 +33,3 @@ require (
 	modernc.org/strutil v1.2.0 // indirect
 	modernc.org/token v1.1.0 // indirect
 )
-
-replace github.com/cswank/tmc2209 => /home/craig/Projects/tmc2209
