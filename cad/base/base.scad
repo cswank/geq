@@ -61,7 +61,9 @@ function strut_len(l) = norm(B(l) - A);
 function strut_ang(l) = let(d = B(l) - A) atan2(d[0], d[1]);
 
 clev_w2 = 27.7;          // clevis outside half-width
-slot_w2 = 15.7;          // clevis slot half-width; blocks are 30 wide
+slot_w2 = 15.7;          // clevis B's slot half-width; nut block B is 30 wide
+slot_a_w2 = 19.304;      // clevis A's: milled 1.520" by mistake, both walls 0.330"
+swivel_w  = 37.211;      // 1.465": swivel block A, longer to suit, same clearance
 pin_d   = 6.35;          // 1/4" shoulder bolts, #10-24 thread, ream 1/4"
 
 // ---------------------------------------------------------------- azimuth
@@ -146,7 +148,7 @@ module upright(s = 1) {
 module clevis_a() {
     difference() {
         translate([A[0] - 15, -clev_w2, 0]) cube([30, 2*clev_w2, A[1] + 20]);
-        translate([A[0] - 15 - e, -slot_w2, A[1] - 18]) cube([30 + 2*e, 2*slot_w2, 40]);
+        translate([A[0] - 15 - e, -slot_a_w2, A[1] - 18]) cube([30 + 2*e, 2*slot_a_w2, 40]);
         translate([A[0], 0, A[1]]) along_y(pin_d, 2*clev_w2 + 1);
         for (x = [-8, 8], y = [-21.7, 21.7]) translate([A[0] + x, y, 0]) hole(tap_14_20, 15);
     }
@@ -155,9 +157,9 @@ module clevis_a() {
 // Rod passes through clear; jam nuts and thrust washers on both faces.
 module swivel_a(l = lat) {
     translate([A[0], 0, A[1]]) rotate([0, strut_ang(l), 0]) difference() {
-        cube([24, 30, 24], center = true);
+        cube([24, swivel_w, 24], center = true);
         cylinder(d = 10, h = 30, center = true);
-        for (s = [-1, 1]) translate([0, s*15, 0]) along_y(tap_10_24, 18);   // 9 deep each side
+        along_y(tap_10_24, swivel_w + 1);     // drilled through, tapped 1/2" from each end
     }
 }
 
@@ -179,7 +181,7 @@ module nut_b(l = lat) {
     translate([b_local[0], 0, ra_pz + b_local[1]]) rotate([0, strut_ang(l) - (90 - l), 0]) difference() {
         cube([20, 30, 20], center = true);
         cylinder(d = tap_38_16, h = 30, center = true);
-        for (s = [-1, 1]) translate([0, s*15, 0]) along_y(tap_10_24, 18);
+        along_y(tap_10_24, 31);     // through; the shoulder bolts' 3/8" threads end 0.7 mm short of the rod's
     }
 }
 
@@ -280,27 +282,30 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["*", "note", "7. C1–C3, both uprights at once, standing on the table (the vise is too tall): stand them face to face on their top edges, bottom edges up, ends and bottom edges flush, and clamp them together low at each end (C-clamps or parallel clamps). Push the pair against the stop bar (still bolted down and indicated to X) and clamp it there sideways; add a step clamp on each end of the top edge, clear of C1–C3, if your step blocks stack that high. Check the faces are vertical with a square on the table. Edge-find one end and the outer face: each upright's holes are on its centerline, {9.525} in from its outer face, so the second part's are {19.05} further in Y. Center drill, #7 drill, then tap 1/4-20 with the spindle as a guide (power off, turn the chuck by hand), backing off every turn: the tap twists the setup harder than the drill does."],
   ]],
   ["Clevis A (latitude screw, base end)", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [30, 2*clev_w2, ca_h], [
-    ["side", "outline", [[0, 0], [2*clev_w2, 0], [2*clev_w2, ca_h], [clev_w2 + slot_w2, ca_h], [clev_w2 + slot_w2, A[1] - 18],
-                         [clev_w2 - slot_w2, A[1] - 18], [clev_w2 - slot_w2, ca_h], [0, ca_h]]],
-    ["side", "rect", clev_w2 - slot_w2, A[1] - 18, clev_w2 + slot_w2, ca_h,
-     str("slot {", 2*slot_w2, "} wide × {", ca_h - (A[1] - 18), "} deep from the top, thru")],
+    ["side", "outline", [[0, 0], [2*clev_w2, 0], [2*clev_w2, ca_h], [clev_w2 + slot_a_w2, ca_h], [clev_w2 + slot_a_w2, A[1] - 18],
+                         [clev_w2 - slot_a_w2, A[1] - 18], [clev_w2 - slot_a_w2, ca_h], [0, ca_h]]],
+    ["side", "rect", clev_w2 - slot_a_w2, A[1] - 18, clev_w2 + slot_a_w2, ca_h,
+     str("slot {", 2*slot_a_w2, "} wide × {", ca_h - (A[1] - 18), "} deep from the top, thru")],
     ["front", "outline", rect(30, ca_h)],
     ["front", "hole", 15, A[1], pin_d, "Ø1/4 ream thru both cheeks (shoulder bolt pins)"],
     ["bottom", "outline", rect(30, 2*clev_w2)],
     for (x = [-8, 8], y = [-21.7, 21.7]) ["bottom", "hole", 15 + x, clev_w2 - y, tap_14_20, T1420(15)],
     ["*", "note", "1. Square a block to 1.181 × 2.181 × 3.296."],
-    ["*", "note", "2. Mill the slot from the top end with an end mill no wider than the slot, in several depth passes."],
-    ["*", "note", "3. Drill and ream A straight through both cheeks in one pass, so the pin holes line up."],
+    ["*", "note", "2. Mill the slot from the top end with an end mill no wider than the slot, in several depth passes. As made: 1.520″ wide, both walls 0.330″ (1.236″ was intended); swivel block A is longer to suit."],
+    ["*", "note", "3. Drill and ream B straight through both cheeks in one pass, so the pin holes line up."],
     ["*", "note", "4. Bottom up: drill and tap the four 1/4-20 holes (C1–C4)."],
   ]],
-  ["Swivel block A", 1, "1″ square 6061-T6511 bar", [24, 30, 24], [
-    ["top", "outline", rect(24, 30)],
-    ["top", "hole", 12, 15, 10, "Ø25/64 drill thru (latitude screw passes clear)"],
+  ["Swivel block A", 1, "1″ square 6061-T6511 bar", [24, swivel_w, 24], [
+    ["top", "outline", rect(24, swivel_w)],
+    ["top", "hole", 12, swivel_w/2, 10, "Ø25/64 drill thru (latitude screw passes clear)"],
     ["front", "outline", rect(24, 24)],
-    ["front", "hole", 12, 12, tap_10_24, str(T1024(9), ", both {24} × {24} faces; stop short of the Ø25/64 hole")],
-    ["*", "note", "1. Square a block to 0.945 × 1.181 × 0.945."],
-    ["*", "note", "2. Drill 25/64 through the top."],
-    ["*", "note", "3. Drill and tap the side holes {9} deep from each 0.945″ face; set the quill stop so the drill can't reach the 25/64 hole."],
+    ["front", "hole", 12, 12, tap_10_24, "#25 drill thru; tap #10-24 × {12.7} deep from both {24} × {24} faces"],
+    ["*", "note", "1. Square a block to 0.945 × 1.465 × 0.945. The length suits clevis A's 1.520″ slot: check it slides in with about 0.055″ of play."],
+    ["*", "note", str("2. Drill B (#25) through the full {", swivel_w, "} while the block is solid, pecking, so both pins share one straight hole.")],
+    ["*", "note", "3. Drill A (25/64) through the top, across B, centered on the length so the latitude screw lines up with clevis B."],
+    ["*", "note", "4. Tap B {12.7} deep from each end."],
+    ["*", "note", "5. Run the 25/64 drill through A again to clear the burrs, and check the latitude screw turns freely."],
+    ["*", "note", "6. In the clevis the shoulder bolts' heads stand about 0.14″ off its outer faces: the shoulders seat on the block."],
   ]],
   ["Clevis B (latitude screw, RA end)", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [40, 2*clev_w2, 40], [
     ["top", "outline", [[0, 0], [40, 0], [40, clev_w2 - slot_w2], [10, clev_w2 - slot_w2], [10, clev_w2 + slot_w2],
@@ -320,10 +325,13 @@ let(bx = base_x[0], bw = 2*base_w2, bl = base_x[1] - base_x[0],
     ["top", "outline", rect(20, 30)],
     ["top", "hole", 10, 15, tap_38_16, "3/8-16 tap (5/16 drill) thru (latitude screw)"],
     ["front", "outline", rect(20, 20)],
-    ["front", "hole", 10, 10, tap_10_24, str(T1024(9), ", both {20} × {20} faces; stop short of the threaded hole")],
+    ["front", "hole", 10, 10, tap_10_24, "#25 drill thru; tap #10-24 from both {20} × {20} faces as far as the 3/8-16 hole"],
     ["*", "note", "1. Square a block to 0.787 × 1.181 × 0.787."],
-    ["*", "note", "2. Drill 5/16 through the top and tap 3/8-16, keeping the tap square (start it in the mill)."],
-    ["*", "note", "3. Drill and tap the side holes {9} deep from each face, stopping short of the threaded hole."],
+    ["*", "note", "2. Drill B (#25) through the full {30} while the block is solid, pecking, so both pins share one straight hole."],
+    ["*", "note", "3. Drill A 5/16 through the top, across B, and tap it 3/8-16, keeping the tap square (start it in the mill)."],
+    ["*", "note", "4. Tap B #10-24 from each face, stopping at A; running on into the far side could cross-thread it."],
+    ["*", "note", "5. Run the 3/8-16 tap through A again to clean up the threads."],
+    ["*", "note", "6. Check: with both shoulder bolts seated, neither tip shows in A and the latitude screw turns freely. The bolt threads must be no longer than 0.385″."],
   ]],
   ["Azimuth block", 1, "1-3/4″ × 3″ 6061-T6511 flat bar", [20, 50, 30], [
     ["side", "outline", [[0, 0], [12, 0], [12, 24], [38, 24], [38, 0], [50, 0], [50, 30], [0, 30]]],

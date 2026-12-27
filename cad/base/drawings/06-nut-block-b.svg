@@ -58,16 +58,23 @@
 <text x="198.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
 <text x="216.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.3937</text>
 <text x="238.000" y="41.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.5906</text>
-<text x="176.000" y="49.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#10-24 tap (#25 drill) × 0.354″ deep, both 0.787″ ×</text>
-<text x="176.000" y="52.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">0.787″ faces; stop short of the threaded hole</text>
+<text x="176.000" y="49.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#25 drill thru; tap #10-24 from both 0.787″ × 0.787″</text>
+<text x="176.000" y="52.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">faces as far as the 3/8-16 hole</text>
 <text x="176.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">B</text>
 <text x="198.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
 <text x="216.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.3937</text>
 <text x="238.000" y="55.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.3937</text>
 <text x="176.000" y="63.100" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
 <text x="176.000" y="66.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square a block to 0.787 × 1.181 × 0.787.</text>
-<text x="176.000" y="70.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Drill 5/16 through the top and tap 3/8-16, keeping</text>
-<text x="180.000" y="73.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the tap square (start it in the mill).</text>
-<text x="176.000" y="77.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Drill and tap the side holes 0.354″ deep from each</text>
-<text x="180.000" y="80.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">face, stopping short of the threaded hole.</text>
+<text x="176.000" y="70.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Drill B (#25) through the full 1.181″ while the block</text>
+<text x="180.000" y="73.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">is solid, pecking, so both pins share one straight hole.</text>
+<text x="176.000" y="77.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Drill A 5/16 through the top, across B, and tap it</text>
+<text x="180.000" y="80.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3/8-16, keeping the tap square (start it in the mill).</text>
+<text x="176.000" y="83.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Tap B #10-24 from each face, stopping at A; running</text>
+<text x="180.000" y="87.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">on into the far side could cross-thread it.</text>
+<text x="176.000" y="90.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Run the 3/8-16 tap through A again to clean up the</text>
+<text x="180.000" y="93.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">threads.</text>
+<text x="176.000" y="97.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">6. Check: with both shoulder bolts seated, neither tip</text>
+<text x="180.000" y="100.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">shows in A and the latitude screw turns freely. The bolt</text>
+<text x="180.000" y="103.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">threads must be no longer than 0.385″.</text>
 </svg>

@@ -45,14 +45,21 @@ machined feature in each part's own coordinates.
 |------------+-----+-----------------------+-------------------+----------------------------------------------------------------------------------------------------------------------|
 | Base plate |   1 | 284 × 149 × 19.05     | 3/4" plate        | mill                                                                                                                 |
 | Upright    |   2 | 120 × 116 × 19.05     | 3/4" plate        | ream 1/2" pivot; arc slot r 35.4 (rotary table, or step along it with the DRO)                                       |
-| Clevis A   |   1 | 30 × 55.4 × 84        | 1.25" × 2.25" bar | 31.4 wide slot; ream 1/4" across                                                                                     |
-| Swivel A   |   1 | 24 × 30 × 24          | 1" bar            | 3/8" clear through; #10-24 × 9 deep each side                                                                        |
+| Clevis A   |   1 | 30 × 55.4 × 84        | 1.25" × 2.25" bar | 38.6 wide slot as made (31.4 intended), walls 8.4; ream 1/4" across                                                  |
+| Swivel A   |   1 | 24 × 37.2 × 24        | 1" bar            | 3/8" clear through; #25 through the length; #10-24 × 12.7 deep from each end                                         |
 | Clevis B   |   1 | 40 × 55.4 × 40        | 1.75" × 2.25" bar | bolts to RA end wall from inside                                                                                     |
-| Nut B      |   1 | 20 × 30 × 20          | 3/4" × 1.25" bar  | 3/8-16 through; #10-24 × 9 deep each side                                                                            |
+| Nut B      |   1 | 20 × 30 × 20          | 3/4" × 1.25" bar  | 3/8-16 through; #25 through the side; #10-24 from each end to the rod hole                                           |
 | Az block   |   1 | 20 × 50 × 30          | 3/4" × 2" bar     | 26 wide slot; 1/4-20 across                                                                                          |
 | Adapter    |   1 | 8″ AF octagon × 25.4  | 1" × 8" × 8" plate| 1/2-13 × 15 deep from below; 1/2" ream × 8 from top; 3/8" ream × 16; 2× 5/16-18; 3× 5/16 cbored on the tripod circle |
 
-The two blocks' side holes stop short of the rod hole; don't drill through.
+The two blocks' side holes go right through, drilled before the rod hole.  In
+nut block B the shoulder bolts' threads (3/8", measured 0.373") are too long
+for a blind hole that stops short of the rod hole, but end about 0.03" short
+of the rod.
+
+Clevis A's slot was milled 1.520" wide instead of 1.236", so swivel block A is
+1.465" long instead of 1.181", which keeps the same clearance.  The shoulder
+bolts' heads stand about 0.14" off clevis A's outer faces.
 
 * Fasteners
 
