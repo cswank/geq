@@ -28,7 +28,9 @@ again.
   way of the pole instead: Dec back to the pole, then RA, then Dec.
 
 They go by where the mount thinks it is, so they're only as good as the last
-home or sync.  Jogs and nudges aren't limited, and neither is a scope long
+home or sync.  Stopping a slew partway loses the position, so gotos are
+refused after that until you set home, or center an object and sync on it.
+Jogs and nudges aren't limited, and neither is a scope long
 enough to reach the tripod before 95°: with the motors off, turn the scope to
 the limit by hand at a few declinations and lower =raLimit= if it's close.
 

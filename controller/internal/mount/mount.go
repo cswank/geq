@@ -26,6 +26,10 @@ type (
 		// route is what's left of a goto that takes more than one slew, or nil
 		route *route
 
+		// lost is set when a Stop cuts a slew short: the axes are somewhere
+		// along the way, and nothing knows where until a Home or a Sync
+		lost bool
+
 		// settled is when the firmware will have given up on a slew that
 		// Stop cut short and sent its last toggles
 		settled time.Time
@@ -184,6 +188,7 @@ func (m *Mount) Move(axis string, hz float64) error {
 // Stop stops both axes, tracking included.  If they were slewing, the
 // firmware gives up counting once the motors stop and sends its remaining
 // toggles; the mount stays busy until then so nothing reads them as its own.
+// It also loses track of where it is, and Goto refuses until a Home or a Sync.
 func (m *Mount) Stop() error {
 	m.ra.lock.Lock()
 	defer m.ra.lock.Unlock()
@@ -193,6 +198,9 @@ func (m *Mount) Stop() error {
 		m.settled = time.Now().Add(settleTime)
 	}
 	m.route = nil
+	if m.ra.state.slewing() || m.dec.state.slewing() {
+		m.lost = true
+	}
 
 	m.ra.angle = m.ra.position(time.Now()) // keep what it tracked
 	m.ra.state = Idle
@@ -248,13 +256,15 @@ func (m *Mount) Home() error {
 	m.ra.start = time.Now()
 	m.dec.state = Idle
 	m.dec.angle = 0
+	m.lost = false
 	return nil
 }
 
 // Sync tells the mount that it's pointing at ra and dec, without moving it.
 // Tracking, if it's on, carries on from here.  Every point can be reached
 // from either side of the pier; Sync takes the one that's nearer to where the
-// mount thinks it is.
+// mount thinks it is, or if it's lost, the one a Goto would (counterweight
+// down).
 func (m *Mount) Sync(ra func() (float64, time.Time), dec float64) error {
 	ha, ts := ra()
 
@@ -269,11 +279,15 @@ func (m *Mount) Sync(ra func() (float64, time.Time), dec float64) error {
 	}
 
 	now := m.ra.position(ts)
+	if m.lost {
+		now = 0
+	}
 	raAngle, decAngle := nearestAxes(ha, dec, now)
 	log.Printf("sync: ra axis %f -> %f, dec axis %f -> %f", now, raAngle, m.dec.angle, decAngle)
 	m.ra.angle = raAngle
 	m.ra.start = ts
 	m.dec.angle = decAngle
+	m.lost = false
 	return nil
 }
 
@@ -380,6 +394,9 @@ func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
 	}
 	if m.nudge != nil {
 		return fmt.Errorf("refusing to goto object during a nudge")
+	}
+	if m.lost {
+		return fmt.Errorf("refusing to goto object: a slew was stopped partway, so the mount doesn't know where it's pointing. Set home, or center an object and sync on it")
 	}
 
 	if math.Abs(dec) > math.Pi/2 {

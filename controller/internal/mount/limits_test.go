@@ -183,3 +183,49 @@ func TestStopCancelsRoute(t *testing.T) {
 		return nil
 	})
 }
+
+func TestStoppedSlewNeedsHomeOrSync(t *testing.T) {
+	for name, recover := range map[string]func(*Mount) error{
+		"home": (*Mount).Home,
+		"sync": func(m *Mount) error { return m.Sync(m.WithHA(-30, time.Now()), 20*deg) },
+	} {
+		m, port, _, _ := testMount(Idle)
+		m.latitude = 40
+		there := m.WithHA(30, time.Now())
+		if err := m.Goto(there, 20*deg); err != nil {
+			t.Fatal(err)
+		}
+		if err := m.Stop(); err != nil {
+			t.Fatal(err)
+		}
+		m.settled = time.Time{} // as if settleTime had passed
+
+		if err := m.Goto(there, 20*deg); err == nil || port.writes != 1 {
+			t.Fatalf("%s: went ahead without knowing where it is", name)
+		}
+		if err := recover(m); err != nil {
+			t.Fatal(err)
+		}
+		if name == "sync" {
+			// not the side nearest to where the goto was headed (-60°)
+			if ra, dec := axes(-30*deg, 20*deg); math.Abs(m.ra.angle-ra) > 1e-9 || math.Abs(m.dec.angle-dec) > 1e-9 {
+				t.Errorf("synced to ra %f dec %f", m.ra.angle/deg, m.dec.angle/deg)
+			}
+		}
+		if err := m.Goto(there, 20*deg); err != nil {
+			t.Errorf("%s: still refused: %s", name, err)
+		}
+	}
+}
+
+// Stopping anything but a slew leaves the position good.
+func TestStopWhileTrackingIsntLost(t *testing.T) {
+	m, _, _, _ := testMount(Tracking)
+	m.latitude = 40
+	if err := m.Stop(); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Goto(m.WithHA(30, time.Now()), 20*deg); err != nil {
+		t.Error(err)
+	}
+}
