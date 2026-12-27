@@ -1,5 +1,7 @@
 German Equitorial Mount
 
+[[file:mount.png]]
+
 (thanks to https://github.com/mattiaverga/OpenNGC for the data used to build the embedded database)
 
 * Payload
