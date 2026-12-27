@@ -391,6 +391,7 @@ func TestRoundingDoesntBuildUp(t *testing.T) {
 			t.Fatal(err)
 		}
 		raSteps += float64(n) * ra.direction
+		raTarget += sidereal(slewTime(n)) // where it will be on arrival
 
 		n, err = dec.slew(decTarget)
 		if err != nil {

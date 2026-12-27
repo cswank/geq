@@ -83,8 +83,7 @@ func (m *Mount) follow(r *route) {
 			if i == len(legs)-1 {
 				m.route = nil
 			}
-			now := time.Now()
-			return m.slew(r.ra+sidereal(now.Sub(r.start)), dec, now)
+			return m.slew(r.ra, dec, r.start)
 		})
 		if err != nil {
 			log.Printf("gave up on goto: %s", err)

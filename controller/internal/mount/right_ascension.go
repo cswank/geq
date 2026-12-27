@@ -31,6 +31,8 @@ type (
 
 		// start is the time at which tracking began
 		start time.Time
+		// due is when a slew should arrive
+		due time.Time
 		// angle is the axis angle in radians, at start if it's tracking: 0 at
 		// home (counterweight down), positive toward the west
 		angle float64
@@ -38,9 +40,19 @@ type (
 )
 
 // slew gets ready to turn to angle and returns the steps for the firmware to
-// count; the caller holds the lock.
+// count; the caller holds the lock.  angle is right at time t, and the sky
+// keeps turning, so it aims for where that will have got to on arrival.
 func (r *RA) slew(angle float64, t time.Time) (uint16, error) {
-	now := r.position(time.Now())
+	start := time.Now()
+	now := r.position(start)
+
+	var due time.Time
+	target := angle + sidereal(start.Sub(t))
+	for range 3 { // the slew's length depends on the target, a little
+		due = start.Add(slewTime(r.radsToSteps(math.Abs(target - now))))
+		target = angle + sidereal(due.Sub(t))
+	}
+	angle = target
 	rads := angle - now
 
 	if rads < 0 {
@@ -62,7 +74,7 @@ func (r *RA) slew(angle float64, t time.Time) (uint16, error) {
 
 	// where the steps really end up, so what rounding left over isn't lost
 	r.angle = now + math.Copysign(stepsToRadians(steps, r.gearRatio), angle-now)
-	r.start = t
+	r.due = due
 
 	if steps <= 100 { // the firmware only sends a slow-down for moves over 100
 		r.state = Slew
@@ -70,7 +82,6 @@ func (r *RA) slew(angle float64, t time.Time) (uint16, error) {
 		r.state = Ready
 	}
 
-	//TODO: add more steps based on how long it will take the motor to get to the final position
 	return steps, nil
 }
 
@@ -84,6 +95,32 @@ func (r RA) position(t time.Time) float64 {
 		return r.angle
 	}
 	return r.angle + sidereal(t.Sub(r.start))
+}
+
+// slewTime is about how long it takes to start, count off steps and start
+// tracking.  It follows listen, the ramps in tmc2209's Move (1 rev/s every
+// 54 ms) and the firmware (which waits for 100 ms of quiet before it acts on
+// a message, and slows down 100 steps from the end).
+func slewTime(steps uint16) time.Duration {
+	const (
+		overhead = 0.1 + 0.11 // the firmware's wait, then the change to tracking
+		rampUp   = 4 * 0.054
+		rampDown = 3 * 0.054
+		upRevs   = (1 + 2 + 3 + 4) * 0.054
+		downRevs = (4 + 3 + 2) * 0.054
+	)
+
+	var seconds float64
+	revs := float64(steps) / 100
+	switch {
+	case steps == 0:
+		return 0
+	case steps <= 100: // all at 1 rev/s
+		seconds = overhead + revs
+	default: // 5 rev/s, then the last revolution slowing to 1
+		seconds = overhead + rampUp + max(0, revs-1-upRevs)/5 + rampDown + (1 - downRevs)
+	}
+	return time.Duration(seconds * float64(time.Second))
 }
 
 // sidereal is how far the sky turns in d, in radians.
@@ -148,6 +185,8 @@ func (r *RA) listen(evt gpiocdev.LineEvent) {
 		if err := r.track(); err != nil {
 			log.Printf("error tracking motor: %s", err)
 		}
+		// each second is 15″ of pointing error: see slewTime
+		log.Printf("ra: arrived %.1fs after it was due", time.Since(r.due).Seconds())
 	default:
 		r.state = Idle
 		if err := r.motor.Move(0); err != nil {
