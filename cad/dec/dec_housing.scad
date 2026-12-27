@@ -295,6 +295,23 @@ module assembly(x = 0) {
     translate([hd_out_z + spacer_t + 1.5*x, 0, 0]) on_axis() saddle_assembly();
 }
 
+// For ../mount.scad, which pulls this file in with `use`: the assembly with
+// the saddle turned `dec` degrees about the Dec axis, and without the spacer
+// under the base (the RA assembly draws that one).
+function dec_ra_x() = ra_x;
+module dec_housing(dec = 0) {
+    color("lightsteelblue") { gear_plate(); cw_plate(); }
+    color("silver") { side(1); side(-1); base(); }
+    color("tan") carrier();
+    color("white") shaft();
+    color("tan") translate([hd_out_z, 0, axis_z]) rotate([0, 90, 0]) spacer();
+    gear_unit();
+    pulleys();
+    motor();
+    cw_shaft();
+    translate([hd_out_z + spacer_t, 0, 0]) on_axis() rotate([0, 0, dec]) saddle_assembly();
+}
+
 // See-through housing: the plates ghosted, the drive train solid.
 //   openscad -D 'part="xray"' dec_housing.scad
 module xray() {

@@ -401,6 +401,11 @@ module assembly(l = lat, x = 0) {
     }
 }
 
+// For ../mount.scad, which pulls this file in with `use` (module names
+// there must not clash with the other files' `assembly`).
+module base_assembly(l = lat) assembly(l);
+module base_place_ra(l = lat) place_ra(l) children();
+
 // See-through: the base, uprights, adapter, blocks and clevises ghosted; the
 // pins, latitude screw and bolts solid, and the RA housing in its own x-ray.
 module xray(l = lat) {
