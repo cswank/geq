@@ -29,6 +29,10 @@
      .speed button {         
          font-size: 40px;
      }
+     #message {
+         color: #b00020;
+         font-size: 20px;
+     }
     </style>
   </head>
   <body>
@@ -50,6 +54,7 @@
       <div><button class="speed" type="text" title="10′" onclick="nudge('dec', 10)">></button></div>
       <div><button class="speed" type="text" title="100′" onclick="nudge('dec', 100)">>></button></div>
     </div>
+    <p id="message" role="alert"></p>
     <button onclick="home()">Set home</button> (counterweight down, scope at the pole)
     <div class="coords">
       <div>Latitude</div>
@@ -113,23 +118,24 @@
        post('/setup', data, '/');
    }
 
-   function post(url, data, loc) {
+   // post shows why the mount refused, or clears the last reason if it didn't
+   async function post(url, data, loc) {
        const req = {
            method: 'POST',
            headers: {'Content-Type': 'application/json'},
            body: JSON.stringify(data)
        };
 
-       fetch(url, req).then(
-           response => {
-               if (response.ok) {
-                   if (loc) {
-                       window.location.href = loc;
-                   }
-               } else {
-                   throw new Error('Network response was not ok');
-               }
-       });
+       const message = document.getElementById('message');
+       try {
+           const response = await fetch(url, req);
+           message.textContent = response.ok ? '' : await response.text();
+           if (response.ok && loc) {
+               window.location.href = loc;
+           }
+       } catch (err) {
+           message.textContent = `can't reach the mount: ${err.message}`;
+       }
    }
   </script>
 </html>
