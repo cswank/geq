@@ -1,6 +1,6 @@
 module github.com/cswank/geq/controller
 
-go 1.24.1
+go 1.27.0
 
 require (
 	github.com/alecthomas/kingpin/v2 v2.4.0

@@ -22,6 +22,7 @@ type (
 		// west is the sign of the motor speed that turns the axis positive
 		west       float64
 		direction  float64
+		speed      float64 // for a long slew, before it slows down
 		microsteps int
 		gearRatio  float64
 	}
@@ -53,6 +54,7 @@ func (d *Declination) slew(angle float64) (uint16, error) {
 		d.state = Slew
 	} else {
 		d.state = Ready
+		d.speed = slewSpeed(steps)
 	}
 
 	return steps, nil
@@ -64,17 +66,17 @@ func (d *Declination) listen(evt gpiocdev.LineEvent) {
 	switch d.state {
 	case Ready:
 		d.state++
-		if err := d.motor.Move(5 * d.direction); err != nil {
-			log.Printf("error starting motor")
+		if err := ramp(d.lock, d.motor, d.speed*d.direction, func() bool { return d.state == Slew }); err != nil {
+			log.Printf("error starting motor: %s", err)
 		}
 	case Slew:
 		d.state++
-		if err := d.motor.Move(1 * d.direction); err != nil {
+		if err := ramp(d.lock, d.motor, 1*d.direction, func() bool { return d.state == SlowSlew }); err != nil {
 			log.Printf("error slowing down motor: %s", err)
 		}
 	default:
 		d.state = Idle
-		if err := d.motor.Move(0); err != nil {
+		if err := d.motor.Set(0); err != nil {
 			log.Printf("error stopping motor: %s", err)
 		}
 	}

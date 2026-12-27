@@ -51,12 +51,25 @@ func (s *simMotor) Write(p []byte) (int, error) {
 // simPico counts simMotor's steps the way firmware/src/main.zig does.
 type simPico struct {
 	serial.Port
+	ra, dec simAxis
+}
+
+type simAxis struct {
 	motor  *simMotor
 	listen func(gpiocdev.LineEvent)
 }
 
 func (f *simPico) Write(p []byte) (int, error) {
-	steps := float64(binary.LittleEndian.Uint16(p[2:]))
+	f.ra.count(binary.LittleEndian.Uint16(p[2:]))
+	f.dec.count(binary.LittleEndian.Uint16(p[4:]))
+	return len(p), nil
+}
+
+func (f simAxis) count(target uint16) {
+	if target == 0 {
+		return
+	}
+	steps := float64(target)
 	toggles := make(chan struct{}, 3)
 	go func() {
 		for range toggles {
@@ -79,7 +92,6 @@ func (f *simPico) Write(p []byte) (int, error) {
 		}
 		wait(steps)
 	}()
-	return len(p), nil
 }
 
 // Timed against a simulated motor: when RA arrives, the scope has to be on
@@ -88,7 +100,7 @@ func TestArrivesOnTheStar(t *testing.T) {
 	for _, tc := range []struct {
 		name string
 		from float64 // degrees short of the star; negative is past it
-	}{{"west", 40}, {"east", -40}, {"short", 2}} {
+	}{{"west", 40}, {"east", -40}, {"medium", 6}, {"short", 2}} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			motor := &simMotor{microsteps: 1, last: time.Now()}
@@ -99,7 +111,7 @@ func TestArrivesOnTheStar(t *testing.T) {
 					gearRatio: raGearRatio, west: west},
 				dec: Declination{lock: lock, state: Idle, gearRatio: decGearRatio, west: west},
 			}
-			m.port = &simPico{motor: motor, listen: m.ra.listen}
+			m.port = &simPico{ra: simAxis{motor, m.ra.listen}}
 
 			// asked for a minute ago, to check that wait is made up too
 			asked := time.Now().Add(-time.Minute)
@@ -135,5 +147,71 @@ func TestArrivesOnTheStar(t *testing.T) {
 				t.Errorf("arrived %s after it was due", late)
 			}
 		})
+	}
+}
+
+// Each axis has to slow down and stop on time whatever the other one is doing.
+func TestAxesDontDelayEachOther(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		ra, dec int // steps
+	}{
+		{"together", 700, 700},
+		{"dec slows as ra stops", 700, 760},
+		{"ra slows as dec stops", 760, 700},
+		{"ra slows as dec starts", 130, 700},
+		{"just long enough to slow", 101, 101},
+		{"a little longer", 115, 125},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			ra := &simMotor{microsteps: 1, last: time.Now()}
+			dec := &simMotor{microsteps: 1, last: time.Now()}
+			lock := &sync.Mutex{}
+			m := &Mount{
+				ra: RA{lock: lock, motor: tmc2209.New(ra, 0, 200, 1), microsteps: 1, state: Ready,
+					direction: 1, speed: slewSpeed(uint16(tc.ra)), gearRatio: raGearRatio, west: west},
+				dec: Declination{lock: lock, motor: tmc2209.New(dec, 1, 200, 1), state: Ready,
+					direction: 1, speed: slewSpeed(uint16(tc.dec)), gearRatio: decGearRatio, west: west},
+			}
+			m.port = &simPico{ra: simAxis{ra, m.ra.listen}, dec: simAxis{dec, m.dec.listen}}
+			if err := m.count(uint16(tc.ra), uint16(tc.dec)); err != nil {
+				t.Fatal(err)
+			}
+
+			busy := true
+			for i := 0; i < 400 && busy; i++ {
+				time.Sleep(25 * time.Millisecond)
+				m.locked(func() error { busy = m.busy(); return nil })
+			}
+			if busy {
+				t.Fatal("never stopped")
+			}
+
+			raOver, decOver := ra.turned()*100-float64(tc.ra), dec.turned()*100-float64(tc.dec)
+			t.Logf("overshoot: ra %.1f steps, dec %.1f steps", raOver, decOver)
+			if raOver > 3 || decOver > 3 {
+				t.Errorf("overshoot: ra %.1f steps, dec %.1f steps", raOver, decOver)
+			}
+		})
+	}
+}
+
+// A Stop while a motor is still speeding up has to win.
+func TestStopDuringRamp(t *testing.T) {
+	t.Parallel()
+	m, _, ra, dec := testMount(Idle)
+	m.ra.state, m.ra.direction, m.ra.speed = Ready, 1, 5
+	m.dec.state, m.dec.direction, m.dec.speed = Ready, -1, 5
+	var ramps sync.WaitGroup
+	ramps.Go(func() { m.ra.listen(gpiocdev.LineEvent{}) })
+	ramps.Go(func() { m.dec.listen(gpiocdev.LineEvent{}) })
+	time.Sleep(120 * time.Millisecond)
+	if err := m.Stop(); err != nil {
+		t.Fatal(err)
+	}
+	ramps.Wait()
+	if ra.velocity(t) != 0 || dec.velocity(t) != 0 {
+		t.Errorf("still turning: ra %d, dec %d", ra.velocity(t), dec.velocity(t))
 	}
 }

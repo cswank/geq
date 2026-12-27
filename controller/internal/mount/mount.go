@@ -88,6 +88,9 @@ const (
 	// nudgeTime is how long a nudge takes, whatever its size
 	nudgeTime = time.Second
 
+	// rampStep is the time between the speeds of a ramp
+	rampStep = 50 * time.Millisecond
+
 	// settleTime is how long after a mid-slew Stop the firmware might still
 	// be counting: its stall_ms (firmware/src/main.zig) plus the motors
 	// ramping down
@@ -362,6 +365,36 @@ func (m *Mount) busy() bool {
 
 func (s state) slewing() bool {
 	return s == Ready || s == Slew || s == SlowSlew
+}
+
+// slewSpeed is the speed of a slew, in motor revolutions per second.  A
+// short one hasn't the room to get to full speed and back down.
+func slewSpeed(steps uint16) float64 {
+	if steps <= 200 {
+		return 2
+	}
+	return 5
+}
+
+// ramp takes a motor to hz a step at a time.  The caller holds the lock; ramp
+// lets go of it between steps, so that the other axis can start, slow down and
+// stop when it has to.  It gives up if still turns false in the meantime (a
+// Stop, say).
+func ramp(lock *sync.Mutex, motor *tmc2209.Motor, hz float64, still func() bool) error {
+	for i, step := range motor.Ramp(hz) {
+		if i > 0 {
+			lock.Unlock()
+			time.Sleep(rampStep)
+			lock.Lock()
+			if !still() {
+				return nil
+			}
+		}
+		if err := motor.Set(step); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (m *Mount) locked(f func() error) error {

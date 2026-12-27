@@ -23,6 +23,7 @@ type (
 		longitude  float64
 		state      state
 		direction  float64
+		speed      float64 // for a long slew, before it slows down
 		microsteps int
 		gearRatio  float64
 
@@ -80,6 +81,7 @@ func (r *RA) slew(angle float64, t time.Time) (uint16, error) {
 		r.state = Slew
 	} else {
 		r.state = Ready
+		r.speed = slewSpeed(steps)
 	}
 
 	return steps, nil
@@ -98,16 +100,12 @@ func (r RA) position(t time.Time) float64 {
 }
 
 // slewTime is about how long it takes to start, count off steps and start
-// tracking.  It follows listen, the ramps in tmc2209's Move (1 rev/s every
-// 54 ms) and the firmware (which waits for 100 ms of quiet before it acts on
-// a message, and slows down 100 steps from the end).
+// tracking.  It follows listen, ramp and the firmware (which waits for 100 ms
+// of quiet before it acts on a message, and slows down 100 steps from the end).
 func slewTime(steps uint16) time.Duration {
 	const (
-		overhead = 0.1 + 0.11 // the firmware's wait, then the change to tracking
-		rampUp   = 4 * 0.054
-		rampDown = 3 * 0.054
-		upRevs   = (1 + 2 + 3 + 4) * 0.054
-		downRevs = (4 + 3 + 2) * 0.054
+		overhead = 0.1 + 0.01   // the firmware's wait, then the change to tracking
+		step     = 0.004 + 0.05 // the driver's write, then rampStep
 	)
 
 	var seconds float64
@@ -117,8 +115,16 @@ func slewTime(steps uint16) time.Duration {
 		return 0
 	case steps <= 100: // all at 1 rev/s
 		seconds = overhead + revs
-	default: // 5 rev/s, then the last revolution slowing to 1
-		seconds = overhead + rampUp + max(0, revs-1-upRevs)/5 + rampDown + (1 - downRevs)
+	default: // up to speed, then the last revolution slowing to 1 rev/s
+		speed := slewSpeed(steps)
+		var up, down float64 // revolutions spent ramping
+		for hz := 1.0; hz < speed; hz++ {
+			up += hz * step
+			if hz > 1 {
+				down += hz * step
+			}
+		}
+		seconds = overhead + (speed-1)*step + max(0, revs-1-up)/speed + (speed-2)*step + (1 - down)
 	}
 	return time.Duration(seconds * float64(time.Second))
 }
@@ -153,7 +159,7 @@ func (r *RA) track() error {
 	if err := r.setMicrosteps(256); err != nil {
 		return err
 	}
-	if err := r.motor.Move(r.trackingSpeed()); err != nil {
+	if err := r.motor.Set(r.trackingSpeed()); err != nil {
 		return err
 	}
 	r.start = time.Now()
@@ -169,8 +175,8 @@ func (r *RA) listen(evt gpiocdev.LineEvent) {
 		if err := r.setMicrosteps(1); err != nil {
 			log.Printf("error setting microsteps: %s", err)
 		}
-		if err := r.motor.Move(5 * r.direction); err != nil {
-			log.Printf("error starting motor")
+		if err := ramp(r.lock, r.motor, r.speed*r.direction, func() bool { return r.state == Slew }); err != nil {
+			log.Printf("error starting motor: %s", err)
 		}
 	case Slew:
 		r.state++
@@ -178,7 +184,7 @@ func (r *RA) listen(evt gpiocdev.LineEvent) {
 		if err := r.setMicrosteps(1); err != nil {
 			log.Printf("error setting microsteps: %s", err)
 		}
-		if err := r.motor.Move(1 * r.direction); err != nil {
+		if err := ramp(r.lock, r.motor, 1*r.direction, func() bool { return r.state == SlowSlew }); err != nil {
 			log.Printf("error slowing down motor: %s", err)
 		}
 	case SlowSlew:
@@ -189,7 +195,7 @@ func (r *RA) listen(evt gpiocdev.LineEvent) {
 		log.Printf("ra: arrived %.1fs after it was due", time.Since(r.due).Seconds())
 	default:
 		r.state = Idle
-		if err := r.motor.Move(0); err != nil {
+		if err := r.motor.Set(0); err != nil {
 			log.Printf("error stopping motor: %s", err)
 		}
 	}
