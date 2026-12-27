@@ -22,7 +22,7 @@ LCSC = {
     ("22u 16V", "Capacitor_SMD:C_1206_3216Metric"): "C12891",       # CL31A226KAHNNNE 25 V, basic
     ("10u 50V", "Capacitor_SMD:C_1210_3225Metric"): "C412253",      # GRM32ER61H106KA12L
     ("100k", "Resistor_SMD:R_0603_1608Metric"): "C25803",           # 0603WAF1003T5E, basic
-    ("24.3k", "Resistor_SMD:R_0603_1608Metric"): "0603WAF2432T5E",  # TODO: LCSC number for this 1% part
+    ("24.3k", "Resistor_SMD:R_0603_1608Metric"): "C23348",           # 0603WAF2432T5E
     ("1k", "Resistor_SMD:R_0603_1608Metric"): "C21190",             # 0603WAF1001T5E, basic
     ("10k", "Resistor_SMD:R_0603_1608Metric"): "C25804",            # 0603WAF1002T5E, basic
     ("27k", "Resistor_SMD:R_0603_1608Metric"): "C22967",            # 0603WAF2702T5E, basic

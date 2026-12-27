@@ -5,6 +5,7 @@ stitch the Pi's 5 V feed.
   python3 route.py --pours-only      redo the pours on the routed board
 """
 
+import math
 import os
 import subprocess
 import sys
@@ -22,7 +23,10 @@ PASSES = next((a for a in sys.argv[1:] if a.isdigit()), "40")
 # where the router could only reach with narrow traces.
 VMOT_POURS = [
     (pcbnew.F_Cu, [(24, 71), (40, 71), (40, 84), (24, 84)]),     # Q1 source -> C3/C4/C5 -> U1 (clear of C5's GND pad)
-    (pcbnew.B_Cu, [(2, 12), (64, 12), (64, 50), (2, 50)]),       # under both drivers and C1/C2
+    # a strip along the drivers' supply pins, fed by a corridor up from C2; the
+    # rest of the bottom under the drivers is ground, to spread their heat
+    (pcbnew.B_Cu, [(2, 12), (64, 12), (64, 20.2), (44.3, 20.2), (44.3, 27), (47, 29), (47, 50),
+                   (37, 50), (37, 38), (39.2, 36), (39.2, 20.2), (2, 20.2)]),
 ]
 
 
@@ -67,6 +71,47 @@ def pi_feed(board, ref="L1", pad_num="2", offset=0.9):
     zone(board, net.GetNetname(), pcbnew.B_Cu, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], priority=2)
 
 
+# Ground stitching: (x0, y0, x1, y1, pitch), board mm.  Close together around
+# the drivers and the 5 V converter, sparse elsewhere.
+STITCH = [
+    (3, 9, 63, 45, 5),
+    (33, 62, 65, 90, 5),
+    (3, 3, 132, 97, 15),
+]
+
+
+def stitch(board, drill=0.3, dia=0.6, apart=3.0):
+    """Tie the two ground pours together wherever both are solid around a grid
+    point and there's no pad.  Needs the zones filled; running it again adds
+    nothing."""
+    fills = [[z.GetFilledPolysList(layer) for z in board.Zones() if z.GetNetname() == "/GND" and z.IsOnLayer(layer)]
+             for layer in (pcbnew.F_Cu, pcbnew.B_Cu)]
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads()]
+    have = [v.GetPosition() for v in board.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetname() == "/GND"]
+    reach = pcbnew.FromMM(dia / 2 + 0.1)
+    around = [(0, 0)] + [(reach * math.cos(k * math.pi / 8), reach * math.sin(k * math.pi / 8)) for k in range(16)]
+    added = 0
+    for x0, y0, x1, y1, pitch in STITCH:
+        for i in range(int((x1 - x0) / pitch) + 1):
+            for j in range(int((y1 - y0) / pitch) + 1):
+                at = gen_pcb.mm(x0 + i * pitch, y0 + j * pitch)
+                ring = [pcbnew.VECTOR2I(int(at.x + dx), int(at.y + dy)) for dx, dy in around]
+                if any(math.hypot(at.x - h.x, at.y - h.y) < pcbnew.FromMM(apart) for h in have):
+                    continue
+                if not all(any(f.Contains(p) for f in layer) for layer in fills for p in ring):
+                    continue
+                if any(p.HitTest(at, pcbnew.FromMM(dia / 2 + 0.2)) for p in pads):
+                    continue
+                v = pcbnew.PCB_VIA(board)
+                v.SetPosition(at)
+                v.SetDrill(pcbnew.FromMM(drill)); v.SetWidth(pcbnew.FromMM(dia))
+                v.SetNet(board.FindNet("/GND"))
+                board.Add(v)
+                have.append(at)
+                added += 1
+    print(f"ground stitching: {added} vias added")
+
+
 def pours(board):
     for z in list(board.Zones()):
         board.Delete(z)
@@ -76,6 +121,8 @@ def pours(board):
     for layer, pts in VMOT_POURS:
         zone(board, "/VMOT", layer, pts, priority=1)
     pi_feed(board)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    stitch(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
 
