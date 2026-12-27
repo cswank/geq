@@ -374,3 +374,35 @@ func TestNewIsIdle(t *testing.T) {
 		t.Errorf("busy before doing anything: ra %d, dec %d", m.ra.state, m.dec.state)
 	}
 }
+
+// However many gotos there have been, the mount is within half a step of the
+// last target, and knows where it is.
+func TestRoundingDoesntBuildUp(t *testing.T) {
+	ra := RA{state: Idle, gearRatio: raGearRatio, west: west}
+	dec := Declination{state: Idle, gearRatio: decGearRatio, west: west}
+	raStep, decStep := stepsToRadians(1, raGearRatio), stepsToRadians(1, decGearRatio)
+
+	var raSteps, decSteps float64 // what the motors were told, added up
+	for i := range 1000 {
+		raTarget, decTarget := 1.4*math.Sin(float64(i+1)*1.7), 2*math.Sin(float64(i+1)*2.3)
+
+		n, err := ra.slew(raTarget, time.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		raSteps += float64(n) * ra.direction
+
+		n, err = dec.slew(decTarget)
+		if err != nil {
+			t.Fatal(err)
+		}
+		decSteps += float64(n) * dec.direction
+
+		if math.Abs(raSteps*raStep-raTarget) > raStep*0.501 || math.Abs(decSteps*decStep-decTarget) > decStep*0.501 {
+			t.Fatalf("goto %d: off by %f ra steps, %f dec steps", i, raSteps-raTarget/raStep, decSteps-decTarget/decStep)
+		}
+		if math.Abs(raSteps*raStep-ra.angle) > 1e-9 || math.Abs(decSteps*decStep-dec.angle) > 1e-9 {
+			t.Fatalf("goto %d: lost track of the position", i)
+		}
+	}
+}

@@ -2,6 +2,7 @@ package mount
 
 import (
 	"log"
+	"math"
 	"sync"
 
 	"github.com/cswank/tmc2209"
@@ -46,7 +47,8 @@ func (d *Declination) slew(angle float64) (uint16, error) {
 		return 0, nil
 	}
 
-	d.angle = angle
+	// where the steps really end up, so what rounding left over isn't lost
+	d.angle += math.Copysign(stepsToRadians(steps, d.gearRatio), angle-d.angle)
 	if steps <= 100 { // the firmware only sends a slow-down for moves over 100
 		d.state = Slew
 	} else {

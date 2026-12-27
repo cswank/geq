@@ -559,8 +559,9 @@ func stepsToRadians(s uint16, gearRatio float64) float64 {
 	return (float64(s) * 2 / (gearRatio * 200)) * (2 * math.Pi)
 }
 
+// radiansToSteps rounds to the nearest step the firmware can count.
 func radiansToSteps(rads, gearRatio float64) uint16 {
-	return uint16(((rads / (2 * math.Pi)) * gearRatio * 200) / 2) // divide by 2 because tmc2209 produces 2 index pulses per microstep
+	return uint16(math.Round(((rads / (2 * math.Pi)) * gearRatio * 200) / 2)) // divide by 2 because tmc2209 produces 2 index pulses per microstep
 }
 
 func degreesToRadians(d float64) float64 {

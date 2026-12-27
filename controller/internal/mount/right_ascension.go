@@ -60,7 +60,8 @@ func (r *RA) slew(angle float64, t time.Time) (uint16, error) {
 		return 0, r.track()
 	}
 
-	r.angle = angle
+	// where the steps really end up, so what rounding left over isn't lost
+	r.angle = now + math.Copysign(stepsToRadians(steps, r.gearRatio), angle-now)
 	r.start = t
 
 	if steps <= 100 { // the firmware only sends a slow-down for moves over 100
