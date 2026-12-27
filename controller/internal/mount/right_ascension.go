@@ -37,9 +37,9 @@ type (
 	}
 )
 
+// slew gets ready to turn to angle and returns the steps for the firmware to
+// count; the caller holds the lock.
 func (r *RA) slew(angle float64, t time.Time) (uint16, error) {
-	r.lock.Lock()
-	defer r.lock.Unlock()
 	now := r.position(time.Now())
 	rads := angle - now
 

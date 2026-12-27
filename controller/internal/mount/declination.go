@@ -27,9 +27,10 @@ type (
 )
 
 // TODO: make sure motor always moves back across local meridian when slewing
+//
+// slew gets ready to turn to angle and returns the steps for the firmware to
+// count; the caller holds the lock.
 func (d *Declination) slew(angle float64) (uint16, error) {
-	d.lock.Lock()
-	defer d.lock.Unlock()
 	r := angle - d.angle
 
 	if r < 0 {

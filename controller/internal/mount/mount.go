@@ -19,11 +19,17 @@ type (
 		latitude float64
 		ra       RA
 		dec      Declination
-		nudging  *sync.Mutex
+
+		// nudge is the one in progress, or nil
+		nudge *nudge
 
 		// settled is when the firmware will have given up on a slew that
 		// Stop cut short and sent its last toggles
 		settled time.Time
+	}
+
+	nudge struct {
+		axis string
 	}
 
 	message struct {
@@ -111,8 +117,7 @@ func New(device string, lat, lon float64, raPin, decPin int) (*Mount, error) {
 		port:     port,
 		latitude: lat,
 		ra:       RA{lock: &lock, motor: raMotor, state: Idle, longitude: lon, gearRatio: raGearRatio, west: raDirection},
-		dec:      Declination{lock: &lock, motor: decMotor, gearRatio: decGearRatio, west: decDirection},
-		nudging:  &sync.Mutex{},
+		dec:      Declination{lock: &lock, motor: decMotor, state: Idle, gearRatio: decGearRatio, west: decDirection},
 	}
 
 	if device != "" {
@@ -150,22 +155,16 @@ func (m *Mount) Move(axis string, hz float64) error {
 		return fmt.Errorf("refusing to jog while the mount is slewing")
 	}
 
-	var motor *tmc2209.Motor
-	switch axis {
-	case "ra":
-		motor = m.ra.motor
-		if m.ra.state == Tracking {
-			hz += m.ra.trackingSpeed()
-		}
-	case "dec":
-		motor = m.dec.motor
-	}
-
+	motor, _, base := m.axis(axis)
 	if motor == nil {
 		return fmt.Errorf("no %s motor", axis)
 	}
 
-	return motor.Move(hz)
+	if m.nudge != nil && m.nudge.axis == axis {
+		m.nudge = nil // the jog takes over
+	}
+
+	return motor.Move(base + hz)
 }
 
 // Stop stops both axes, tracking included.  If they were slewing, the
@@ -175,7 +174,8 @@ func (m *Mount) Stop() error {
 	m.ra.lock.Lock()
 	defer m.ra.lock.Unlock()
 
-	if m.busy() || m.ra.state == Ready || m.dec.state == Ready {
+	m.nudge = nil
+	if m.busy() {
 		m.settled = time.Now().Add(settleTime)
 	}
 
@@ -215,6 +215,9 @@ func (m *Mount) Home() error {
 	if m.busy() {
 		return fmt.Errorf("refusing to set home while the mount is slewing")
 	}
+	if m.nudge != nil {
+		return fmt.Errorf("refusing to set home during a nudge")
+	}
 
 	for _, motor := range []*tmc2209.Motor{m.ra.motor, m.dec.motor} {
 		if motor == nil {
@@ -246,6 +249,9 @@ func (m *Mount) Sync(ra func() (float64, time.Time), dec float64) error {
 	if m.busy() {
 		return fmt.Errorf("refusing to sync while the mount is slewing")
 	}
+	if m.nudge != nil {
+		return fmt.Errorf("refusing to sync during a nudge")
+	}
 
 	now := m.ra.position(ts)
 	raAngle, decAngle := nearestAxes(ha, dec, now)
@@ -257,54 +263,76 @@ func (m *Mount) Sync(ra func() (float64, time.Time), dec float64) error {
 }
 
 // Nudge turns an axis by arcmin over nudgeTime and then goes back to what
-// it was doing (tracking or stopped).  Nudges aren't counted in the mount's
-// position: they're for centering before a Home or a Sync.
+// it was doing (tracking or stopped), unless a Stop or a jog took the axis
+// over in the meantime.  Nudges aren't counted in the mount's position:
+// they're for centering before a Home or a Sync.
 func (m *Mount) Nudge(axis string, arcmin float64) error {
-	if !m.nudging.TryLock() {
-		return fmt.Errorf("already nudging")
-	}
-	defer m.nudging.Unlock()
-
-	var (
-		motor     *tmc2209.Motor
-		gearRatio float64
-		base      float64
-	)
-
-	m.ra.lock.Lock()
-	switch axis {
-	case "ra":
-		motor, gearRatio = m.ra.motor, m.ra.gearRatio
-		if m.ra.state == Tracking {
-			base = m.ra.trackingSpeed()
-		}
-	case "dec":
-		motor, gearRatio = m.dec.motor, m.dec.gearRatio
-	}
-	busy := m.busy()
-	m.ra.lock.Unlock()
-
-	switch {
-	case motor == nil:
-		return fmt.Errorf("no %s motor", axis)
-	case busy:
-		return fmt.Errorf("refusing to nudge while the mount is slewing")
-	}
-
-	revs := arcmin / (60 * 360) * gearRatio
-	if err := m.locked(func() error { return motor.Move(base + revs/nudgeTime.Seconds()) }); err != nil {
+	n := &nudge{axis: axis}
+	if err := m.locked(func() error { return m.startNudge(n, arcmin) }); err != nil {
 		return err
 	}
 
 	time.Sleep(nudgeTime)
-	return m.locked(func() error { return motor.Move(base) })
+	return m.locked(func() error { return m.endNudge(n) })
 }
 
-// busy is true while either axis is slewing, or settling after a Stop cut
-// a slew short; the caller holds the lock.
+// startNudge sets the axis moving; the caller holds the lock.
+func (m *Mount) startNudge(n *nudge, arcmin float64) error {
+	motor, gearRatio, base := m.axis(n.axis)
+	switch {
+	case motor == nil:
+		return fmt.Errorf("no %s motor", n.axis)
+	case m.nudge != nil:
+		return fmt.Errorf("already nudging")
+	case m.busy():
+		return fmt.Errorf("refusing to nudge while the mount is slewing")
+	}
+
+	m.nudge = n
+	revs := arcmin / (60 * 360) * gearRatio
+	if err := motor.Move(base + revs/nudgeTime.Seconds()); err != nil {
+		m.nudge = nil
+		return err
+	}
+	return nil
+}
+
+// endNudge puts the axis back to what it was doing, if n is still what's
+// moving it; the caller holds the lock.
+func (m *Mount) endNudge(n *nudge) error {
+	if m.nudge != n {
+		return nil
+	}
+
+	m.nudge = nil
+	motor, _, base := m.axis(n.axis)
+	return motor.Move(base)
+}
+
+// axis returns an axis's motor, its gear ratio and the speed it runs at when
+// nothing else is moving it; the caller holds the lock.
+func (m *Mount) axis(name string) (motor *tmc2209.Motor, gearRatio, base float64) {
+	switch name {
+	case "ra":
+		if m.ra.state == Tracking {
+			base = m.ra.trackingSpeed()
+		}
+		return m.ra.motor, m.ra.gearRatio, base
+	case "dec":
+		return m.dec.motor, m.dec.gearRatio, 0
+	}
+	return nil, 0, 0
+}
+
+// busy is true while either axis is slewing or waiting for the firmware to
+// start it, or settling after a Stop cut a slew short; the caller holds the
+// lock.
 func (m *Mount) busy() bool {
-	return m.ra.state == Slew || m.ra.state == SlowSlew || m.dec.state == Slew || m.dec.state == SlowSlew ||
-		time.Now().Before(m.settled)
+	return m.ra.state.slewing() || m.dec.state.slewing() || time.Now().Before(m.settled)
+}
+
+func (s state) slewing() bool {
+	return s == Ready || s == Slew || s == SlowSlew
 }
 
 func (m *Mount) locked(f func() error) error {
@@ -324,14 +352,21 @@ func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
 		return fmt.Errorf("refusing to goto object until raDirection and decDirection are set (mount.go)")
 	}
 
+	ha, ts := ra()
+
+	// held until both axes are marked as slewing, so a second Goto can't slip
+	// in behind the check
 	m.ra.lock.Lock()
-	busy := m.busy()
-	m.ra.lock.Unlock()
-	if busy {
+	defer m.ra.lock.Unlock()
+
+	if m.busy() {
 		return fmt.Errorf("refusing to goto object while the mount is slewing or stopping")
 	}
+	if m.nudge != nil {
+		return fmt.Errorf("refusing to goto object during a nudge")
+	}
 
-	ha, ts := ra()
+	raBefore, decBefore := m.ra, m.dec
 	raAngle, decAngle := axes(ha, dec)
 	rSteps, err := m.ra.slew(raAngle, ts)
 	if err != nil {
@@ -347,7 +382,15 @@ func (m *Mount) Goto(ra func() (float64, time.Time), dec float64) error {
 	if rSteps == 0 && dSteps == 0 {
 		return nil
 	}
-	return m.count(rSteps, dSteps)
+	if err := m.count(rSteps, dSteps); err != nil {
+		// nothing will move, so don't wait for it
+		if rSteps != 0 {
+			m.ra = raBefore
+		}
+		m.dec = decBefore
+		return err
+	}
+	return nil
 }
 
 func (m *Mount) HourAngle(ra float64, ts time.Time) string {

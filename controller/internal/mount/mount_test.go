@@ -1,6 +1,7 @@
 package mount
 
 import (
+	"errors"
 	"math"
 	"sync"
 	"testing"
@@ -8,6 +9,7 @@ import (
 
 	"github.com/cswank/tmc2209"
 	"github.com/warthog618/go-gpiocdev"
+	"go.bug.st/serial"
 )
 
 // The local date is a day behind UTC's on evenings west of Greenwich.
@@ -220,5 +222,155 @@ func TestZeroStepGoto(t *testing.T) {
 		if from == Tracking && len(uart.writes) != 0 {
 			t.Errorf("tracking was disturbed: %x", uart.writes)
 		}
+	}
+}
+
+// fakePort records what's sent to the firmware.
+type fakePort struct {
+	serial.Port
+	writes int
+	err    error
+}
+
+func (f *fakePort) Write(p []byte) (int, error) {
+	f.writes++
+	return len(p), f.err
+}
+
+func testMount(ra state) (*Mount, *fakePort, *fakeUART, *fakeUART) {
+	port, raUART, decUART := &fakePort{}, &fakeUART{}, &fakeUART{}
+	lock := &sync.Mutex{}
+	return &Mount{
+		port: port,
+		ra: RA{lock: lock, motor: tmc2209.New(raUART, 0, 200, 1), microsteps: 1, state: ra, start: time.Now(),
+			gearRatio: raGearRatio, west: west},
+		dec: Declination{lock: lock, motor: tmc2209.New(decUART, 1, 200, 1), state: Idle,
+			gearRatio: decGearRatio, west: west},
+	}, port, raUART, decUART
+}
+
+// velocity is the last speed written to a motor.
+func (f *fakeUART) velocity(t *testing.T) int32 {
+	t.Helper()
+	for i := len(f.writes) - 1; i >= 0; i-- {
+		if w := f.writes[i]; w[2] == tmc2209.VACTUAL|0x80 {
+			return int32(uint32(w[3])<<24 | uint32(w[4])<<16 | uint32(w[5])<<8 | uint32(w[6]))
+		}
+	}
+	t.Fatal("no speed written")
+	return 0
+}
+
+func TestDoubleGoto(t *testing.T) {
+	m, port, _, _ := testMount(Idle)
+	errs := make(chan error, 2)
+	for range 2 {
+		go func() { errs <- m.Goto(m.WithHA(30, time.Now()), 0) }()
+	}
+	if a, b := <-errs, <-errs; (a == nil) == (b == nil) {
+		t.Errorf("want one goto refused: %v, %v", a, b)
+	}
+	if port.writes != 1 {
+		t.Errorf("sent %d messages", port.writes)
+	}
+	if m.ra.state != Ready || m.dec.state != Ready {
+		t.Errorf("states: ra %d, dec %d", m.ra.state, m.dec.state)
+	}
+	if err := m.Move("dec", 0.1); err == nil {
+		t.Error("jogged while waiting to slew")
+	}
+}
+
+func TestGotoSendFails(t *testing.T) {
+	m, port, _, _ := testMount(Tracking)
+	port.err = errors.New("unplugged")
+	if err := m.Goto(m.WithHA(30, time.Now()), 0); err == nil {
+		t.Fatal("want an error")
+	}
+	if m.busy() || m.ra.state != Tracking || m.ra.angle != 0 || m.dec.angle != 0 {
+		t.Errorf("not back to where it was: %+v, %+v", m.ra, m.dec)
+	}
+}
+
+func startNudging(t *testing.T, m *Mount, axis string) chan error {
+	t.Helper()
+	done := make(chan error, 1)
+	go func() { done <- m.Nudge(axis, 10) }()
+	for range 100 {
+		time.Sleep(5 * time.Millisecond)
+		m.ra.lock.Lock()
+		started := m.nudge != nil
+		m.ra.lock.Unlock()
+		if started {
+			return done
+		}
+	}
+	t.Fatal("nudge didn't start")
+	return nil
+}
+
+func TestNudgeGoesBackToTracking(t *testing.T) {
+	t.Parallel()
+	m, _, ra, _ := testMount(Tracking)
+	m.ra.microsteps = 256
+	m.ra.motor.Microsteps(256)
+	done := startNudging(t, m, "ra")
+
+	if err := m.Goto(m.WithHA(30, time.Now()), 0); err == nil {
+		t.Error("goto went ahead during a nudge")
+	}
+	if err := m.Nudge("dec", 10); err == nil {
+		t.Error("nudged twice at once")
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if got, want := ra.velocity(t), int32(m.ra.trackingSpeed()/0.715*200*256); got != want || want == 0 {
+		t.Errorf("speed %d, want %d", got, want)
+	}
+	if m.nudge != nil {
+		t.Error("still nudging")
+	}
+}
+
+func TestStopEndsNudge(t *testing.T) {
+	t.Parallel()
+	m, _, ra, _ := testMount(Tracking)
+	done := startNudging(t, m, "ra")
+	if err := m.Stop(); err != nil {
+		t.Fatal(err)
+	}
+	n := len(ra.writes)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if ra.velocity(t) != 0 || len(ra.writes) != n || m.ra.state != Idle {
+		t.Errorf("moved after Stop: speed %d", ra.velocity(t))
+	}
+}
+
+func TestJogTakesOverNudge(t *testing.T) {
+	t.Parallel()
+	m, _, _, dec := testMount(Idle)
+	done := startNudging(t, m, "dec")
+	if err := m.Move("dec", 0.5); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	hz := 0.5
+	if got := dec.velocity(t); got != int32(hz/0.715*200) {
+		t.Errorf("the end of the nudge stopped the jog: speed %d", got)
+	}
+}
+
+func TestNewIsIdle(t *testing.T) {
+	m, err := New("", 40, -105, 23, 24)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m.busy() {
+		t.Errorf("busy before doing anything: ra %d, dec %d", m.ra.state, m.dec.state)
 	}
 }
