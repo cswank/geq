@@ -4,8 +4,8 @@ github.com/alecthomas/units v0.0.0-20211218093645-b94a6e3cc137 h1:s6gZFSlWYmbqAu
 github.com/alecthomas/units v0.0.0-20211218093645-b94a6e3cc137/go.mod h1:OMCwj8VM1Kc9e19TLln2VL61YJF0x1XFtfdL4JdbSyE=
 github.com/creack/goselect v0.1.2 h1:2DNy14+JPjRBgPzAd1thbQp4BSIihxcBf0IXhQXDRa0=
 github.com/creack/goselect v0.1.2/go.mod h1:a/NhLweNvqIYMuxcMOuWY516Cimucms3DglDzQP3hKY=
-github.com/cswank/tmc2209 v0.0.0-20261227143545-a938469eae4a h1:4Blumvo7NwJvSSwwblWrm7ettX4DeuDbLlRQX7S3Sco=
-github.com/cswank/tmc2209 v0.0.0-20261227143545-a938469eae4a/go.mod h1:N42dJMpriW9JW9SXpovkdJa9AG1/eKJLFBVV0oLutaM=
+github.com/cswank/tmc2209 v0.0.0-20261227144822-ba1e4a237563 h1:hMKPXt9Jg5bSn7aPyV+AOqa2EARDRAV+O34QXV+aFV0=
+github.com/cswank/tmc2209 v0.0.0-20261227144822-ba1e4a237563/go.mod h1:N42dJMpriW9JW9SXpovkdJa9AG1/eKJLFBVV0oLutaM=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
