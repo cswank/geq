@@ -1,3 +1,114 @@
 German Equitorial Mount
 
 (thanks to https://github.com/mattiaverga/OpenNGC for the data used to build the embedded database)
+
+* Payload
+
+Notes on what the mount can carry.  The 22 lb scope in the Dec notes
+(=cad/dec/dec-housing.org=) is the load the checks were run with, not a
+capacity limit.
+
+** Strength (big margin)
+
+Both axes ride on the CSF-17's built-in output bearing, rated for 566 in-lb
+of tipping moment.
+
+- Dec: an 8″ Newtonian (~22 lb all-in) about 6.5″ out is ~143 in-lb, a
+  quarter of the rating.  Strength alone would allow ~85 lb at that offset.
+- RA: ~106 in-lb for the full 45 lb load, roughly 5× margin.
+
+** Motor torque (big margin)
+
+Balanced, the motors only fight leftover imbalance and wind.  Even 5 Nm of
+imbalance needs just 0.07 Nm at the RA motor (=cad/ra/ra-housing.org=),
+against ~0.5 Nm available.
+
+** Counterweight (adjustable)
+
+Balance is weight × distance.  The 8″ shaft and 11–18 lb of weights may run
+short for scopes much over 22 lb; a longer shaft or an extension fixes it.
+
+** Stiffness (the real limit for imaging)
+
+The Dec bearing tilts under load (moment rigidity 7.75e4 N·m/rad): ~27″ at
+the 22 lb design case, ~43″ with an 8″ Newtonian.  Long tubes also catch
+wind.  Neither breaks anything, but both show up as blur at ~1″/px.
+
+** Saddle
+
+Vixen only, fine to about 20 lb.  Above that, swap in a Losmandy-style
+saddle.
+
+** Rule of thumb
+
+Up to ~25 lb works with the current saddle and counterweight shaft.  Beyond
+that, check the shaft length and move to a Losmandy saddle.
+
+* Imaging setup (under consideration)
+
+No scope or camera bought yet.  Prices as of December 2026.
+
+** Camera: ZWO ASI533MC Pro (~$900)
+
+- Cooled, so thermal noise is low and calibration frames match night to
+  night.
+- One-shot color: no filter wheel to start.
+- 3008×3008, 3.76 µm pixels, no amp glow.  Small enough that most scopes
+  don't need a flattener.
+
+Alternatives:
+- Cheaper: ASI585MC (~$400, uncooled) or Player One Uranus-C.
+- Bigger: ASI2600MC Pro (APS-C, ~$1,500–2,000).  Best on 250–500 mm
+  refractors; needs a good flattener/corrector and more back focus.
+- Above ~1000 mm focal length, the ASI294MC Pro's larger pixels match
+  better.
+- Later: mono plus filters (e.g. ASI2600MM), especially for narrowband
+  under light pollution.
+
+** Scope: Apertura 8″ f/4 imaging Newtonian (AD8F4, ~$630)
+
+203 mm aperture, 800 mm focal length, 18 lb, 28″ × 9″ tube, 2″ Crayford,
+rings and a Vixen dovetail included.
+
+| Item                                  | Weight     |
+|---------------------------------------+------------|
+| OTA with rings, dovetail, 8×50 finder | 18 lb      |
+| Coma corrector                        | ~0.5–1 lb  |
+| ASI533MC Pro                          | ~1.1 lb    |
+| Guide scope and guide camera          | ~1 lb      |
+| Total                                 | ~21–22 lb  |
+
+With the ASI533MC Pro:
+- 0.97″/px, 0.81° × 0.81° field: galaxies and smaller nebulae.
+- f/4 is fast, so 30–60 s subs work for many targets.  That suits a mount
+  with no position feedback.
+- A coma corrector is required at f/4.  A GSO/Apertura 2″ (~$150) covers
+  the 533; APS-C would need a Paracorr or Starizona Nexus.
+- Collimation at f/4 is unforgiving: get a laser or Cheshire collimator
+  and check it every session.
+- Watch wind on the long tube, and clamp the Vixen bar well (keep the
+  safety stop in).
+
+Rough total: scope $630, corrector $150, camera $900, guiding $250, about
+$1,900.
+
+Lighter, easier to learn on: a 6″ f/4 imaging Newtonian (~600 mm, 10–12
+lb) or an 80–100 mm refractor.  With the 533 that's ~1.3″/px and a wider
+field.  Move up to the 8″ once guiding works.
+
+Before machining for the 8″, redo the Dec bearing and base load checks with
+its real ~6.5″ offset.
+
+** Guiding
+
+Expect to need it past ~30–60 s: the CSF-17s have periodic error and
+tracking is open loop.
+
+- ASI120MM Mini (or ASI220MM Mini) on a 50–60 mm guide scope: ~3.9″/px at
+  ~200 mm, about 4× the main camera's scale.  An off-axis guider is the
+  eventual upgrade (Newtonian mirrors shift a little as the scope moves).
+- The controller needs a guiding input.  =Mount.Nudge= (a timed speed
+  change on top of tracking) is close to pulse guiding; a
+  PHD2-compatible interface is the missing piece.
+- ZWO has good INDI drivers, so KStars/Ekos can run on the Pi next to the
+  controller.  Plate solving would pair well with =Mount.Sync=.
