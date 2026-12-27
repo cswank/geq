@@ -28,7 +28,8 @@ KiCad, stop regenerating it.
 
 - *Power in:* 5.5/2.1 barrel jack (5 A) or screw terminal →
   5 A mini blade fuse → P-FET reverse-polarity protection (FDS9435A, 12 V
-  gate zener) → VMOT.
+  gate zener) → VMOT, with a 24 V TVS (D4, SMDJ24A) to ground for the ringing
+  when a live 24 V supply is plugged in.  24 V is the most to run it on.
 - *5.1 V, 4 A:* LMR33640 (400 kHz, 5.12 V to cover the drop to the Pi) → Pi 5 V pins (back-powered through the
   header) and the Pico's VSYS through a Schottky.
 - *Drivers:* TMC2209 ×2 on the UART bus, addresses 0 (RA) and 1 (Dec),
@@ -49,7 +50,7 @@ KiCad, stop regenerating it.
 
 * Status
 
-ERC 0 errors; netlist matches =design.py= (210 pins, 46 nets); routed,
+ERC 0 errors; netlist matches =design.py= (212 pins, 46 nets); routed,
 DRC clean with schematic parity.  The remaining DRC entries are
 silkscreen overlaps and "footprint library not configured" (no library
 table in a headless KiCad).
@@ -68,7 +69,7 @@ table in a headless KiCad).
       list (big pads, easy with an iron).
 - [ ] Run =make fab= right before uploading: =fab/= isn't in git and doesn't
       follow changes to the board.
-- [ ] At upload, check pin 1 of Q1, U1, U2, U3, D1, D2 and D3 in JLCPCB's
+- [ ] At upload, check pin 1 of Q1, U1, U2, U3, D1, D2, D3 and D4 in JLCPCB's
       placement preview: =jlc.py= rotates the SOIC and VQFN parts 270° to
       JLCPCB's convention (checked in their preview, December 2026; the
       HSOP regulator needs none), and their preview is the final word.

@@ -6638,6 +6638,98 @@
 		(uuid "6b1efbd4-7665-5e72-a742-9edcd953be20")
 	)
 	(symbol
+		(lib_id "Device:D_Zener")
+		(at 115.57 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0bf9195c-8b12-5462-9ea7-e571c47b764b")
+		(property "Reference" "D4"
+			(at 118.11 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SMDJ24A"
+			(at 118.11 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMC"
+			(at 118.11 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SMDJ24A"
+			(at 118.11 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5d4e585d-63c3-591b-958b-f5c1f190a525")
+		)
+		(pin "2"
+			(uuid "20af40ab-fe3e-5a93-8629-255df4df3211")
+		)
+		(instances
+			(project "geq"
+				(path "/47da87ed-d12f-5cdc-8e49-8b330d5c6fa1"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VMOT"
+		(at 111.76 64.77 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "175b1c87-f600-5dc7-909d-85b403d7f1f4")
+	)
+	(label "GND"
+		(at 119.38 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9073e8f7-876b-59f4-9115-e6fd0b0e472d")
+	)
+	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 110.49 39.37 0)
 		(unit 1)

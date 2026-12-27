@@ -28,6 +28,7 @@ LCSC = {
     ("27k", "Resistor_SMD:R_0603_1608Metric"): "C22967",            # 0603WAF2702T5E, basic
     ("0.11 1%", "Resistor_SMD:R_1206_3216Metric"): "C22464898",     # RLH12FTCR110, 1 W sense
     ("12V", "Diode_SMD:D_SOD-123"): "C19077410",                    # BZT52C12
+    ("SMDJ24A", "Diode_SMD:D_SMC"): "C362107",                      # SMDJ24A, 3 kW TVS
     ("B5819W", "Diode_SMD:D_SOD-123"): "C8598",                     # B5819W SL, basic
     ("green", "LED_SMD:LED_0603_1608Metric"): "C12624",             # KT-0603G
     ("FDS9435A", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"): "C87670",  # onsemi FDS9435A

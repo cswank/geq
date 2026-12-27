@@ -145,6 +145,11 @@ PARTS = [
     R("R1", "100k", "Q1_G", "GND", (95, 55), (21, 76, 90)),
     Part("D1", "Device:D_Zener", "12V", SOD123, {"1": "VMOT", "2": "Q1_G"}, (95, 30),
          (21, 81, 90), fields={"MPN": "BZT52C12"}),
+    # surge clamp for hot-plugging a 24 V supply: the drivers are only good to
+    # 29 V.  After the FET, so a reversed supply doesn't conduct through it.
+    # A big one, because it clamps lower at the same current.
+    Part("D4", "Device:D_Zener", "SMDJ24A", "Diode_SMD:D_SMC", {"1": "VMOT", "2": "GND"}, (115, 65),
+         (29.5, 70, 90), fields={"MPN": "SMDJ24A"}),
     Part("C1", "Device:C_Polarized", "100u 35V", "Capacitor_SMD:CP_Elec_8x10.5",
          {"1": "VMOT", "2": "GND"}, (110, 40), (10, 44, 90)),
     Part("C2", "Device:C_Polarized", "100u 35V", "Capacitor_SMD:CP_Elec_8x10.5",
