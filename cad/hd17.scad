@@ -23,7 +23,8 @@ hd_hub_d      = 19;    // wave generator hub, from photos
 hd_input_len  = hd_flange_t + hd_hub_h;  // flange seat -> hub end
 hd_spigot_d   = 48;    // øT h7, input pilot (read 47.93)          MEASURED
 hd_spigot_h   = 1.65;  // it stands only this far past the flange   MEASURED
-hd_set_h      = 3.5;   // flange's input face -> hub set screws     VERIFY
+hd_set_h      = 3.5;   // access hole height for the hub set screws; they read about
+                       // 3.0 to 3.4, and the 5 mm hole has 1.5 to spare MEASURED
 hd_out_face_d = 38;    // output flange mating face
 hd_out_pcd    = 27;    // øX, 6x M5x10 in output flange
 hd_out_pilot  = 10;    // øR1 H7, output center bore

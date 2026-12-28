@@ -160,8 +160,8 @@ Same list as the Dec housing, plus:
       0.250″ past the flange.
 - [X] Hub bore depth: 0.975″ (the sleeve goes in about 0.53″).
 - [X] Flange thickness: 0.312″ (the M4 × 20 screws reach 0.295″ into it).
-- [ ] The hub set screws' height above the flange (0.138″ assumed; sets the
-      adapter's access hole) and their hex size.
+- [X] Hub set screws: about 0.117–0.135″ above the flange.  The access hole
+      at 0.138″ is wide enough to reach them.
 - [ ] Slight clicks when turned by hand: find the cause before cutting the
       parts that fit the gear.
 - [ ] The wave generator has an Oldham coupling (two hub parts that slide
