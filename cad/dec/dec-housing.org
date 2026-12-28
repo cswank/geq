@@ -44,9 +44,9 @@ Overall about 4.41 × 4.09 × 4.88″, Dec axis 2.126″ above the base bottom.
 | CW plate        |   1 | 4.094 × 4.882 × 0.630    | 3/4″ × 5″ flat bar       | mill, tap 5/8-11                         |
 | Side            |   2 | 2.913 × 3.937 × 0.394    | 1/2″ × 5″ flat bar       | mill                                     |
 | Base            |   1 | 2.913 × 3.307 × 0.472    | 1/2″ × 5″ flat bar       | mill                                     |
-| Bearing carrier |   1 | Ø3.189 × 1.181           | Ø3-1/4″ round, 2″ long   | lathe, one setup; mill the holes         |
+| Bearing carrier |   1 | Ø3.189 × 1.063           | Ø3-1/4″ round, 2″ long   | lathe, one setup; mill the holes         |
 | Output spacer   |   2 | Ø1.496 × 0.197           | Ø1-3/4″ round            | lathe (one for RA, one for Dec)          |
-| Input shaft     |   1 | 2.461 long               | 8 mm h6 linear rod       | cut to length, mill a D flat             |
+| Input shaft     |   1 | 2.663 long               | 8 mm h6 linear rod       | cut to length, mill a D flat             |
 | CW shaft        |   1 | 8.000 long               | 3/4″ steel rod, 9″       | lathe: 5/8-11 end, 1/4-20 in the free end |
 
 * Critical fits
@@ -69,8 +69,8 @@ aluminum than 10-32.
 
 | Joint                         | Screw        | Qty | Tap drill | Torque    |
 |-------------------------------+--------------+-----+-----------+-----------|
-| Gear flange → gear plate      | #8-32 × 5/8  |   6 | #29       | 40 in-lb  |
-| Carrier → gear flange         | M4 × 30 mm   |   6 | (gear)    | 40 in-lb  |
+| Gear flange → gear plate      | #8-32 × 5/8  |   8 | #29       | 40 in-lb  |
+| Carrier → gear flange         | M4 × 30 mm   |   4 | (gear)    | 40 in-lb  |
 | Base → RA output (via spacer) | M5 × 20 mm   |   6 | (gear)    | 96 in-lb  |
 | Gear plate → base             | #10-24 × 1   |   2 | #25       | snug      |
 | Gear plate → sides            | #8-32 × 1    |   6 | #29       | snug      |
@@ -93,15 +93,18 @@ shifts.
 
 * Check on the real gear before cutting
 
+The RA gear has been measured (=../hd17.scad=); these are for the Dec gear,
+which should match it.
+
 - [ ] Body Ø2.480″ and its length from the flange seat to the outer-ring
       face (0.949″).  The gear plate must stay thinner than this.
 - [ ] Height of the outer-ring screw heads vs. the output face.  Sets the
       spacer thickness (0.197″ assumed).
-- [ ] Flange thickness (0.315″) and spigot length past it (0.453″) → carrier
-      pocket depth.
+- [ ] Flange thickness (0.315″), and the hub's height past it (0.250″) →
+      carrier pocket depth.
 - [ ] Wave generator bore (8 mm): set screw, key, or plain?  Depth from the
       input end.
-- [ ] Clocking of the flange's Ø0.177″ through holes vs. its M4 tapped holes.
+- [ ] Flange holes: four M4 at 90°, a Ø0.177″ through hole 15° either side of each.
 
 * Loads (22 lb scope, 18 lb counterweight, 5.5 lb Dec, 40° latitude)
 
@@ -126,8 +129,8 @@ plate to the RA output are in the RA BOM.
 | 1″ × 5″ flat bar, 6″ long      | one 4-1/4″ piece           | Gear plate (4.094 × 4.094, faced to 0.866″)        |
 | 3/4″ × 5″ flat bar, 6″ long    | one 4-1/4″ piece           | Counterweight / motor plate (4.094 × 4.882, faced to 0.630″) |
 | 1/2″ × 5″ flat bar, 12″ long   | 3 × 3-1/16″ (rip the sides to 4-1/16″ wide, the base to 3-7/16″) | Side plates (2.913 × 3.937, faced to 0.394″), base plate (2.913 × 3.307, faced to 0.472″) |
-| 3-1/4″ round, 2″ long          | —                          | Bearing carrier (Ø3.189 × 1.181″)                  |
-| 8 mm h6 drill rod or linear shaft, about 4″ | —             | Input shaft (2.461″)                               |
+| 3-1/4″ round, 2″ long          | —                          | Bearing carrier (Ø3.189 × 1.063″)                  |
+| 8 mm h6 drill rod or linear shaft, about 4″ | —             | Input shaft (2.663″)                               |
 
 The 1″, 3/4″ and 1/2″ × 5″ bars are the same sizes the RA housing uses, so
 one longer bar of each covers both.  The cut lengths are each drawing's
@@ -151,19 +154,19 @@ saw-blank size (finished plus 1/16″ a side).
 | GT2 closed belt, 170 mm, 6 mm wide (and a 166 mm spare)          | 1 + 1 |
 | 8 mm shaft collar                                                |   1 |
 | Counterweight with a 3/4″ bore, about 11–18 lb total             | as needed |
-| Harmonic Grease SK-1A, Loctite 242 and 641 (shared with RA)      |   — |
+| Harmonic Grease SK-2,  Loctite 242 and 641 (shared with RA)      |   — |
 
 ** Hardware (McMaster search terms)
 
 | Search                                    | Spec                  | Need | Where                                    |
 |-------------------------------------------+-----------------------+------+------------------------------------------|
-| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 5/8″          |    6 | gear flange → gear plate (40 in-lb)      |
+| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 5/8″          |    8 | gear flange → gear plate (40 in-lb)      |
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 1″            |    6 | gear plate → side plates                 |
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 3/4″          |    6 | counterweight plate → side plates        |
 | Black-Oxide Alloy Steel Socket Head Screw | #10-24 × 1″           |    2 | gear plate → base plate                  |
 | Black-Oxide Alloy Steel Socket Head Screw | #10-24 × 3/4″         |    2 | counterweight plate → base plate         |
 | Black-Oxide Alloy Steel Socket Head Screw | #10-24 × 1/2″         |    6 | side plates → base plate                 |
-| Alloy Steel Socket Head Screw, class 12.9 | M4 × 0.7 × 30 mm      |    6 | bearing carrier → gear flange (40 in-lb) |
+| Alloy Steel Socket Head Screw, class 12.9 | M4 × 0.7 × 30 mm      |    4 | bearing carrier → gear flange (40 in-lb) |
 | Alloy Steel Socket Head Screw, class 12.9 | M3 × 0.5 × 20 mm      |    4 | motor → counterweight plate              |
 | Black-Oxide Alloy Steel Socket Head Screw | 1/4″-20 × 1/2″        |    1 | counterweight safety stop                |
 | Zinc-Plated Steel Fender Washer           | 1/4″ screw, 1-1/2″ OD |    1 | counterweight safety stop                |

@@ -4,14 +4,16 @@
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Bearing carrier (datum at center) — notes and sequence</text>
 <text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — dec housing   sheet 5</text>
 <text x="8.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
-<text x="8.000" y="36.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Lathe, one setup from the flange side: face, turn the OD, bore the Ø1.890″ pocket, then the Ø0.866″ bore, leaving a</text>
-<text x="10.500" y="39.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.079″ lip at the far end. All three must run true to each other.</text>
+<text x="8.000" y="36.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Lathe, one setup from the flange side: face, turn the OD, bore the Ø1.890″ pocket, then the Ø0.866″ bore, leaving a lip</text>
+<text x="10.500" y="39.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">at the far end. All three must run true to each other.</text>
 <text x="8.000" y="43.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Press the 608s in from the pocket side against the lip, with a 0.079″ spacer between them; Loctite 641 on the outer</text>
 <text x="10.500" y="46.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">races.</text>
-<text x="8.000" y="50.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Lathe, one setup from the flange side: face, turn the OD to Ø3.189, bore the Ø1.890″ pocket A 0.472″ deep, then the</text>
-<text x="12.000" y="53.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Ø0.866″ bore B down to 1.102″ from the face, leaving a 0.079″ lip, then drill C (9/16) through the lip. Measure both</text>
-<text x="12.000" y="56.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bores with a bore gauge.</text>
-<text x="8.000" y="60.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Flip onto soft jaws and face to 1.181″ long.</text>
-<text x="8.000" y="63.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Mill, flange side up, centered: the six D pockets and six E holes (#16 through).</text>
-<text x="8.000" y="67.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Bearing side up: clock an E hole and counterbore the six F holes for the M4 heads.</text>
+<text x="8.000" y="50.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Lathe, one setup from the flange side: face, turn the OD to Ø3.189, bore the Ø1.890″ pocket A 0.295″ deep, then the</text>
+<text x="12.000" y="53.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Ø0.866″ bore B down to 0.925″ from the face, leaving a lip, then drill C (9/16) through the lip. Measure both bores with</text>
+<text x="12.000" y="56.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">a bore gauge.</text>
+<text x="8.000" y="60.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Flip onto soft jaws and face to 1.063″ long.</text>
+<text x="8.000" y="63.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Mill, flange side up, centered: the eight D pockets and four E holes (#16 through).</text>
+<text x="8.000" y="67.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Bearing side up: clock an E hole and counterbore the four holes for the M4 heads.</text>
+<text x="8.000" y="71.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Stand it on edge in a V-block with the wide gap between two D pockets up (the front view), and drill the access hole</text>
+<text x="12.000" y="74.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">into the pocket. Deburr inside.</text>
 </svg>

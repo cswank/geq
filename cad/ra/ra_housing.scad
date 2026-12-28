@@ -45,8 +45,8 @@ module ra_housing(x = 0) assembly(x);
 module ra_housing_xray() xray();
 
 // ---------------------------------------------------------------- drive
-adapter_t   = 24;
-motor_face  = -hd_flange_t - adapter_t;   // shaft tip lands ~11 mm inside the gear's input end
+adapter_t   = 17;
+motor_face  = -hd_flange_t - adapter_t;   // shaft tip lands ~13 mm inside the hub
 m3_cbore    = 3.5;
 sleeve_len  = 20;
 
@@ -56,7 +56,7 @@ module gear_plate() {
     difference() {
         translate([-W/2, -W/2, 0]) cube([W, W, gear_t]);
         hole(hd_body_d, gear_t);                                    // ø63 H7
-        ring_of(6, hd_pcd, flange_thru_a0) hole(tap_8_32, 12);      // #8-32 from below
+        at_angles(flange_thru, hd_pcd) hole(tap_8_32, 12);       // #8-32 from below
         // down into the walls
         for (s = [-1, 1], x = cheek_xs) translate([x, s*(W/2 - cheek_t/2), 0])
             cbore_hole(clr_8, 8, 4.5, gear_t);
@@ -112,9 +112,11 @@ module bottom() {
     }
 }
 
-// Motor adapter: pilots on the ø48 spigot and bolts to the gear's tapped
+// Motor adapter: pilots on the gear's low ø48 spigot and bolts to the gear's tapped
 // M4 holes; the motor's ø22 boss pilots in the bottom.  The pilots face
-// opposite ways: cut the ø48 side, flip, indicate it true, cut the ø22.
+// opposite ways: cut the ø48 side, the OD and the shaft bore in one setup,
+// flip, indicate the OD or the shaft bore, cut the ø22.  The pocket is deeper
+// than the spigot to clear the wave generator's hub.
 module adapter() {
     translate([0, 0, -hd_flange_t]) difference() {
         translate([0, 0, -adapter_t]) cylinder(d = pilot_disk_d, h = adapter_t);
@@ -123,9 +125,11 @@ module adapter() {
             hole(16, adapter_t);                                          // shaft and sleeve
             hole(nema_boss, 2.5);                                         // ø22 H7
         }
-        // M3 into the motor, heads sunk in the floor of the spigot pocket
+        // M3 into the motor, heads sunk in the floor of the spigot pocket.
+        // The counterbores run down from the gear face: the heads reach past
+        // the pocket wall, so each one leaves a 0.9 mm scallop in it.
         for (u = [-1, 1], v = [-1, 1]) translate([u*nema_holes/2, v*nema_holes/2, -adapter_t])
-            cbore_hole(3.4, 6, m3_cbore, adapter_t - pilot_recess);
+            cbore_hole(3.4, 6, pilot_recess + m3_cbore, adapter_t);
     }
 }
 
@@ -154,6 +158,7 @@ function drawing() =
 let(h = W/2,
     cy = h - cheek_t/2,                                // cheek screw line
     wall_pts = concat([for (x = cheek_xs, s = [-1, 1]) [x, s*cy]], [for (s = [-1, 1], y = end_ys) [s*(h - end_t/2), y]]),
+    at = function(as, pcd) [for (a = as) [pcd/2*cos(a), pcd/2*sin(a)]],
     ring = function(pcd, a0) [for (i = [0:5]) let(a = a0 + 60*i) [pcd/2*cos(a), pcd/2*sin(a)]],
     ew = function(south) [str("End wall (", south ? "south: cable and clevis B" : "north", ")"), 1,
         "1/2″ × 5″ 6061-T6511 flat bar, faced to 0.394″", [inner_y, end_t, depth], concat([
@@ -179,14 +184,14 @@ let(h = W/2,
     ["top", "hole", h, h, hd_body_d, "Ø{63.000}–{63.030} bore thru (63 H7: the gear's case fit)"],
     for (p = wall_pts) ["top", "hole", p[0] + h, p[1] + h, clr_8, str(CB8, " (into the walls)")],
     ["bottom", "outline", rect(W, W)],
-    for (p = ring(hd_pcd, flange_thru_a0)) ["bottom", "hole", p[0] + h, h - p[1], tap_8_32,
+    for (p = at(flange_thru, hd_pcd)) ["bottom", "hole", p[0] + h, h - p[1], tap_8_32,
                                             str(T832, " (gear flange screws, on a Ø{", hd_pcd, "} circle)")],
     ["*", "note", "Bore the Ø{63} H7 bore and face the underside in the same setup: the gear needs the bore square to that face within {0.015}."],
     ["*", "note", "Face 1″ plate down to {22}; the gear's body must stand proud of the top by about {2}."],
     ["*", "note", "1. Square to 4.331 × 4.331 in the vise. Face the top, flip, and face the underside to 0.866″, keeping the two faces parallel."],
     ["*", "note", "2. Top up, datum at its lower-left: drill #16 and counterbore B1–B10. Center drill the bore center (A) and drill a 1/2″ pilot through it."],
     ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the one the flange seats on) toward the tailstock, and indicate the pilot hole to run true. Take a light facing cut across that face, then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. Facing and boring in one setup is what makes the bore square to the face. If the plate won't chuck, use a boring head on the mill and fly-cut that face without unclamping."],
-    ["*", "note", "4. Back on the mill, underside up (datum per the bottom view): drill #29 and tap the six #8-32 holes C, {12} deep. They're on a 2.795″ circle at 30° + every 60°; the rotary table is easiest, centered on the bore."],
+    ["*", "note", "4. Back on the mill, underside up (datum per the bottom view): drill #29 and tap the eight #8-32 holes C, {12} deep. They're on a 2.795″ circle, 15° either side of each diagonal; the rotary table is easiest, centered on the bore."],
   ]],
   ["Side plate (cheek)", 2, "1/2″ × 5″ 6061-T6511 flat bar", [W, cheek_t, depth], [
     ["front", "outline", rect(W, depth)],
@@ -214,21 +219,24 @@ let(h = W/2,
   ]],
   ["Motor adapter (datum at center)", 1, "3-1/4″ 6061 round", [pilot_disk_d, pilot_disk_d, adapter_t], [
     ["top", "outline", circ(pilot_disk_d)],
-    ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot)")],
-    ["top", "hole", 0, 0, 16, "Ø5/8 drill thru (shaft and sleeve)"],
-    for (p = ring(hd_pcd, flange_thru_a0)) ["top", "hole", p[0], p[1], 7.5, "Ø{7.5} × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
-    for (p = ring(hd_pcd, flange_tapped_a0)) ["top", "hole", p[0], p[1], 4.5, "Ø0.177 (#16 drill) thru, M4 into the gear flange"],
+    ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot; the depth clears its hub)")],
+    ["top", "hole", 0, 0, 16, "Ø5/8 drill thru, then bore true, Ø0.640 max (shaft and sleeve)"],
+    for (p = at(flange_thru, hd_pcd)) ["top", "hole", p[0], p[1], 7.5, "Ø{7.5} × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
+    for (p = at(flange_tapped, hd_pcd)) ["top", "hole", p[0], p[1], 4.5, "Ø0.177 (#16 drill) thru, M4 into the gear flange"],
     for (u = [-1, 1], v = [-1, 1]) ["top", "hole", u*nema_holes/2, v*nema_holes/2, 3.4,
-        str("Ø0.136 (#29 drill) thru, cbore Ø{6} × {", m3_cbore, "} deep in the pocket floor (M3 into the motor)")],
+        str("Ø0.136 (#29 drill) thru, cbore Ø{6} × {", pilot_recess + m3_cbore, "} deep from the gear face (M3 into the motor)")],
+    ["front", "outline", rect(pilot_disk_d, adapter_t)],
+    ["front", "hole", pilot_disk_d/2, adapter_t - hd_set_h, access_d, "Ø{5} (#9 drill) through this wall into the pocket (hex key to the hub's set screws)"],
     ["bottom", "outline", circ(pilot_disk_d)],
     ["bottom", "hole", 0, 0, nema_boss, "Ø{22.000}–{22.021} pocket × {2.5} deep (22 H7: the NEMA 17 boss)"],
-    for (p = ring(hd_pcd, flange_tapped_a0)) ["bottom", "hole", p[0], -p[1], 7.5, "cbore Ø{7.5} × {4.5} deep for the M4 heads"],
-    ["*", "note", "Lathe: face, turn the OD, and bore the Ø{48} pocket in one setup.  Flip, indicate the Ø{48} pocket to under {0.01} TIR, face to length, cut the Ø{22} pocket."],
-    ["*", "note", "The six Ø{7.5} pockets and six M4 holes alternate on the same Ø{71} circle, 30° apart."],
-    ["*", "note", "1. Lathe, 3-jaw: face the gear side, turn the OD to Ø3.189, bore the Ø{48} pocket A to {48.000}–{48.025} and {12} deep, and drill B (5/8) through."],
-    ["*", "note", "2. Flip into the 4-jaw (or turned soft jaws) and indicate the Ø{48} pocket to under {0.01} TIR. Face to 0.945″ long and bore the Ø{22} pocket F to {22.000}–{22.021}, {2.5} deep."],
-    ["*", "note", "3. Mill, gear side up, centered under the spindle or on the rotary table: the six C pockets, the six D holes (#16 through) and the four E holes with their counterbores in the pocket floor."],
-    ["*", "note", "4. Motor side up: clock a D hole under the spindle and counterbore the six G holes for the M4 heads."],
+    for (p = at(flange_tapped, hd_pcd)) ["bottom", "hole", p[0], -p[1], 7.5, "cbore Ø{7.5} × {4.5} deep for the M4 heads"],
+    ["*", "note", "Lathe: cut the gear face, OD, Ø{48} pocket A and bore B in one setup, so they all run true to each other. After the flip A faces the chuck; the OD or B stands in for it."],
+    ["*", "note", "The gear's flange has four groups of holes, 90° apart: an M4 hole with a Ø{7.5} pocket 15° either side of it, all on a Ø{71} circle."],
+    ["*", "note", str("1. Lathe, 3-jaw, gear side out, all without unchucking: face; turn the OD to Ø3.189 for a little over {", adapter_t, "} of length; bore pocket A to {48.000}–{48.025}, {", pilot_recess, "} deep; drill B 5/8 through, then bore it lightly so it runs true (clearance only, up to Ø0.640 is fine). Saw or part off a little long.")],
+    ["*", "note", str("2. Flip into the 4-jaw, motor side out, shim under the jaws, with the gear face seated flat on the jaw steps or parallels. Indicate the exposed OD or bore B to under {0.01} TIR. Face to {", adapter_t, "} long and bore the Ø{22} pocket for the motor boss to {22.000}–{22.021}, {2.5} deep.")],
+    ["*", "note", str("3. Mill, gear side up, centered under the spindle or on the rotary table: the eight C pockets, the four D holes (#16 through) and the four E holes. Plunge the E counterbores with a 6 mm end mill, {", pilot_recess + m3_cbore, "} deep from the gear face; they cut four shallow scallops in the pocket wall so the M3 heads can get in.")],
+    ["*", "note", "4. Motor side up: clock a D hole under the spindle and counterbore the four holes for the M4 heads."],
+    ["*", "note", "5. Stand it on edge in a V-block with the wide gap between two C pockets up (the front view), and drill the access hole into the pocket. Deburr inside."],
   ]],
   ["Shaft sleeve (datum at center)", 1, "8 mm h6 drill rod or linear shaft", [hd_wg_bore, hd_wg_bore, sleeve_len], [
     ["top", "outline", circ(hd_wg_bore)],

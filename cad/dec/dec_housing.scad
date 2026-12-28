@@ -35,7 +35,7 @@ cw_thread = cw_t;    // 5/8-11 end, as long as the plate is thick
 ra_x    = -inner_len/2;          // RA axis position on the base plate
 
 // ---------------------------------------------------------------- drive
-carrier_t = 30;
+carrier_t = 27;
 brg_d = 22; brg_w = 7; brg_gap = 2;   // 2x 608-2RS
 
 belt_c     = 43.1;  // 20T/60T GT2 on a 170 mm closed belt
@@ -54,7 +54,7 @@ module gear_plate() {
         translate([0, -W/2, 0]) cube([gear_t, W, gear_h]);
         on_axis() {
             hole(hd_body_d, gear_t);                                    // ø63 H7
-            ring_of(6, hd_pcd, flange_thru_a0) hole(tap_8_32, 12);        // #8-32
+            at_angles(flange_thru, hd_pcd) hole(tap_8_32, 12);            // #8-32
         }
         // to base plate end: 2x #10-24
         for (y = [-20, 20]) translate([0, y, base_t/2]) rotate([0, 90, 0])
@@ -178,6 +178,7 @@ let(h = W/2,
     zs = [25, 55, 85],
     xs = [-15, ra_x, -inner_len + 15],
     ring = function(pcd, a0) [for (i = [0:5]) let(a = a0 + 60*i) [pcd/2*cos(a), pcd/2*sin(a)]],
+    at = function(as, pcd) [for (a = as) [pcd/2*cos(a), pcd/2*sin(a)]],
     // a part on the Dec axis: local (r cos a, r sin a) is world (Y, Z - axis_z)
     shaft_len = -belt_x + 3 - (hd_input_len - 9))
 [
@@ -187,14 +188,14 @@ let(h = W/2,
     for (y = [-20, 20]) ["outer", "hole", h + y, base_t/2, clr_10, str(CB10, " (into the base plate)")],
     for (s = [-1, 1], z = zs) ["outer", "hole", h + s*sy, z, clr_8, str(CB8, " (into the side plates)")],
     ["inner", "outline", rect(W, gear_h)],
-    for (p = ring(hd_pcd, flange_thru_a0)) ["inner", "hole", h - p[0], axis_z + p[1], tap_8_32,
+    for (p = at(flange_thru, hd_pcd)) ["inner", "hole", h - p[0], axis_z + p[1], tap_8_32,
                                             str(T832(12), " (gear flange screws, Ø{", hd_pcd, "} circle)")],
     ["*", "note", "Bore the Ø{63} H7 bore and face the inner face in the same setup: square within {0.015}."],
     ["*", "note", "The bore is {54} up from the bottom edge, not centered: the plate is taller than the axis height doubled."],
     ["*", "note", "1. Square to 4.094 × 4.094 in the vise. Face the outer side, flip, and face the inner side to 0.866″, keeping the faces parallel. Mark which edge is the bottom: the bore is off center."],
     ["*", "note", "2. Outer face up, datum at its lower-left: drill and counterbore B (#10) and C (#8). Center drill the bore center (A, 2.047, 2.126) and drill a 1/2″ pilot through it."],
     ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the inner face) toward the tailstock, and indicate the pilot hole to run true. Take a light facing cut across that face, then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. Facing and boring in one setup is what makes the bore square to the face. If the plate won't chuck, use a boring head on the mill and fly-cut that face without unclamping."],
-    ["*", "note", "4. Back on the mill, inner face up (datum per the inner view): drill #29 and tap the six #8-32 holes D, {12} deep, on the 2.795″ circle around the bore; the rotary table is easiest."],
+    ["*", "note", "4. Back on the mill, inner face up (datum per the inner view): drill #29 and tap the eight #8-32 holes D, {12} deep, on the 2.795″ circle around the bore, 15° either side of each diagonal; the rotary table is easiest."],
   ]],
   ["Counterweight / motor plate", 1, "3/4″ × 5″ 6061-T6511 flat bar, 4-1/2″ long, faced to 0.630″", [W, cw_h, cw_t], [
     ["outer", "outline", rect(W, cw_h)],
@@ -239,25 +240,28 @@ let(h = W/2,
   ]],
   ["Bearing carrier (datum at center)", 1, "3-1/4″ 6061 round, 2″ long", [pilot_disk_d, pilot_disk_d, carrier_t], [
     ["top", "outline", circ(pilot_disk_d)],
-    ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot)")],
+    ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot; the depth clears its hub)")],
     ["top", "hole", 0, 0, brg_d, str("Ø{22.000}–{22.021} bore × {", 2*brg_w + brg_gap, "} deep below the pocket floor (22 H7: two 608 bearings)")],
-    ["top", "hole", 0, 0, 14, "Ø9/16 thru the {2} lip (shaft clearance)"],
-    for (p = ring(hd_pcd, flange_thru_a0)) ["top", "hole", p[0], p[1], 7.5, "Ø{7.5} × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
-    for (p = ring(hd_pcd, flange_tapped_a0)) ["top", "hole", p[0], p[1], 4.5, "Ø0.177 (#16 drill) thru, M4 into the gear flange"],
+    ["top", "hole", 0, 0, 14, str("Ø9/16 thru the {", carrier_t - pilot_recess - 2*brg_w - brg_gap, "} lip (shaft clearance)")],
+    for (p = at(flange_thru, hd_pcd)) ["top", "hole", p[0], p[1], 7.5, "Ø{7.5} × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
+    for (p = at(flange_tapped, hd_pcd)) ["top", "hole", p[0], p[1], 4.5, "Ø0.177 (#16 drill) thru, M4 into the gear flange"],
+    ["front", "outline", rect(pilot_disk_d, carrier_t)],
+    ["front", "hole", pilot_disk_d/2, carrier_t - hd_set_h, access_d, "Ø{5} (#9 drill) through this wall into the pocket (hex key to the hub's set screws)"],
     ["bottom", "outline", circ(pilot_disk_d)],
-    for (p = ring(hd_pcd, flange_tapped_a0)) ["bottom", "hole", p[0], -p[1], 7.5, "cbore Ø{7.5} × {4.5} deep for the M4 heads"],
-    ["*", "note", "Lathe, one setup from the flange side: face, turn the OD, bore the Ø{48} pocket, then the Ø{22} bore, leaving a {2} lip at the far end.  All three must run true to each other."],
+    for (p = at(flange_tapped, hd_pcd)) ["bottom", "hole", p[0], -p[1], 7.5, "cbore Ø{7.5} × {4.5} deep for the M4 heads"],
+    ["*", "note", "Lathe, one setup from the flange side: face, turn the OD, bore the Ø{48} pocket, then the Ø{22} bore, leaving a lip at the far end.  All three must run true to each other."],
     ["*", "note", "Press the 608s in from the pocket side against the lip, with a {2} spacer between them; Loctite 641 on the outer races."],
-    ["*", "note", "1. Lathe, one setup from the flange side: face, turn the OD to Ø3.189, bore the Ø{48} pocket A {12} deep, then the Ø{22} bore B down to {28} from the face, leaving a {2} lip, then drill C (9/16) through the lip. Measure both bores with a bore gauge."],
-    ["*", "note", "2. Flip onto soft jaws and face to 1.181″ long."],
-    ["*", "note", "3. Mill, flange side up, centered: the six D pockets and six E holes (#16 through)."],
-    ["*", "note", "4. Bearing side up: clock an E hole and counterbore the six F holes for the M4 heads."],
+    ["*", "note", str("1. Lathe, one setup from the flange side: face, turn the OD to Ø3.189, bore the Ø{48} pocket A {", pilot_recess, "} deep, then the Ø{22} bore B down to {", pilot_recess + 2*brg_w + brg_gap, "} from the face, leaving a lip, then drill C (9/16) through the lip. Measure both bores with a bore gauge.")],
+    ["*", "note", str("2. Flip onto soft jaws and face to {", carrier_t, "} long.")],
+    ["*", "note", "3. Mill, flange side up, centered: the eight D pockets and four E holes (#16 through)."],
+    ["*", "note", "4. Bearing side up: clock an E hole and counterbore the four holes for the M4 heads."],
+    ["*", "note", "5. Stand it on edge in a V-block with the wide gap between two D pockets up (the front view), and drill the access hole into the pocket. Deburr inside."],
   ]],
   ["Input shaft", 1, "8 mm h6 drill rod or linear shaft", [shaft_len, hd_wg_bore, hd_wg_bore], [
     ["front", "outline", rect(shaft_len, hd_wg_bore)],
     ["front", "rect", 0, hd_wg_bore - 0.7, 12, hd_wg_bore, "D-flat {0.7} deep × {12} long at the gear end (wave generator set screw)"],
     ["*", "note", str("Cut to {", shaft_len, "}.  The 60T pulley goes on the far end, the shaft collar against the inner bearing.")],
-    ["*", "note", "1. Cut the 8 mm rod a little long, face both ends to {62.5} in the lathe, and chamfer them."],
+    ["*", "note", str("1. Cut the 8 mm rod a little long, face both ends to {", shaft_len, "} in the lathe, and chamfer them.")],
     ["*", "note", "2. Hold it in a V-block in the vise and mill the D-flat A, {0.7} deep × {12} long."],
   ]],
   ["Counterweight shaft", 1, "3/4″ steel or stainless rod, 9″ long", [cw_len, cw_d, cw_d], [
