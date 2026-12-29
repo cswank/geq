@@ -80,7 +80,7 @@ jam nuts and two bronze thrust bearings).
 
 | Search                                    | Spec             | Need | Where                                                                                        |
 |-------------------------------------------+------------------+------+----------------------------------------------------------------------------------------------|
-| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 5/8″     |    8 | gear flange → gear plate (40 in-lb)                                                          |
+| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 5/8″     |    8 | gear flange → gear plate (30 in-lb)                                                          |
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 1″       |   10 | gear plate → walls                                                                           |
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 3/4″     |   22 | side plates → end walls (12), bottom → walls (10)                                            |
 | Alloy Steel Socket Head Screw, class 12.9 | M4 × 0.7 × 20 mm |    4 | motor adapter → gear flange (4.5 N·m)                                                        |
@@ -113,7 +113,7 @@ Missed in the base McMaster order; add them to this one.
 
 | Feature               | Size   | Tolerance                     |
 |-----------------------+--------+-------------------------------|
-| Gear plate bore       | ø63 H7 | +0.030/0; ⊥ underside 0.015  |
+| Gear plate bore       | ø63 H7 | +0.030/0; ⊥ underside 0.015; as made 2.547″, see Assembly 1 |
 | Adapter spigot pocket | ø48 H7 | +0.025/0                      |
 | Adapter motor pocket  | ø22 H7 | +0.021/0; coaxial to ø48 0.01 |
 | Sleeve bore           | ø5 H7  | ream; Loctite 641 to shaft    |
@@ -122,7 +122,7 @@ Missed in the base McMaster order; add them to this one.
 
 | Joint                    | Screw                             | Qty | Tap drill | Torque                     |
 |--------------------------+-----------------------------------+-----+-----------+----------------------------|
-| Gear flange → gear plate | #8-32 × 5/8                       |   8 | #29       | 40 in-lb (4.5 Nm)          |
+| Gear flange → gear plate | #8-32 × 5/8                       |   8 | #29       | 30 in-lb (3.4 Nm), as made |
 | Adapter → gear flange    | M4 × 20                           |   4 | (gear)    | 4.5 Nm                     |
 | Motor → adapter          | M3 × 10                           |   4 | (motor)   | snug                       |
 | Gear plate → walls       | #8-32 × 1                         |  10 | #29       | snug                       |
@@ -135,7 +135,11 @@ Clearance/counterbores as for Dec: #8 — 0.177" hole, 5/16" × 0.18" deep.
 
 * Assembly order
 
-1. Gear into the gear plate, flange screws in from below.
+1. Gear into the gear plate, flange screws in from below.  The bore was
+   made 2.547″ (2.480″ intended), so center the gear with three equal
+   0.034″ shims in the gap, tighten the screws to 30 in-lb in a star
+   pattern over two or three passes, and pull the shims.  30 instead of
+   40 because only about 0.04″ is left between those threads and the bore.
 2. Sleeve onto the motor shaft (Loctite 641); motor onto the adapter (M3
    heads sit in the floor of the spigot pocket).
 3. Adapter + motor onto the gear flange.  Line the sleeve up with the wave
