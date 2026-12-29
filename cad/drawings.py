@@ -543,6 +543,11 @@ def main():
         slug = re.sub(r"-+", "-", "".join(c if c.isalnum() else "-" for c in p[0].lower().split(" (")[0])).strip("-")
         path = os.path.join(outdir, f"{i + 1:02d}-{slug}.svg")
         paths += draw_part(p, path, i + 1, title)
+    for f in sorted(os.listdir(outdir)):                             # letter-size setup sketches go in the PDF too
+        if f.startswith("setup-") and f.endswith(".svg"):
+            with open(os.path.join(outdir, f)) as fh:
+                if f'width="{PAGE_W}mm"' in fh.readline():
+                    paths.append(os.path.join(outdir, f))
     print(f"wrote {len(paths)} drawings to {outdir}/")
     if shutil.which("rsvg-convert"):
         pdf = os.path.join(outdir, f"{stem}-drawings.pdf")

@@ -194,9 +194,12 @@ let(h = W/2,
     ["*", "note", "1. Square to 4.331 × 4.331 in the vise. Face the top, flip, and face the underside to 0.866″, keeping the two faces parallel."],
     ["*", "note", "2. Top up, datum at its lower-left: drill #16 and counterbore B1–B10. Center drill the bore center (A) and drill a 1/2″ pilot through it."],
     ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the one the flange seats on) toward the tailstock, and indicate the pilot hole to run true. Take a light facing cut across that face, then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. Facing and boring in one setup is what makes the bore square to the face. If the plate won't chuck, use a boring head on the mill and fly-cut that face without unclamping."],
-    ["*", "note", "4. Back on the mill, underside up (datum per the bottom view): drill #29 and tap the eight #8-32 holes C, {12} deep. They're on a 2.795″ circle, 15° either side of each diagonal; the rotary table is easiest, centered on the bore."],
+    ["*", "note", "4. Center the 6″ rotary table under the spindle by its own center hole and lock X and Y. Set the plate on it underside up and put two step clamps on just snug, at the middle of opposite sides, with heel blocks (sheet 9) under their back ends. The bolts go outside the plate, 2.38″ from center. Keep the clamps' tips at least 1.60″ from center, off the gear seat. See the setup sketch."],
+    ["*", "note", "5. Put the center finder in bore A and tap the plate until it's centered; leave X and Y alone. Tighten both clamps a little at a time and check with the finder again."],
+    ["*", "note", "6. Turn the table until a plate edge is parallel to X and call that 0°. Move X {35.5} (13 turns + 0.098″) and lock it."],
+    ["*", "note", "7. Drill #29 and tap the eight #8-32 holes C, {12} deep. They're on a Ø{71} circle, 15° either side of each diagonal. Leave about 1-3/4″ of drill out of the chuck, and raise it above the bolts before each turn of the table."],
     ["*", "note", INDEX_HOW],
-    ["*", "note", "Indexing C: center bore A under the spindle with a plate edge parallel to X and the table at 0°, then move X {35.5} (13 turns + 0.098″) and lock it. C at 30°, 60°, 120°, 150°, 210°, 240°, 300°, 330° = 7-1/2, 15, 30, 37-1/2, 52-1/2, 60, 75, 82-1/2 turns from 0°. 90 turns comes back to 0°."],
+    ["*", "note", "Indexing C (X {35.5} from center): C at 30°, 60°, 120°, 150°, 210°, 240°, 300°, 330° = 7-1/2, 15, 30, 37-1/2, 52-1/2, 60, 75, 82-1/2 turns from 0°. 90 turns comes back to 0°."],
     ["*", "note", "Spot all eight C holes first and check them against the gear's plain flange holes before drilling."],
   ]],
   ["Side plate (cheek)", 2, "1/2″ × 5″ 6061-T6511 flat bar", [W, cheek_t, depth], [
@@ -262,6 +265,17 @@ let(h = W/2,
     ["*", "note", "1. Lathe: face, turn to Ø1.496, and drill or bore A to Ø{10.2}. Part off a little over {5}; repeat for the second spacer."],
     ["*", "note", "2. Face each to {5} on soft jaws so both faces are parallel."],
     ["*", "note", "3. Rotary table or X/Y: the six B holes (7/32 through) on the 1.063″ circle."],
+  ]],
+  // shop fixture, not part of the mount: holds up the back ends of the step
+  // clamps for the gear plate's C holes (setup_gear_plate.py draws the setup)
+  ["Heel block (shop fixture)", 2, "3/8″ × 1″ steel or 6061 flat bar", [25.4, 9.525, 22.5], [
+    ["front", "outline", rect(25.4, 22.5)],
+    ["top", "outline", rect(25.4, 9.525)],
+    ["*", "note", "Goes under the back end of each step clamp when drilling the gear plate's C holes. See the setup sketch."],
+    ["*", "note", "The 0.886″ height is the one that matters: 0.87″ to 0.90″ is fine, level with the gear plate or slightly taller, and both blocks the same."],
+    ["*", "note", "Measure your finished gear plate first. If it isn't 0.866″ thick, make the blocks 0.005″ to 0.030″ taller than it is."],
+    ["*", "note", "1. Saw two pieces a little over 0.886″ long. Mill both ends square, with the two blocks side by side in the vise so they match."],
+    ["*", "note", "2. Break the edges."],
   ]],
 ];
 

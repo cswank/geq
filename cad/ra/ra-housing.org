@@ -6,6 +6,7 @@ helpers in =../hd17.scad=.
 Shop drawings (inches, one page per part, hole tables from a datum):
 =drawings/ra_housing-drawings.pdf=.  Regenerate after changing the model:
 
+  python3 setup_gear_plate.py      # clamping sketch, last page of the PDF
   python3 ../drawings.py ra_housing.scad drawings
 
 * Layout
@@ -105,6 +106,7 @@ Missed in the base McMaster order; add them to this one.
 | 5/16″ counterbore (or end mill) | #8 SHCS heads, 0.177″ deep                           |
 | 7/32″, 13/32″, 5/8″ drills   | clevis B holes, spacer center, cable hole               |
 | 5 mm reamer                  | shaft sleeve bore                                       |
+| 6″ rotary table, 2 step clamps | gear plate C holes, with two heel blocks (sheet 9)     |
 | Boring bar                   | gear bore (2.480–2.481″) and the adapter's pockets      |
 
 * Critical fits

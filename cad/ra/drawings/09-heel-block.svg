@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="8.000" y1="25.000" x2="271.400" y2="25.000" stroke="black" stroke-width="0.4"/>
+<text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Heel block (shop fixture)</text>
+<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Qty 2   ·   Stock: 3/8″ × 1″ steel or 6061 flat bar   ·   Finished 1.000 × 0.375 × 0.886 in</text>
+<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Saw blank: 1-1/16″ long   ·   the stock's section gives the other sizes; mill to finish</text>
+<text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — ra housing   sheet 9</text>
+<text x="271.400" y="17.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">inches · ⊕ = datum (0,0) · scale 1:1 · break all edges</text>
+<polygon points="24.000,55.500 49.400,55.500 49.400,45.975 24.000,45.975" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="24.000" cy="55.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="22.000" y1="55.500" x2="26.000" y2="55.500" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="53.500" x2="24.000" y2="57.500" stroke="black" stroke-width="0.3"/>
+<line x1="24.000" y1="56.500" x2="24.000" y2="62.500" stroke="black" stroke-width="0.15"/>
+<line x1="49.400" y1="56.500" x2="49.400" y2="62.500" stroke="black" stroke-width="0.15"/>
+<line x1="24.000" y1="61.500" x2="49.400" y2="61.500" stroke="black" stroke-width="0.2"/>
+<polygon points="24.000,61.500 26.000,62.100 26.000,60.900" fill="black"/>
+<polygon points="49.400,61.500 47.400,60.900 47.400,62.100" fill="black"/>
+<text x="36.700" y="60.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">1.000″</text>
+<line x1="23.000" y1="55.500" x2="17.000" y2="55.500" stroke="black" stroke-width="0.15"/>
+<line x1="23.000" y1="45.975" x2="17.000" y2="45.975" stroke="black" stroke-width="0.15"/>
+<line x1="18.000" y1="55.500" x2="18.000" y2="45.975" stroke="black" stroke-width="0.2"/>
+<polygon points="18.000,45.975 17.400,47.975 18.600,47.975" fill="black"/>
+<polygon points="18.000,55.500 18.600,53.500 17.400,53.500" fill="black"/>
+<text x="17.200" y="50.737" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 17.200 50.737)">0.375″</text>
+<text x="24.000" y="66.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">TOP</text>
+<polygon points="71.400,55.500 96.800,55.500 96.800,33.000 71.400,33.000" fill="none" stroke="black" stroke-width="0.45"/>
+<circle cx="71.400" cy="55.500" r="1.200" fill="none" stroke="black" stroke-width="0.3"/>
+<line x1="69.400" y1="55.500" x2="73.400" y2="55.500" stroke="black" stroke-width="0.3"/>
+<line x1="71.400" y1="53.500" x2="71.400" y2="57.500" stroke="black" stroke-width="0.3"/>
+<line x1="71.400" y1="56.500" x2="71.400" y2="62.500" stroke="black" stroke-width="0.15"/>
+<line x1="96.800" y1="56.500" x2="96.800" y2="62.500" stroke="black" stroke-width="0.15"/>
+<line x1="71.400" y1="61.500" x2="96.800" y2="61.500" stroke="black" stroke-width="0.2"/>
+<polygon points="71.400,61.500 73.400,62.100 73.400,60.900" fill="black"/>
+<polygon points="96.800,61.500 94.800,60.900 94.800,62.100" fill="black"/>
+<text x="84.100" y="60.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">1.000″</text>
+<line x1="70.400" y1="55.500" x2="64.400" y2="55.500" stroke="black" stroke-width="0.15"/>
+<line x1="70.400" y1="33.000" x2="64.400" y2="33.000" stroke="black" stroke-width="0.15"/>
+<line x1="65.400" y1="55.500" x2="65.400" y2="33.000" stroke="black" stroke-width="0.2"/>
+<polygon points="65.400,33.000 64.800,35.000 66.000,35.000" fill="black"/>
+<polygon points="65.400,55.500 66.000,53.500 64.800,53.500" fill="black"/>
+<text x="64.600" y="44.250" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal" transform="rotate(-90 64.600 44.250)">0.886″</text>
+<text x="71.400" y="66.500" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">FRONT (y=0 face)</text>
+<text x="176.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">ID</text>
+<text x="198.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">view</text>
+<text x="216.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">X in</text>
+<text x="238.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Y in</text>
+<line x1="176.000" y1="34.500" x2="272.000" y2="34.500" stroke="black" stroke-width="0.3"/>
+<text x="176.000" y="38.700" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
+<text x="176.000" y="42.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Goes under the back end of each step clamp when drilling</text>
+<text x="178.500" y="45.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the gear plate's C holes. See the setup sketch.</text>
+<text x="176.000" y="49.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• The 0.886″ height is the one that matters: 0.87″ to</text>
+<text x="178.500" y="52.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.90″ is fine, level with the gear plate or slightly</text>
+<text x="178.500" y="55.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">taller, and both blocks the same.</text>
+<text x="176.000" y="59.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Measure your finished gear plate first. If it isn't</text>
+<text x="178.500" y="62.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.866″ thick, make the blocks 0.005″ to 0.030″ taller</text>
+<text x="178.500" y="65.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">than it is.</text>
+<text x="176.000" y="69.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Saw two pieces a little over 0.886″ long. Mill both</text>
+<text x="180.000" y="72.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">ends square, with the two blocks side by side in the</text>
+<text x="180.000" y="75.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">vise so they match.</text>
+<text x="176.000" y="79.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Break the edges.</text>
+</svg>
