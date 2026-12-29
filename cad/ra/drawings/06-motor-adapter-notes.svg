@@ -20,4 +20,10 @@
 <text x="8.000" y="80.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Motor side up: clock a D hole under the spindle and counterbore the four holes for the M4 heads.</text>
 <text x="8.000" y="83.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Stand it on edge in a V-block with the wide gap between two C pockets up (the front view), and drill the access hole</text>
 <text x="12.000" y="87.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">into the pocket. Deburr inside.</text>
+<text x="8.000" y="90.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Rotary table (90:1, 4° a turn), 16- or 20-hole circle: 1/2 turn = 8 or 10 spaces, 1/4 turn = 4 or 5. Count spaces, not</text>
+<text x="10.500" y="93.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">holes. Always turn the same way, and lock the table before each cut.</text>
+<text x="8.000" y="97.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Indexing C (X 1.398″ from center): C at 30°, 60°, 120°, 150°, 210°, 240°, 300°, 330° = 7-1/2, 15, 30, 37-1/2, 52-1/2,</text>
+<text x="10.500" y="100.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">60, 75, 82-1/2 turns from 0°. 90 turns comes back to 0°.</text>
+<text x="8.000" y="104.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Indexing D (X 1.398″) and E (X 0.863″): 45°, 135°, 225°, 315° = 11-1/4, 33-3/4, 56-1/4, 78-3/4 turns from 0°. The access</text>
+<text x="10.500" y="107.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">hole F is at 270°, in a wide gap between C pockets.</text>
 </svg>

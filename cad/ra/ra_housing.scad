@@ -154,6 +154,9 @@ function circ(d, n = 72) = [for (i = [0:n-1]) [d/2*cos(360*i/n), d/2*sin(360*i/n
 CB8   = "Ø0.177 (#16 drill) thru, cbore Ø5/16 × {4.5} deep for #8 SHCS";
 T832  = "#8-32 tap (#29 drill) × {12} deep";
 
+// Indexing notes for a 90:1 rotary table (4° per handle turn).
+INDEX_HOW = "Rotary table (90:1, 4° a turn), 16- or 20-hole circle: 1/2 turn = 8 or 10 spaces, 1/4 turn = 4 or 5. Count spaces, not holes. Always turn the same way, and lock the table before each cut.";
+
 function drawing() =
 let(h = W/2,
     cy = h - cheek_t/2,                                // cheek screw line
@@ -192,6 +195,9 @@ let(h = W/2,
     ["*", "note", "2. Top up, datum at its lower-left: drill #16 and counterbore B1–B10. Center drill the bore center (A) and drill a 1/2″ pilot through it."],
     ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the one the flange seats on) toward the tailstock, and indicate the pilot hole to run true. Take a light facing cut across that face, then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. Facing and boring in one setup is what makes the bore square to the face. If the plate won't chuck, use a boring head on the mill and fly-cut that face without unclamping."],
     ["*", "note", "4. Back on the mill, underside up (datum per the bottom view): drill #29 and tap the eight #8-32 holes C, {12} deep. They're on a 2.795″ circle, 15° either side of each diagonal; the rotary table is easiest, centered on the bore."],
+    ["*", "note", INDEX_HOW],
+    ["*", "note", "Indexing C: center bore A under the spindle with a plate edge parallel to X and the table at 0°, then move X {35.5} (13 turns + 0.098″) and lock it. C at 30°, 60°, 120°, 150°, 210°, 240°, 300°, 330° = 7-1/2, 15, 30, 37-1/2, 52-1/2, 60, 75, 82-1/2 turns from 0°. 90 turns comes back to 0°."],
+    ["*", "note", "Spot all eight C holes first and check them against the gear's plain flange holes before drilling."],
   ]],
   ["Side plate (cheek)", 2, "1/2″ × 5″ 6061-T6511 flat bar", [W, cheek_t, depth], [
     ["front", "outline", rect(W, depth)],
@@ -237,6 +243,9 @@ let(h = W/2,
     ["*", "note", str("3. Mill, gear side up, centered under the spindle or on the rotary table: the eight C pockets, the four D holes (#16 through) and the four E holes. Plunge the E counterbores with a 6 mm end mill, {", pilot_recess + m3_cbore, "} deep from the gear face; they cut four shallow scallops in the pocket wall so the M3 heads can get in.")],
     ["*", "note", "4. Motor side up: clock a D hole under the spindle and counterbore the four holes for the M4 heads."],
     ["*", "note", "5. Stand it on edge in a V-block with the wide gap between two C pockets up (the front view), and drill the access hole into the pocket. Deburr inside."],
+    ["*", "note", INDEX_HOW],
+    ["*", "note", "Indexing C (X {35.5} from center): C at 30°, 60°, 120°, 150°, 210°, 240°, 300°, 330° = 7-1/2, 15, 30, 37-1/2, 52-1/2, 60, 75, 82-1/2 turns from 0°. 90 turns comes back to 0°."],
+    ["*", "note", str("Indexing D (X {35.5}) and E (X {", nema_holes/sqrt(2), "}): 45°, 135°, 225°, 315° = 11-1/4, 33-3/4, 56-1/4, 78-3/4 turns from 0°. The access hole F is at 270°, in a wide gap between C pockets.")],
   ]],
   ["Shaft sleeve (datum at center)", 1, "8 mm h6 drill rod or linear shaft", [hd_wg_bore, hd_wg_bore, sleeve_len], [
     ["top", "outline", circ(hd_wg_bore)],
