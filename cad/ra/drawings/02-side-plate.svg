@@ -156,47 +156,33 @@
 <text x="198.000" y="88.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">front</text>
 <text x="216.000" y="88.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4.1339</text>
 <text x="238.000" y="88.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
-<text x="176.000" y="96.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep (gear plate)</text>
-<text x="176.000" y="99.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D1</text>
-<text x="198.000" y="99.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
-<text x="216.000" y="99.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
-<text x="238.000" y="99.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
-<text x="176.000" y="102.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D2</text>
+<text x="176.000" y="96.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap, 20 turns (#29 drill × 0.700″ deep) (gear</text>
+<text x="176.000" y="99.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">plate, 1-1/4″ screws)</text>
+<text x="176.000" y="102.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D1</text>
 <text x="198.000" y="102.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
-<text x="216.000" y="102.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.1654</text>
+<text x="216.000" y="102.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
 <text x="238.000" y="102.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
-<text x="176.000" y="105.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D3</text>
+<text x="176.000" y="105.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D2</text>
 <text x="198.000" y="105.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
-<text x="216.000" y="105.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3.5433</text>
+<text x="216.000" y="105.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.1654</text>
 <text x="238.000" y="105.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
-<text x="176.000" y="113.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap (#29 drill) × 0.472″ deep (bottom plate)</text>
-<text x="176.000" y="116.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E1</text>
-<text x="198.000" y="116.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
-<text x="216.000" y="116.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
-<text x="238.000" y="116.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
-<text x="176.000" y="119.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E2</text>
-<text x="198.000" y="119.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
-<text x="216.000" y="119.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.1654</text>
-<text x="238.000" y="119.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
-<text x="176.000" y="122.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E3</text>
+<text x="176.000" y="108.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">D3</text>
+<text x="198.000" y="108.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">top</text>
+<text x="216.000" y="108.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3.5433</text>
+<text x="238.000" y="108.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
+<text x="176.000" y="116.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">#8-32 tap, 19 turns (#29 drill × 0.620″ deep)</text>
+<text x="176.000" y="119.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">(bottom plate, 3/4″ screws)</text>
+<text x="176.000" y="122.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E1</text>
 <text x="198.000" y="122.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
-<text x="216.000" y="122.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3.5433</text>
+<text x="216.000" y="122.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.7874</text>
 <text x="238.000" y="122.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
-<text x="176.000" y="130.100" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
-<text x="176.000" y="133.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Make a mirrored pair: the lock hole is toward the north</text>
-<text x="178.500" y="136.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">(+X) end on both, so counterbore one plate from this</text>
-<text x="178.500" y="140.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">face and the other from the opposite face.</text>
-<text x="176.000" y="143.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square both plates to 4.331 × 3.740. The 1/2″ faces</text>
-<text x="180.000" y="146.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">stay as they are.</text>
-<text x="176.000" y="150.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Face up, datum at its lower-left: spot, drill 5/16</text>
-<text x="180.000" y="153.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">and tap A and B 3/8-16 through. Start each tap in the</text>
-<text x="180.000" y="156.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">mill so it goes in square.</text>
-<text x="176.000" y="160.500" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Drill the C holes #16 through on both plates.</text>
-<text x="180.000" y="163.700" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Counterbore them on one plate from this face; turn the</text>
-<text x="180.000" y="166.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">other plate around left to right and counterbore it from</text>
-<text x="180.000" y="170.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the other face (the C pattern is symmetric, so the same</text>
-<text x="180.000" y="173.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">positions work).</text>
-<text x="176.000" y="176.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. Stand each plate on its bottom edge in the vise and</text>
-<text x="180.000" y="180.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">drill and tap the D holes in the top edge; flip end for</text>
-<text x="180.000" y="183.300" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">end and do the E holes in the bottom edge.</text>
+<text x="176.000" y="125.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E2</text>
+<text x="198.000" y="125.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
+<text x="216.000" y="125.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2.1654</text>
+<text x="238.000" y="125.900" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
+<text x="176.000" y="129.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">E3</text>
+<text x="198.000" y="129.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bottom</text>
+<text x="216.000" y="129.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3.5433</text>
+<text x="238.000" y="129.100" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">0.2500</text>
+<text x="176.000" y="138.300" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes and machining sequence: next page</text>
 </svg>

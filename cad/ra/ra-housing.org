@@ -131,6 +131,11 @@ Missed in the base McMaster order; add them to this one.
 | Latitude pivot           | 1/2" × 3/4" shoulder bolt, 3/8-16 |   2 | 5/16"     | snug (clamps the uprights) |
 | Latitude lock            | 3/8-16 × 1-1/4 SHCS + washer      |   2 | 5/16"     | snug                       |
 
+Tapped #8-32 depths (full-diameter #29 drill, then plug tap turns from
+first bite; the tap's first 4 or so threads are tapered): gear flange
+0.55″, 15 turns; wall tops 0.70″, 20 turns; wall bottoms 0.62″, 19 turns;
+end wall ends 0.58″, 18 turns.
+
 Clearance/counterbores as for Dec: #8 — 0.177" hole, 5/16" × 0.18" deep.
 
 * Assembly order

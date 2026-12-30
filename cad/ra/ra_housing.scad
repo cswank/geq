@@ -44,6 +44,13 @@ function ra_clevis_screws() = clevis_screws;
 module ra_housing(x = 0) assembly(x);
 module ra_housing_xray() xray();
 
+// #8-32 hole depths, full diameter: the screw's reach plus the 4 or so tapered
+// threads on a plug tap, plus a little.
+tap_gear   = 13.97;  // 0.55": 5/8" screws reach 0.31" past the gear's flange
+tap_top    = 17.78;  // 0.70": 1-1/4" screws reach 0.43" through a 1" gear plate, 0.51" through 0.92"
+tap_bottom = 15.75;  // 0.62": 3/4" screws reach 0.46"
+tap_end    = 14.73;  // 0.58": 3/4" screws reach 0.43"
+
 // ---------------------------------------------------------------- drive
 adapter_t   = 17;
 motor_face  = -hd_flange_t - adapter_t;   // shaft tip lands ~13 mm inside the hub
@@ -56,7 +63,7 @@ module gear_plate() {
     difference() {
         translate([-W/2, -W/2, 0]) cube([W, W, ra_gear_t]);
         hole(hd_body_d, ra_gear_t);                                    // ø63 H7
-        at_angles(flange_thru, hd_pcd) hole(tap_8_32, 12);       // #8-32 from below
+        at_angles(flange_thru, hd_pcd) hole(tap_8_32, tap_gear);       // #8-32 from below
         // down into the walls
         for (s = [-1, 1], x = cheek_xs) translate([x, s*(W/2 - cheek_t/2), 0])
             cbore_hole(clr_8, 8, 4.5, ra_gear_t);
@@ -71,8 +78,8 @@ module cheek(s = 1) {
     difference() {
         translate([-W/2, y0, -depth]) cube([W, cheek_t, depth]);
         for (x = cheek_xs) {
-            translate([x, yc, -12]) hole(tap_8_32, 12);                   // gear plate
-            translate([x, yc, -depth]) hole(tap_8_32, 12);                // bottom
+            translate([x, yc, -tap_top]) hole(tap_8_32, tap_top);                   // gear plate
+            translate([x, yc, -depth]) hole(tap_8_32, tap_bottom);                // bottom
         }
         // into the end walls, counterbored from outside
         for (x = [-1, 1], z = corner_zs) translate([x*(W/2 - end_t/2), s*inner_y/2, z])
@@ -89,11 +96,11 @@ module end_wall(s = 1, cable = false, clevis = false) {
     difference() {
         translate([x0, -inner_y/2, -depth]) cube([end_t, inner_y, depth]);
         for (y = end_ys) {
-            translate([xc, y, -12]) hole(tap_8_32, 12);
-            translate([xc, y, -depth]) hole(tap_8_32, 12);
+            translate([xc, y, -tap_top]) hole(tap_8_32, tap_top);
+            translate([xc, y, -depth]) hole(tap_8_32, tap_bottom);
         }
         for (t = [-1, 1], z = corner_zs) translate([xc, t*inner_y/2, z])
-            rotate([t*90, 0, 0]) hole(tap_8_32, 12);
+            rotate([t*90, 0, 0]) hole(tap_8_32, tap_end);
         if (cable) translate([x0, 0, -depth + 12]) rotate([0, 90, 0]) hole(16, end_t);
         // latitude screw clevis (../base), #10-24 from inside
         if (clevis) for (p = clevis_screws) translate([x0, p[0], p[1]]) rotate([0, 90, 0]) hole(clr_10, end_t);
@@ -152,7 +159,8 @@ module sleeve() {
 function rect(w, h) = [[0, 0], [w, 0], [w, h], [0, h]];
 function circ(d, n = 72) = [for (i = [0:n-1]) [d/2*cos(360*i/n), d/2*sin(360*i/n)]];
 CB8   = "Ø0.177 (#16 drill) thru, cbore Ø5/16 × {4.5} deep for #8 SHCS";
-T832  = "#8-32 tap (#29 drill) × {12} deep";
+function t832(d, turns) = str("#8-32 tap, ", turns, " turns (#29 drill × {", d, "} deep)");
+TAP_HOW = "Tapping: turns are for a plug tap, counted from when it first bites. Its first 4 or so threads are tapered, so it has to go past where the screw ends. If it goes firm early, back out and clear the chips; don't force it.";
 
 // Indexing notes for a 90:1 rotary table (4° per handle turn).
 INDEX_HOW = "Rotary table (90:1, 4° a turn), 16- or 20-hole circle: 1/2 turn = 8 or 10 spaces, 1/4 turn = 4 or 5. Count spaces, not holes. Always turn the same way, and lock the table before each cut.";
@@ -167,14 +175,15 @@ let(h = W/2,
         "1/2″ × 5″ 6061-T6511 flat bar, faced to 0.394″", [inner_y, end_t, depth], concat([
         ["front", "outline", rect(inner_y, depth)],
         ["top", "outline", rect(inner_y, end_t)],
-        for (y = end_ys) ["top", "hole", y + inner_y/2, end_t/2, tap_8_32, str(T832, " (gear plate)")],
+        for (y = end_ys) ["top", "hole", y + inner_y/2, end_t/2, tap_8_32, str(t832(tap_top, 20), " (gear plate, 1-1/4″ screws)")],
         ["bottom", "outline", rect(inner_y, end_t)],
-        for (y = end_ys) ["bottom", "hole", y + inner_y/2, end_t/2, tap_8_32, str(T832, " (bottom plate)")],
+        for (y = end_ys) ["bottom", "hole", y + inner_y/2, end_t/2, tap_8_32, str(t832(tap_bottom, 19), " (bottom plate, 3/4″ screws)")],
         ["side", "outline", rect(end_t, depth)],
-        for (z = corner_zs) ["side", "hole", end_t/2, z + depth, tap_8_32, str(T832, ", both ends (side plates)")],
+        for (z = corner_zs) ["side", "hole", end_t/2, z + depth, tap_8_32, str(t832(tap_end, 18), ", both ends (side plates, 3/4″ screws)")],
         ["*", "note", "1. Square to 3.331 × 3.740 and face both sides equally to 0.394″."],
         ["*", "note", "2. Stand on its bottom edge in the vise: drill and tap the two A holes in the top edge. Flip end for end for the B holes in the bottom edge."],
         ["*", "note", "3. Stand it on each end in turn (clamp it against a parallel or angle plate, it's tall) and drill and tap the three C holes in that end."],
+        ["*", "note", TAP_HOW],
         ], south ? [
         ["front", "hole", inner_y/2, 12, 16, "Ø5/8 drill thru (motor cable; fit a grommet)"],
         for (p = clevis_screws) ["front", "hole", p[0] + inner_y/2, p[1] + depth, clr_10,
@@ -188,7 +197,7 @@ let(h = W/2,
     for (p = wall_pts) ["top", "hole", p[0] + h, p[1] + h, clr_8, str(CB8, " (into the walls)")],
     ["bottom", "outline", rect(W, W)],
     for (p = at(flange_thru, hd_pcd)) ["bottom", "hole", p[0] + h, h - p[1], tap_8_32,
-                                            str(T832, " (gear flange screws, on a Ø{", hd_pcd, "} circle)")],
+                                            str(t832(tap_gear, 15), " (gear flange, 5/8″ screws, on a Ø{", hd_pcd, "} circle)")],
     ["*", "note", "The underside, where the flange seats, sets the gear square. It has to be flat and free of burrs: the gear must not rock on it."],
     ["*", "note", "Leave the 1″ plate at full thickness. The gear's center output face must stand above the top. The screws into the walls are #8-32 × 1-1/4″."],
     ["*", "note", "1. Square to 4.331 × 4.331 in the vise. Leave the 1″ faces as they are if they are flat."],
@@ -199,10 +208,12 @@ let(h = W/2,
     ["*", "note", "4. Center the 6″ rotary table under the spindle by its own center hole and lock X and Y. Set the plate on it underside up and put two step clamps on just snug, at the middle of opposite sides, with heel blocks (sheet 9) under their back ends. The bolts go outside the plate, 2.38″ from center. Keep the clamps' tips at least 1.60″ from center, off the gear seat. See the setup sketch."],
     ["*", "note", "5. Put the center finder in bore A and tap the plate until it's centered; leave X and Y alone. Tighten both clamps a little at a time and check with the finder again."],
     ["*", "note", "6. Turn the table until a plate edge is parallel to X and call that 0°. Move X {35.5} (13 turns + 0.098″) and lock it."],
-    ["*", "note", "7. Drill #29 and tap the eight #8-32 holes C, {12} deep. They're on a Ø{71} circle, 15° either side of each diagonal. Leave about 1-3/4″ of drill out of the chuck, and raise it above the bolts before each turn of the table."],
+    ["*", "note", "7. Drill the eight C holes #29, {13.97} deep, and tap them #8-32, 15 turns. They're on a Ø{71} circle, 15° either side of each diagonal. Leave about 1-3/4″ of drill out of the chuck, and raise it above the bolts before each turn of the table."],
     ["*", "note", INDEX_HOW],
     ["*", "note", "Indexing C (X {35.5} from center): C at 30°, 60°, 120°, 150°, 210°, 240°, 300°, 330° = 7-1/2, 15, 30, 37-1/2, 52-1/2, 60, 75, 82-1/2 turns from 0°. 90 turns comes back to 0°."],
     ["*", "note", "Spot all eight C holes first and check them against the gear's plain flange holes before drilling."],
+    ["*", "note", TAP_HOW],
+    ["*", "note", "Check each C hole with a 5/8″ screw by hand, without the gear: it should go in at least 11 turns."],
   ]],
   ["Side plate (cheek)", 2, "1/2″ × 5″ 6061-T6511 flat bar", [W, cheek_t, depth], [
     ["front", "outline", rect(W, depth)],
@@ -211,14 +222,15 @@ let(h = W/2,
     for (x = [-1, 1], z = corner_zs) ["front", "hole", x*(h - end_t/2) + h, z + depth, clr_8,
                                        str(CB8, " from the outside face (into the end walls)")],
     ["top", "outline", rect(W, cheek_t)],
-    for (x = cheek_xs) ["top", "hole", x + h, cheek_t/2, tap_8_32, str(T832, " (gear plate)")],
+    for (x = cheek_xs) ["top", "hole", x + h, cheek_t/2, tap_8_32, str(t832(tap_top, 20), " (gear plate, 1-1/4″ screws)")],
     ["bottom", "outline", rect(W, cheek_t)],
-    for (x = cheek_xs) ["bottom", "hole", x + h, cheek_t/2, tap_8_32, str(T832, " (bottom plate)")],
+    for (x = cheek_xs) ["bottom", "hole", x + h, cheek_t/2, tap_8_32, str(t832(tap_bottom, 19), " (bottom plate, 3/4″ screws)")],
     ["*", "note", "Make a mirrored pair: the lock hole is toward the north (+X) end on both, so counterbore one plate from this face and the other from the opposite face."],
     ["*", "note", "1. Square both plates to 4.331 × 3.740. The 1/2″ faces stay as they are."],
     ["*", "note", "2. Face up, datum at its lower-left: spot, drill 5/16 and tap A and B 3/8-16 through. Start each tap in the mill so it goes in square."],
     ["*", "note", "3. Drill the C holes #16 through on both plates. Counterbore them on one plate from this face; turn the other plate around left to right and counterbore it from the other face (the C pattern is symmetric, so the same positions work)."],
     ["*", "note", "4. Stand each plate on its bottom edge in the vise and drill and tap the D holes in the top edge; flip end for end and do the E holes in the bottom edge."],
+    ["*", "note", TAP_HOW],
   ]],
   ew(false),
   ew(true),
