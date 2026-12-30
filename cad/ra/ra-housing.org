@@ -11,13 +11,13 @@ Shop drawings (inches, one page per part, hole tables from a datum):
 
 * Layout
 
-A bolted box of 6061 plate, 110 × 110 × 129 mm.  Z is the RA axis, +Z
+A bolted box of 6061 plate, 110 × 110 × 132 mm.  Z is the RA axis, +Z
 toward the pole.
 
-- Gear plate (22 mm) on top carries the gear the same way the Dec gear
+- Gear plate (1″, left at full thickness) on top carries the gear the same way the Dec gear
   plate does: ø63 H7 bore, flange seated on the underside with 8× #8-32.
-  The output flange stands ~3.5 mm proud; the 5 mm spacer and the Dec base
-  plate sit on it, leaving ~8.5 mm between the Dec box and the RA gear plate.
+  The output flange stands about 0.15″ above it (read 1.15″ from the flange
+  seat); the 5 mm spacer and the Dec base plate sit on it, leaving ~8.8 mm between the Dec box and the RA gear plate.
 - Motor adapter pilots on the gear's ø48 h7 spigot (only 1.65 mm
   high; the pocket is deeper to clear the wave generator's hub) and bolts to the
   flange's tapped M4 holes; the NEMA 17's ø22 boss pilots in its bottom.
@@ -33,7 +33,7 @@ toward the pole.
 
 | Part          | Qty | Finished (mm)      | Stock                 | Machine                                                                           |
 |---------------+-----+--------------------+-----------------------+-----------------------------------------------------------------------------------|
-| Gear plate    |   1 | 110 × 110 × 22     | 1" plate              | mill; ø63 H7 bore + face in one setup                                             |
+| Gear plate    |   1 | 110 × 110 × 25.4   | 1" plate              | full thickness as made; bore, flat underside                                             |
 | Cheek         |   2 | 110 × 95 × 12.7    | 1/2" plate            | mill; tap 3/8-16 for the pivot and lock bolt                                      |
 | End wall      |   2 | 84.6 × 95 × 10     | 1/2" plate            | mill; south one: cable hole, 4× #10-24 clear                                      |
 | Bottom        |   1 | 110 × 110 × 12     | 1/2" plate            | mill                                                                              |
@@ -60,7 +60,7 @@ jam nuts and two bronze thrust bearings).
 
 | Stock                                     | Cut                                | Makes                                                                                                                          |
 |-------------------------------------------+------------------------------------+--------------------------------------------------------------------------------------------------------------------------------|
-| 1″ × 5″ flat bar, 6″ long                 | one 5″ piece                       | Gear plate (4.331 × 4.331, faced to 0.866″)                                                                                    |
+| 1″ × 5″ flat bar, 6″ long                 | one 5″ piece                       | Gear plate (4.331 × 4.331, full thickness)                                                                                     |
 | 1/2″ × 5″ flat bar, 24″ long              | 2 × 4-1/2″, 2 × 3-1/2″, 1 × 4-1/2″ | Side plates (4.331 × 3.740 × 0.500), end walls (3.331 × 3.740, faced to 0.394″), bottom plate (4.331 × 4.331, faced to 0.472″) |
 | 3-1/4″ round, 2″ long                     | —                                  | Motor adapter (Ø3.189 × 0.669″); the extra length is for the chuck                                                             |
 | 1-3/4″ round, 2″ long                     | —                                  | Output spacers ×2 (Ø1.496 × 0.197″), one RA, one Dec                                                                           |
@@ -81,7 +81,7 @@ jam nuts and two bronze thrust bearings).
 | Search                                    | Spec             | Need | Where                                                                                        |
 |-------------------------------------------+------------------+------+----------------------------------------------------------------------------------------------|
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 5/8″     |    8 | gear flange → gear plate (30 in-lb)                                                          |
-| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 1″       |   10 | gear plate → walls                                                                           |
+| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 1-1/4″   |   10 | gear plate → walls                                                                           |
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 3/4″     |   22 | side plates → end walls (12), bottom → walls (10)                                            |
 | Alloy Steel Socket Head Screw, class 12.9 | M4 × 0.7 × 20 mm |    4 | motor adapter → gear flange (4.5 N·m)                                                        |
 | Alloy Steel Socket Head Screw, class 12.9 | M3 × 0.5 × 10 mm |    4 | motor → motor adapter                                                                        |
@@ -113,7 +113,7 @@ Missed in the base McMaster order; add them to this one.
 
 | Feature               | Size   | Tolerance                     |
 |-----------------------+--------+-------------------------------|
-| Gear plate bore       | ø63 H7 | +0.030/0; ⊥ underside 0.015; as made 2.547″, see Assembly 1 |
+| Gear plate bore       | ø63 H7 | +0.030/0; as made 2.547″, see Assembly 1 |
 | Adapter spigot pocket | ø48 H7 | +0.025/0                      |
 | Adapter motor pocket  | ø22 H7 | +0.021/0; coaxial to ø48 0.01 |
 | Sleeve bore           | ø5 H7  | ream; Loctite 641 to shaft    |
@@ -125,7 +125,7 @@ Missed in the base McMaster order; add them to this one.
 | Gear flange → gear plate | #8-32 × 5/8                       |   8 | #29       | 30 in-lb (3.4 Nm), as made |
 | Adapter → gear flange    | M4 × 20                           |   4 | (gear)    | 4.5 Nm                     |
 | Motor → adapter          | M3 × 10                           |   4 | (motor)   | snug                       |
-| Gear plate → walls       | #8-32 × 1                         |  10 | #29       | snug                       |
+| Gear plate → walls       | #8-32 × 1-1/4                     |  10 | #29       | snug                       |
 | Cheeks → end walls       | #8-32 × 3/4                       |  12 | #29       | snug                       |
 | Bottom → walls           | #8-32 × 3/4                       |  10 | #29       | snug                       |
 | Latitude pivot           | 1/2" × 3/4" shoulder bolt, 3/8-16 |   2 | 5/16"     | snug (clamps the uprights) |

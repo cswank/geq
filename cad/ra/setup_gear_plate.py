@@ -17,13 +17,13 @@ from drawings import Svg, header, write_notes  # noqa: E402
 
 IN = 25.4
 S = 0.66                         # drawing scale
-W, T = 110, 22                   # gear plate
+W, T = 110, 25.4                 # gear plate
 BORE, SEAT, PCD = 63, 79, 71     # bore A, the gear's flange, the C circle
 TABLE = 3 * IN
 BOLT, BOLT_D = 60.5, 8           # bolt from center; M8
 NOSE, TAIL = 41.5, 77            # step clamp's ends from center
 CLAMP_W, CLAMP_T = 1 * IN, 0.5 * IN
-HEEL0, HEEL_T, HEEL_H = 66.3, 9.5, 22.5
+HEEL0, HEEL_T, HEEL_H = 66.3, 9.5, 25.8
 TURNS = {30: "7-1/2", 60: "15", 120: "30", 150: "37-1/2", 210: "52-1/2", 240: "60", 300: "75", 330: "82-1/2"}
 B = [(x, s * 48.65) for s in (-1, 1) for x in (-35, 0, 35)] + [(s * 50, y) for s in (-1, 1) for y in (-25, 25)]
 

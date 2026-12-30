@@ -331,8 +331,8 @@ module xray() {
 }
 
 // Saddle corners sweep below the Dec base when pointed down; the RA gear
-// plate is spacer_t + (hd_out_z - gear_t) below it.
-echo(str("saddle clearance over the RA housing: ", axis_z - saddle_reach() + spacer_t + hd_out_z - gear_t, " mm"));
+// plate is spacer_t + (hd_out_z - ra_gear_t) below it.
+echo(str("saddle clearance over the RA housing: ", axis_z - saddle_reach() + spacer_t + hd_out_z - ra_gear_t, " mm"));
 
 if (part == "assembly")   assembly();
 if (part == "exploded")   assembly(40);

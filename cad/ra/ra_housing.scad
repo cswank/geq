@@ -54,14 +54,14 @@ sleeve_len  = 20;
 
 module gear_plate() {
     difference() {
-        translate([-W/2, -W/2, 0]) cube([W, W, gear_t]);
-        hole(hd_body_d, gear_t);                                    // ø63 H7
+        translate([-W/2, -W/2, 0]) cube([W, W, ra_gear_t]);
+        hole(hd_body_d, ra_gear_t);                                    // ø63 H7
         at_angles(flange_thru, hd_pcd) hole(tap_8_32, 12);       // #8-32 from below
         // down into the walls
         for (s = [-1, 1], x = cheek_xs) translate([x, s*(W/2 - cheek_t/2), 0])
-            cbore_hole(clr_8, 8, 4.5, gear_t);
+            cbore_hole(clr_8, 8, 4.5, ra_gear_t);
         for (s = [-1, 1], y = end_ys) translate([s*(W/2 - end_t/2), y, 0])
-            cbore_hole(clr_8, 8, 4.5, gear_t);
+            cbore_hole(clr_8, 8, 4.5, ra_gear_t);
     }
 }
 
@@ -182,18 +182,18 @@ let(h = W/2,
         ["*", "note", "Clevis B (base drawings) bolts to the outside face; screws go in from inside the housing."],
         ] : [])])
 [
-  ["Gear plate", 1, "1″ × 5″ 6061-T6511 flat bar, faced to 0.866″", [W, W, gear_t], [
+  ["Gear plate", 1, "1″ × 5″ 6061-T6511 flat bar, full thickness", [W, W, ra_gear_t], [
     ["top", "outline", rect(W, W)],
     ["top", "hole", h, h, hd_body_d, "Ø{63.000}–{63.030} bore thru (63 H7: the gear's case fit)"],
     for (p = wall_pts) ["top", "hole", p[0] + h, p[1] + h, clr_8, str(CB8, " (into the walls)")],
     ["bottom", "outline", rect(W, W)],
     for (p = at(flange_thru, hd_pcd)) ["bottom", "hole", p[0] + h, h - p[1], tap_8_32,
                                             str(T832, " (gear flange screws, on a Ø{", hd_pcd, "} circle)")],
-    ["*", "note", "Bore the Ø{63} H7 bore and face the underside in the same setup: the gear needs the bore square to that face within {0.015}."],
-    ["*", "note", "Face 1″ plate down to {22}; the gear's body must stand proud of the top by about {2}."],
-    ["*", "note", "1. Square to 4.331 × 4.331 in the vise. Face the top, flip, and face the underside to 0.866″, keeping the two faces parallel."],
+    ["*", "note", "The underside, where the flange seats, sets the gear square. It has to be flat and free of burrs: the gear must not rock on it."],
+    ["*", "note", "Leave the 1″ plate at full thickness. The gear's center output face must stand above the top. The screws into the walls are #8-32 × 1-1/4″."],
+    ["*", "note", "1. Square to 4.331 × 4.331 in the vise. Leave the 1″ faces as they are if they are flat."],
     ["*", "note", "2. Top up, datum at its lower-left: drill #16 and counterbore B1–B10. Center drill the bore center (A) and drill a 1/2″ pilot through it."],
-    ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the one the flange seats on) toward the tailstock, and indicate the pilot hole to run true. Take a light facing cut across that face, then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. Facing and boring in one setup is what makes the bore square to the face. If the plate won't chuck, use a boring head on the mill and fly-cut that face without unclamping."],
+    ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the one the flange seats on) toward the tailstock, and indicate the pilot hole to run true. If that face isn't flat, skim it out to at least 3.3″ diameter. Then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. If the plate won't chuck, use a boring head on the mill."],
     ["*", "note", "As made: the bore is 2.547″ (2.480″ was intended), about 0.035″ clear all around the gear. The gear face still sets it square and the C screws hold it. Only about 0.04″ is left between the C threads and the bore: use a sharp drill, clear chips often while tapping, and check the thin side for bulging or cracks."],
     ["*", "note", "As made, at assembly: center the gear with three equal 0.034″ shims in the gap, tighten the eight flange screws to 30 in-lb (not 40) in a star pattern over two or three passes, then pull the shims."],
     ["*", "note", "4. Center the 6″ rotary table under the spindle by its own center hole and lock X and Y. Set the plate on it underside up and put two step clamps on just snug, at the middle of opposite sides, with heel blocks (sheet 9) under their back ends. The bolts go outside the plate, 2.38″ from center. Keep the clamps' tips at least 1.60″ from center, off the gear seat. See the setup sketch."],
@@ -270,13 +270,13 @@ let(h = W/2,
   ]],
   // shop fixture, not part of the mount: holds up the back ends of the step
   // clamps for the gear plate's C holes (setup_gear_plate.py draws the setup)
-  ["Heel block (shop fixture)", 2, "3/8″ × 1″ steel or 6061 flat bar", [25.4, 9.525, 22.5], [
-    ["front", "outline", rect(25.4, 22.5)],
+  ["Heel block (shop fixture)", 2, "3/8″ × 1″ steel or 6061 flat bar", [25.4, 9.525, 25.8], [
+    ["front", "outline", rect(25.4, 25.8)],
     ["top", "outline", rect(25.4, 9.525)],
     ["*", "note", "Goes under the back end of each step clamp when drilling the gear plate's C holes. See the setup sketch."],
-    ["*", "note", "The 0.886″ height is the one that matters: 0.87″ to 0.90″ is fine, level with the gear plate or slightly taller, and both blocks the same."],
-    ["*", "note", "Measure your finished gear plate first. If it isn't 0.866″ thick, make the blocks 0.005″ to 0.030″ taller than it is."],
-    ["*", "note", "1. Saw two pieces a little over 0.886″ long. Mill both ends square, with the two blocks side by side in the vise so they match."],
+    ["*", "note", "The 1.016″ height is the one that matters: slightly taller than the gear plate, and both blocks the same."],
+    ["*", "note", "Measure your finished gear plate first. Make the blocks 0.005″ to 0.030″ taller than it is thick."],
+    ["*", "note", "1. Saw two pieces a little over 1.016″ long. Mill both ends square, with the two blocks side by side in the vise so they match."],
     ["*", "note", "2. Break the edges."],
   ]],
 ];
