@@ -47,7 +47,7 @@ module ra_housing_xray() xray();
 // #8-32 hole depths, full diameter: the screw's reach plus the 4 or so tapered
 // threads on a plug tap, plus a little.
 tap_gear   = 13.97;  // 0.55": 5/8" screws reach 0.31" past the gear's flange
-tap_top    = 17.78;  // 0.70": 1-1/4" screws reach 0.43" through a 1" gear plate, 0.51" through 0.92"
+tap_top    = 17.78;  // 0.70": 1-1/4" screws reach 0.49" through the 0.94" gear plate
 tap_bottom = 15.75;  // 0.62": 3/4" screws reach 0.46"
 tap_end    = 14.73;  // 0.58": 3/4" screws reach 0.43"
 
@@ -55,6 +55,7 @@ tap_end    = 14.73;  // 0.58": 3/4" screws reach 0.43"
 // 70.2 circle instead of 71, so a second set sits between them.
 gear_turn  = 45;
 c_angles   = [15, 75, 105, 165, 195, 255, 285, 345];   // flange_thru + gear_turn
+heel_h     = 24.257; // 0.955", heel blocks: 0.005" to 0.030" over the plate
 old_c_pcd  = 70.23;  // 2.765", measured
 old_c_deep = 12.2;   // 0.48"
 
@@ -201,7 +202,7 @@ let(h = W/2,
         ["*", "note", "Clevis B (base drawings) bolts to the outside face; screws go in from inside the housing."],
         ] : [])])
 [
-  ["Gear plate", 1, "1″ × 5″ 6061-T6511 flat bar, full thickness", [W, W, ra_gear_t], [
+  ["Gear plate", 1, "1″ × 5″ 6061-T6511 flat bar", [W, W, ra_gear_t], [
     ["top", "outline", rect(W, W)],
     ["top", "hole", h, h, hd_body_d, "Ø{63.000}–{63.030} bore thru (63 H7: the gear's case fit)"],
     for (p = wall_pts) ["top", "hole", p[0] + h, p[1] + h, clr_8, str(CB8, " (into the walls)")],
@@ -212,8 +213,8 @@ let(h = W/2,
                                             str("NOT USED: the first C holes, too close to center (Ø{", old_c_pcd, "} circle). Leave them empty.")],
     ["*", "note", "As made: the first eight C holes, now D1–D8, came out on a 2.765″ circle instead of 2.795″ and don't fit the gear. The C holes here are a second set between them, so the gear, adapter and motor go in turned 45°. The plate and walls don't turn."],
     ["*", "note", "The underside, where the flange seats, sets the gear square. It has to be flat and free of burrs: the gear must not rock on it."],
-    ["*", "note", "Leave the 1″ plate at full thickness. The gear's center output face must stand above the top. The screws into the walls are #8-32 × 1-1/4″."],
-    ["*", "note", "1. Square to 4.331 × 4.331 in the vise. Leave the 1″ faces as they are if they are flat."],
+    ["*", "note", "The plate is 0.94″ thick as made. The gear's center output face must stand above the top. The screws into the walls are #8-32 × 1-1/4″."],
+    ["*", "note", "1. Square to 4.331 × 4.331 in the vise. As made it is 0.94″ thick; the exact thickness doesn't matter, but both faces have to be flat and parallel."],
     ["*", "note", "2. Top up, datum at its lower-left: drill #16 and counterbore B1–B10. Center drill the bore center (A) and drill a 1/2″ pilot through it."],
     ["*", "note", "3. Bore the gear seat true: chuck the plate in the lathe's 4-jaw with the jaws reversed, the gear face (the one the flange seats on) toward the tailstock, and indicate the pilot hole to run true. If that face isn't flat, skim it out to at least 3.3″ diameter. Then bore to Ø{63.000}–{63.030} with a boring bar, leaving {0.1} for two finishing passes and measuring with a bore gauge. If the plate won't chuck, use a boring head on the mill."],
     ["*", "note", "As made: the bore is 2.547″ (2.480″ was intended), about 0.035″ clear all around the gear. The gear face still sets it square and the C screws hold it. Only about 0.04″ is left between the C threads and the bore: use a sharp drill, clear chips often while tapping, and check the thin side for bulging or cracks."],
@@ -301,13 +302,13 @@ let(h = W/2,
   ]],
   // shop fixture, not part of the mount: holds up the back ends of the step
   // clamps for the gear plate's C holes (setup_gear_plate.py draws the setup)
-  ["Heel block (shop fixture)", 4, "3/8″ × 1″ steel or 6061 flat bar", [25.4, 9.525, 25.8], [
-    ["front", "outline", rect(25.4, 25.8)],
+  ["Heel block (shop fixture)", 4, "3/8″ × 1″ steel or 6061 flat bar", [25.4, 9.525, heel_h], [
+    ["front", "outline", rect(25.4, heel_h)],
     ["top", "outline", rect(25.4, 9.525)],
     ["*", "note", "Goes under the back end of each step clamp when drilling the gear plate's C holes. See the setup sketch."],
-    ["*", "note", "The 1.016″ height is the one that matters: slightly taller than the gear plate, and all four blocks the same."],
+    ["*", "note", "The 0.955″ height is the one that matters: slightly taller than the gear plate, and all four blocks the same."],
     ["*", "note", "Measure your finished gear plate first. Make the blocks 0.005″ to 0.030″ taller than it is thick."],
-    ["*", "note", "1. Saw four pieces a little over 1.016″ long. Mill both ends square, with the blocks side by side in the vise so they match."],
+    ["*", "note", "1. Saw four pieces a little over 0.955″ long. Mill both ends square, with the blocks side by side in the vise so they match."],
     ["*", "note", "2. Break the edges."],
   ]],
 ];

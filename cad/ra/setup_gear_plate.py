@@ -17,13 +17,13 @@ from drawings import Svg, header, write_notes  # noqa: E402
 
 IN = 25.4
 S = 0.66                         # drawing scale
-W, T = 110, 25.4                 # gear plate
+W, T = 110, 23.876               # gear plate
 BORE, SEAT, PCD = 63, 79, 71     # bore A, the gear's flange, the C circle
 TABLE = 3 * IN
 BOLT, BOLT_D = 60.5, 8           # bolt from center; M8
 NOSE, TAIL = 41.5, 77            # step clamp's ends from center
 CLAMP_W, CLAMP_T = 1 * IN, 0.5 * IN
-HEEL0, HEEL_T, HEEL_H = 66.3, 9.5, 25.8
+HEEL0, HEEL_T, HEEL_H = 66.3, 9.5, 24.257
 FIRST = {75: "18-3/4", 105: "26-1/4", 255: "63-3/4", 285: "71-1/4"}       # clear of the first clamps
 SECOND = {15: "93-3/4", 165: "131-1/4", 195: "138-3/4", 345: "176-1/4"}   # after the swap, still counting
 OLD, OLD_PCD = (30, 60, 120, 150, 210, 240, 300, 330), 70.23              # first C holes, not used

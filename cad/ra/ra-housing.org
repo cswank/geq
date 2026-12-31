@@ -14,7 +14,7 @@ Shop drawings (inches, one page per part, hole tables from a datum):
 A bolted box of 6061 plate, 110 × 110 × 132 mm.  Z is the RA axis, +Z
 toward the pole.
 
-- Gear plate (1″, left at full thickness) on top carries the gear the same way the Dec gear
+- Gear plate (0.94″ as made) on top carries the gear the same way the Dec gear
   plate does: ø63 H7 bore, flange seated on the underside with 8× #8-32.
   The output flange stands about 0.15″ above it (read 1.15″ from the flange
   seat); the 5 mm spacer and the Dec base plate sit on it, leaving ~8.8 mm between the Dec box and the RA gear plate.
@@ -33,7 +33,7 @@ toward the pole.
 
 | Part          | Qty | Finished (mm)      | Stock                 | Machine                                                                           |
 |---------------+-----+--------------------+-----------------------+-----------------------------------------------------------------------------------|
-| Gear plate    |   1 | 110 × 110 × 25.4   | 1" plate              | full thickness as made; bore, flat underside                                             |
+| Gear plate    |   1 | 110 × 110 × 23.9   | 1" plate              | 0.94″ thick as made; bore, flat underside                                         |
 | Cheek         |   2 | 110 × 95 × 12.7    | 1/2" plate            | mill; tap 3/8-16 for the pivot and lock bolt                                      |
 | End wall      |   2 | 84.6 × 95 × 10     | 1/2" plate            | mill; south one: cable hole, 4× #10-24 clear                                      |
 | Bottom        |   1 | 110 × 110 × 12     | 1/2" plate            | mill                                                                              |
@@ -60,7 +60,7 @@ jam nuts and two bronze thrust bearings).
 
 | Stock                                     | Cut                                | Makes                                                                                                                          |
 |-------------------------------------------+------------------------------------+--------------------------------------------------------------------------------------------------------------------------------|
-| 1″ × 5″ flat bar, 6″ long                 | one 5″ piece                       | Gear plate (4.331 × 4.331, full thickness)                                                                                     |
+| 1″ × 5″ flat bar, 6″ long                 | one 5″ piece                       | Gear plate (4.331 × 4.331 × 0.94″ as made)                                                                                     |
 | 1/2″ × 5″ flat bar, 24″ long              | 2 × 4-1/2″, 2 × 3-1/2″, 1 × 4-1/2″ | Side plates (4.331 × 3.740 × 0.500), end walls (3.331 × 3.740, faced to 0.394″), bottom plate (4.331 × 4.331, faced to 0.472″) |
 | 3-1/4″ round, 2″ long                     | —                                  | Motor adapter (Ø3.189 × 0.669″); the extra length is for the chuck                                                             |
 | 1-3/4″ round, 2″ long                     | —                                  | Output spacers ×2 (Ø1.496 × 0.197″), one RA, one Dec                                                                           |

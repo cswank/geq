@@ -39,7 +39,7 @@ flange_tapped = [45, 135, 225, 315];
 flange_thru   = [30, 60, 120, 150, 210, 240, 300, 330];
 
 gear_t   = 22;   // plate the gear seats in; must be < hd_body_len
-ra_gear_t = 25.4;  // the RA one as made: the 1" plate left at full thickness
+ra_gear_t = 23.876;  // 0.94", the RA one as made
 spacer_t = 5;    // under anything bolted to the output; clears the
                  // outer-ring screw heads                          VERIFY
 
