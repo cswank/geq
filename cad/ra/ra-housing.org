@@ -38,7 +38,7 @@ toward the pole.
 | End wall      |   2 | 84.6 × 95 × 10     | 1/2" plate            | mill; south one: cable hole, 4× #10-24 clear                                      |
 | Bottom        |   1 | 110 × 110 × 12     | 1/2" plate            | mill                                                                              |
 | Motor adapter |   1 | ø81 × 17           | ø3.25" round, 30 long | lathe: ø48 H7 pocket from one side, ø22 H7 boss pocket from the other — see below |
-| Shaft sleeve  |   1 | ø8 × 20, 5 mm bore | 8 mm h6 rod           | lathe: drill and ream 5 mm in one setup                                           |
+| Shaft sleeve  |   1 | ø8 × 20, 5 mm bore | 3/8″+ brass round     | lathe: OD, drill and ream 5 mm in one setup                                       |
 | Output spacer |   1 | ø38 × 5            | ø1.75" round          | lathe (listed with the Dec parts)                                                 |
 
 The two pilots on the adapter face opposite ways, so they can't be cut in
@@ -64,7 +64,7 @@ jam nuts and two bronze thrust bearings).
 | 1/2″ × 5″ flat bar, 24″ long              | 2 × 4-1/2″, 2 × 3-1/2″, 1 × 4-1/2″ | Side plates (4.331 × 3.740 × 0.500), end walls (3.331 × 3.740, faced to 0.394″), bottom plate (4.331 × 4.331, faced to 0.472″) |
 | 3-1/4″ round, 2″ long                     | —                                  | Motor adapter (Ø3.189 × 0.669″); the extra length is for the chuck                                                             |
 | 1-3/4″ round, 2″ long                     | —                                  | Output spacers ×2 (Ø1.496 × 0.197″), one RA, one Dec                                                                           |
-| 8 mm h6 drill rod or linear shaft, 100 mm | —                                  | Shaft sleeve (Ø8 × 20 mm)                                                                                                      |
+| 3/8″ or larger brass round (360), 2″ long | —                                  | Shaft sleeve (Ø8 × 20 mm)                                                                                                      |
 
 ** Purchased parts
 
