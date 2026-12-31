@@ -108,7 +108,7 @@ Lengths that changed after the first RA order.  Also in the table above.
 | 1/4″ end mill, center cutting   | M3 SHCS heads in the adapter, 0.433″ deep               |
 | 5/16″ end mill, center cutting  | #8 head pockets and M4 counterbores in the adapter, 0.177″ deep |
 | 7/32″, 13/32″, 5/8″ drills   | clevis B holes, spacer center, cable hole               |
-| 5 mm reamer                  | shaft sleeve bore                                       |
+| #12 drill (0.189″; or 3/16″), 5 mm reamer | shaft sleeve bore                         |
 | 6″ rotary table, 2 step clamps | gear plate C holes, with two heel blocks (sheet 9)     |
 | Boring bar                   | gear bore (2.480–2.481″) and the adapter's pockets      |
 

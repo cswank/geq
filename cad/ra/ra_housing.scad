@@ -270,7 +270,7 @@ let(h = W/2,
     ["top", "outline", circ(hd_wg_bore)],
     ["top", "hole", 0, 0, 5, str("5 mm H7 ream thru (5 mm reamer, 0.1969″–0.1973″; fits the motor shaft), {", sleeve_len, "} long")],
     ["*", "note", "Drill and ream in one setup so the bore runs true to the OD.  Loctite 641 onto the motor shaft."],
-    ["*", "note", "1. Lathe: grip the 8 mm rod in a collet or the 3-jaw with 1″ sticking out. Face, center drill, drill 4.8 mm about {25} deep, and ream 5 mm."],
+    ["*", "note", "1. Lathe: grip the 8 mm rod in a collet or the 3-jaw with 1″ sticking out. Face, center drill, drill #12 (0.189″; 3/16″ also works) about {25} deep, and ream 5 mm."],
     ["*", "note", "2. Part off at {20} and break the edges."],
   ]],
   ["Output spacer (datum at center)", 2, "1-3/4″ 6061 round", [hd_out_face_d, hd_out_face_d, spacer_t], [
