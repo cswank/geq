@@ -2,8 +2,8 @@
 <rect width="100%" height="100%" fill="white"/>
 <line x1="8.000" y1="25.000" x2="271.400" y2="25.000" stroke="black" stroke-width="0.4"/>
 <text x="8.000" y="10.000" font-size="5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Gear plate: clamping for the C holes</text>
-<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Two step clamps on the 6″ rotary table, underside up. Scale 1:1.5</text>
-<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Sheet 1, steps 4 to 7</text>
+<text x="8.000" y="16.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">Two pairs of step clamps on the 6″ rotary table, underside up. Scale 1:1.5</text>
+<text x="8.000" y="21.500" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Sheet 1, steps 4 to 8</text>
 <text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — ra housing setup</text>
 <circle cx="68.000" cy="86.000" r="50.292" fill="#dddddd" stroke="black" stroke-width="0.35"/>
 <line x1="46.880" y1="86.000" x2="17.708" y2="86.000" stroke="#999999" stroke-width="5.94"/>
@@ -23,22 +23,34 @@
 <circle cx="35.000" cy="69.500" r="1.485" fill="white" stroke="black" stroke-width="0.2"/>
 <circle cx="101.000" cy="102.500" r="1.485" fill="white" stroke="black" stroke-width="0.2"/>
 <circle cx="101.000" cy="69.500" r="1.485" fill="white" stroke="black" stroke-width="0.2"/>
-<circle cx="88.291" cy="74.285" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="81.718" y="78.980" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">30°</text>
-<circle cx="79.715" cy="65.709" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="75.920" y="73.182" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">60°</text>
-<circle cx="56.285" cy="65.709" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="60.080" y="73.182" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">120°</text>
-<circle cx="47.709" cy="74.285" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="54.282" y="78.980" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">150°</text>
-<circle cx="47.709" cy="97.715" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="54.282" y="94.820" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">210°</text>
-<circle cx="56.285" cy="106.291" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="60.080" y="100.618" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">240°</text>
-<circle cx="79.715" cy="106.291" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="75.920" y="100.618" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">300°</text>
-<circle cx="88.291" cy="97.715" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
-<text x="81.718" y="94.820" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">330°</text>
+<circle cx="88.071" cy="74.412" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="79.588" cy="65.929" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="56.412" cy="65.929" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="47.929" cy="74.412" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="47.929" cy="97.588" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="56.412" cy="106.071" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="79.588" cy="106.071" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="88.071" cy="97.588" r="1.139" fill="white" stroke="black" stroke-width="0.2"/>
+<circle cx="74.064" cy="63.368" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
+<text x="72.100" y="71.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">75°</text>
+<circle cx="61.936" cy="63.368" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
+<text x="63.900" y="71.600" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">105°</text>
+<circle cx="61.936" cy="108.632" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
+<text x="63.900" y="102.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">255°</text>
+<circle cx="74.064" cy="108.632" r="1.139" fill="black" stroke="black" stroke-width="0.35"/>
+<text x="72.100" y="102.200" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">285°</text>
+<circle cx="90.632" cy="79.936" r="1.139" fill="#888888" stroke="black" stroke-width="0.35"/>
+<text x="83.300" y="82.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">15°</text>
+<circle cx="45.368" cy="79.936" r="1.139" fill="#888888" stroke="black" stroke-width="0.35"/>
+<text x="52.700" y="82.800" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">165°</text>
+<circle cx="45.368" cy="92.064" r="1.139" fill="#888888" stroke="black" stroke-width="0.35"/>
+<text x="52.700" y="91.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">195°</text>
+<circle cx="90.632" cy="92.064" r="1.139" fill="#888888" stroke="black" stroke-width="0.35"/>
+<text x="83.300" y="91.000" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">345°</text>
+<rect x="59.618" y="113.390" width="16.764" height="23.430" fill="none" stroke="black" stroke-width="0.35" stroke-dasharray="2,1.2"/>
+<circle cx="68.000" cy="125.930" r="2.640" fill="none" stroke="black" stroke-width="0.25" stroke-dasharray="1.2,0.8"/>
+<rect x="59.618" y="35.180" width="16.764" height="23.430" fill="none" stroke="black" stroke-width="0.35" stroke-dasharray="2,1.2"/>
+<circle cx="68.000" cy="46.070" r="2.640" fill="none" stroke="black" stroke-width="0.25" stroke-dasharray="1.2,0.8"/>
 <rect x="17.180" y="77.618" width="23.430" height="16.764" fill="#c9c9c9" stroke="black" stroke-width="0.5"/>
 <circle cx="28.070" cy="86.000" r="5.280" fill="white" stroke="black" stroke-width="0.3"/>
 <circle cx="28.070" cy="86.000" r="2.640" fill="#555555" stroke="black" stroke-width="0.35"/>
@@ -55,7 +67,8 @@
 <polygon points="107.930,142.232 105.930,141.632 105.930,142.832" fill="black"/>
 <text x="87.965" y="141.432" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">2.38″</text>
 <text x="68.000" y="149.232" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">FROM ABOVE, table at 0°, plate underside up</text>
-<text x="68.000" y="153.232" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">Dashed circle: the gear seat, keep the clamps off it</text>
+<text x="68.000" y="153.232" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">Black: first four. Gray: after the clamp swap. White: old holes, not used.</text>
+<text x="68.000" y="156.732" font-size="2.5" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">Dashed: second pair of clamps, and the gear seat (keep clamps off it)</text>
 <rect x="156.708" y="84.000" width="100.584" height="14.520" fill="#dddddd" stroke="black" stroke-width="0.35"/>
 <line x1="156.708" y1="92.580" x2="257.292" y2="92.580" stroke="black" stroke-width="0.2" stroke-dasharray="1.5,1"/>
 <rect x="170.700" y="67.236" width="15.510" height="16.764" fill="#f6f6f6" stroke="black" stroke-width="0.5"/>
@@ -82,26 +95,30 @@
 <polygon points="234.390,43.080 232.390,42.480 232.390,43.680" fill="black"/>
 <text x="220.695" y="42.280" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="normal">1.60″ min</text>
 <text x="207.000" y="110.520" font-size="2.8" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">FROM THE SIDE</text>
-<text x="8.000" y="168.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Clamping</text>
-<text x="8.000" y="171.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Clamps go at the middle of opposite sides, along two opposite T-slots. If two</text>
-<text x="10.500" y="174.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">don't feel solid, use all four slots.</text>
-<text x="8.000" y="178.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Tip of each clamp between 1.60″ and 2.10″ from center. The gear seat ends at</text>
-<text x="10.500" y="181.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.555″.</text>
-<text x="8.000" y="185.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• The heel block sits past the bolt, with solid table under it on both sides of</text>
-<text x="10.500" y="188.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the slot.</text>
-<text x="8.000" y="192.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Card or thin aluminum under the tip protects the plate.</text>
-<text x="146.000" y="126.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">C holes, turns from 0° (4° a turn)</text>
-<text x="146.000" y="129.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 30° = 7-1/2 turns</text>
-<text x="146.000" y="133.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 60° = 15 turns</text>
-<text x="146.000" y="136.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 120° = 30 turns</text>
-<text x="146.000" y="140.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 150° = 37-1/2 turns</text>
-<text x="146.000" y="144.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 210° = 52-1/2 turns</text>
-<text x="146.000" y="147.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 240° = 60 turns</text>
-<text x="146.000" y="151.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 300° = 75 turns</text>
-<text x="146.000" y="154.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 330° = 82-1/2 turns</text>
+<text x="8.000" y="170.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Clamping</text>
+<text x="8.000" y="173.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• First pair at the middle of opposite sides, along two opposite T-slots.</text>
+<text x="8.000" y="177.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• To swap: put the second pair on the open sides and tighten it, then take the</text>
+<text x="10.500" y="180.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">first pair off.</text>
+<text x="8.000" y="184.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Tip of each clamp between 1.60″ and 2.10″ from center. The gear seat ends at</text>
+<text x="10.500" y="187.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1.555″.</text>
+<text x="8.000" y="190.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• The heel block sits past the bolt, with solid table under it on both sides of</text>
+<text x="10.500" y="194.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">the slot.</text>
+<text x="8.000" y="197.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Card or thin aluminum under the tip protects the plate.</text>
+<text x="146.000" y="126.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">1. Turns from 0°</text>
+<text x="146.000" y="129.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 75° = 18-3/4 turns</text>
+<text x="146.000" y="133.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 105° = 26-1/4 turns</text>
+<text x="146.000" y="136.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 255° = 63-3/4 turns</text>
+<text x="146.000" y="140.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 285° = 71-1/4 turns</text>
+<text x="206.000" y="126.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">2. After the swap, counting on</text>
+<text x="206.000" y="129.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 15° = 93-3/4 turns</text>
+<text x="206.000" y="133.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 165° = 131-1/4 turns</text>
+<text x="206.000" y="136.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 195° = 138-3/4 turns</text>
+<text x="206.000" y="140.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• 345° = 176-1/4 turns</text>
 <text x="146.000" y="168.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Drilling</text>
 <text x="146.000" y="171.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Leave about 1-3/4″ of #29 drill out of the chuck, so the chuck stays above the</text>
 <text x="148.500" y="174.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">bolts at full depth.</text>
 <text x="146.000" y="178.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Raise the drill above the bolts before every turn of the table.</text>
-<text x="146.000" y="182.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• At 0° and 180° a clamp is under the drill. Don't lower it there.</text>
+<text x="146.000" y="182.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Don't do the gray four with the first clamps on: the chuck hits them.</text>
+<text x="146.000" y="185.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Moving out in Y instead of X? Then 3-3/4, 41-1/4, 48-3/4, 86-1/4 first; swap;</text>
+<text x="148.500" y="188.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">108-3/4, 116-1/4, 153-3/4, 161-1/4.</text>
 </svg>
