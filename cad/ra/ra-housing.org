@@ -148,8 +148,10 @@ Clearance/counterbores as for Dec: #8 — 0.177" hole, 5/16" × 0.18" deep.
    0.034″ shims in the gap, tighten the screws to 30 in-lb in a star
    pattern over two or three passes, and pull the shims.  30 instead of
    40 because only about 0.04″ is left between those threads and the bore.
-2. Sleeve onto the motor shaft (Loctite 641); motor onto the adapter (M3
-   heads sit in the floor of the spigot pocket).
+2. Sleeve onto the motor shaft with Loctite 641: dry fit, degrease, motor
+   shaft up, sleeve flush with the shaft's tip, 24 hours to cure (sheet 7).
+   Then the motor onto the adapter (M3 heads sit in the floor of the spigot
+   pocket).
 3. Adapter + motor onto the gear flange.  Line the sleeve up with the wave
    generator bore and slide it home.  Then turn the motor to bring each hub
    set screw to the access hole in the adapter's side and tighten it; the
