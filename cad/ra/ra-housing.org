@@ -84,18 +84,19 @@ jam nuts and two bronze thrust bearings).
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 1-1/4″   |   10 | gear plate → walls                                                                           |
 | Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 3/4″     |   22 | side plates → end walls (12), bottom → walls (10)                                            |
 | Alloy Steel Socket Head Screw, class 12.9 | M4 × 0.7 × 20 mm |    4 | motor adapter → gear flange (4.5 N·m)                                                        |
-| Alloy Steel Socket Head Screw, class 12.9 | M3 × 0.5 × 12 mm |    4 | motor → motor adapter (0.236″ into the motor)                                                |
+| Alloy Steel Socket Head Screw, class 12.9 | M3 × 0.5 × 10 mm |    4 | motor → motor adapter (12 mm left a gap)                                                     |
 | Alloy Steel Socket Head Screw, class 12.9 | M5 × 0.8 × 20 mm |    6 | Dec base plate → RA output, through the spacer (10.8 N·m); also in the Dec notes, order once |
 | Dowel Pin, alloy steel                    | 10 mm × 20 mm    |    1 | Dec base plate → RA output center bore; also in the Dec notes                                |
 
-** Carry-over from the base order
+** Next McMaster order
 
-Missed in the base McMaster order; add them to this one.
+Lengths that changed after the first RA order.  Also in the table above.
 
-| Search                                        | Spec                         | Need | Where                         |
-|-----------------------------------------------+------------------------------+------+-------------------------------|
-| Medium-Strength Steel Hex Head Screw, Grade 5 | 3/8″-16 × 8″, fully threaded |    1 | latitude adjusting screw      |
-| Oil-Embedded Bronze Thrust Bearing            | 3/8″ shaft, 1/16″ thick      |    2 | either side of swivel block A |
+| Search                                    | Spec             | Need | Where                                            |
+|-------------------------------------------+------------------+------+--------------------------------------------------|
+| Black-Oxide Alloy Steel Socket Head Screw | #8-32 × 1-1/4″   |   10 | gear plate → walls (replaces the 1″)             |
+| Alloy Steel Socket Head Screw, class 12.9 | M4 × 0.7 × 20 mm |    4 | motor adapter → gear flange (replaces the 25 mm) |
+| Alloy Steel Socket Head Screw, class 12.9 | M3 × 0.5 × 10 mm |    4 | motor → motor adapter (replaces the 12 mm)       |
 
 ** Tools
 
@@ -126,7 +127,7 @@ Missed in the base McMaster order; add them to this one.
 |--------------------------+-----------------------------------+-----+-----------+----------------------------|
 | Gear flange → gear plate | #8-32 × 5/8                       |   8 | #29       | 30 in-lb (3.4 Nm), as made |
 | Adapter → gear flange    | M4 × 20                           |   4 | (gear)    | 4.5 Nm                     |
-| Motor → adapter          | M3 × 12                           |   4 | (motor)   | snug                       |
+| Motor → adapter          | M3 × 10                           |   4 | (motor)   | snug                       |
 | Gear plate → walls       | #8-32 × 1-1/4                     |  10 | #29       | snug                       |
 | Cheeks → end walls       | #8-32 × 3/4                       |  12 | #29       | snug                       |
 | Bottom → walls           | #8-32 × 3/4                       |  10 | #29       | snug                       |
