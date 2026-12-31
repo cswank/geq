@@ -56,6 +56,7 @@ adapter_t   = 17;
 motor_face  = -hd_flange_t - adapter_t;   // shaft tip lands ~13 mm inside the hub
 m3_cbore    = 3.5;
 m3_cbore_d  = 6.35;  // 1/4" end mill; the M3 heads are 5.5
+head_cbore_d = 7.94; // 5/16" end mill: #8 head pockets and M4 counterbores
 sleeve_len  = 20;
 
 // ---------------------------------------------------------------- parts
@@ -128,7 +129,7 @@ module bottom() {
 module adapter() {
     translate([0, 0, -hd_flange_t]) difference() {
         translate([0, 0, -adapter_t]) cylinder(d = pilot_disk_d, h = adapter_t);
-        pilot_disk_cuts(adapter_t);
+        pilot_disk_cuts(adapter_t, head_cbore_d);
         translate([0, 0, -adapter_t]) {
             hole(16, adapter_t);                                          // shaft and sleeve
             hole(nema_boss, 2.5);                                         // ø22 H7
@@ -245,7 +246,7 @@ let(h = W/2,
     ["top", "outline", circ(pilot_disk_d)],
     ["top", "hole", 0, 0, hd_spigot_d, str("Ø{48.000}–{48.025} pocket × {", pilot_recess, "} deep (48 H7: the gear's input spigot; the depth clears its hub)")],
     ["top", "hole", 0, 0, 16, "Ø5/8 drill thru, then bore true, Ø0.640 max (shaft and sleeve)"],
-    for (p = at(flange_thru, hd_pcd)) ["top", "hole", p[0], p[1], 7.5, "Ø{7.5} × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
+    for (p = at(flange_thru, hd_pcd)) ["top", "hole", p[0], p[1], head_cbore_d, "Ø5/16″ × {4.5} deep pockets (clear the gear plate's #8 screw heads)"],
     for (p = at(flange_tapped, hd_pcd)) ["top", "hole", p[0], p[1], 4.5, "Ø0.177 (#16 drill) thru, M4 into the gear flange"],
     for (u = [-1, 1], v = [-1, 1]) ["top", "hole", u*nema_holes/2, v*nema_holes/2, 3.4,
         str("Ø0.136 (#29 drill) thru, cbore Ø{", m3_cbore_d, "} × {", pilot_recess + m3_cbore, "} deep from the gear face (M3 into the motor)")],
@@ -253,13 +254,13 @@ let(h = W/2,
     ["front", "hole", pilot_disk_d/2, adapter_t - hd_set_h, access_d, "Ø{5} (#9 drill) through this wall into the pocket (hex key to the hub's set screws)"],
     ["bottom", "outline", circ(pilot_disk_d)],
     ["bottom", "hole", 0, 0, nema_boss, "Ø{22.000}–{22.021} pocket × {2.5} deep (22 H7: the NEMA 17 boss)"],
-    for (p = at(flange_tapped, hd_pcd)) ["bottom", "hole", p[0], -p[1], 7.5, "cbore Ø{7.5} × {4.5} deep for the M4 heads"],
+    for (p = at(flange_tapped, hd_pcd)) ["bottom", "hole", p[0], -p[1], head_cbore_d, "cbore Ø5/16″ × {4.5} deep for the M4 heads"],
     ["*", "note", "Lathe: cut the gear face, OD, Ø{48} pocket A and bore B in one setup, so they all run true to each other. After the flip A faces the chuck; the OD or B stands in for it."],
-    ["*", "note", "The gear's flange has four groups of holes, 90° apart: an M4 hole with a Ø{7.5} pocket 15° either side of it, all on a Ø{71} circle."],
+    ["*", "note", "The gear's flange has four groups of holes, 90° apart: an M4 hole with a Ø5/16″ pocket 15° either side of it, all on a Ø{71} circle."],
     ["*", "note", str("1. Lathe, 3-jaw, gear side out, all without unchucking: face; turn the OD to Ø3.189 for a little over {", adapter_t, "} of length; bore pocket A to {48.000}–{48.025}, {", pilot_recess, "} deep; drill B 5/8 through, then bore it lightly so it runs true (clearance only, up to Ø0.640 is fine). Saw or part off a little long.")],
     ["*", "note", str("2. Flip into the 4-jaw, motor side out, shim under the jaws, with the gear face seated flat on the jaw steps or parallels. Indicate the exposed OD or bore B to under {0.01} TIR. Face to {", adapter_t, "} long and bore the Ø{22} pocket for the motor boss to {22.000}–{22.021}, {2.5} deep.")],
-    ["*", "note", str("3. Mill, gear side up, centered under the spindle or on the rotary table: the eight C pockets, the four D holes (#16 through) and the four E holes. Plunge the E counterbores with a center-cutting 1/4″ end mill, {", pilot_recess + m3_cbore, "} deep from the gear face; they cut four shallow scallops in the pocket wall so the M3 heads can get in.")],
-    ["*", "note", "4. Motor side up: clock a D hole under the spindle and counterbore the four holes for the M4 heads."],
+    ["*", "note", str("3. Mill, gear side up, centered under the spindle or on the rotary table: the eight C pockets (center-cutting 5/16″ end mill, {4.5} deep), the four D holes (#16 through) and the four E holes. Plunge the E counterbores with a center-cutting 1/4″ end mill, {", pilot_recess + m3_cbore, "} deep from the gear face; they cut four shallow scallops in the pocket wall so the M3 heads can get in.")],
+    ["*", "note", "4. Motor side up: clock a D hole under the spindle and counterbore the four holes for the M4 heads with the same 5/16″ end mill, {4.5} deep."],
     ["*", "note", "5. Stand it on edge in a V-block with the wide gap between two C pockets up (the front view), and drill the access hole into the pocket. Deburr inside."],
     ["*", "note", INDEX_HOW],
     ["*", "note", "Indexing C (X {35.5} from center): C at 30°, 60°, 120°, 150°, 210°, 240°, 300°, 330° = 7-1/2, 15, 30, 37-1/2, 52-1/2, 60, 75, 82-1/2 turns from 0°. 90 turns comes back to 0°."],

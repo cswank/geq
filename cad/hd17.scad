@@ -92,12 +92,13 @@ module spacer() {
 // The top of a pilot disk: the ø48 spigot pocket, pockets for the heads of
 // the screws that hold the gear in its plate, and M4 counterbored holes
 // into the flange, and a radial hole to the hub's set screws.  Subtract from
-// a disk of thickness t whose top is z = 0.
-module pilot_disk_cuts(t) {
+// a disk of thickness t whose top is z = 0.  head_d is the pocket and
+// counterbore diameter.
+module pilot_disk_cuts(t, head_d = 7.5) {
     translate([0, 0, -pilot_recess]) hole(hd_spigot_d, pilot_recess);          // ø48 H7
-    translate([0, 0, -4.5]) at_angles(flange_thru, hd_pcd) hole(7.5, 4.5);  // #8 heads
+    translate([0, 0, -4.5]) at_angles(flange_thru, hd_pcd) hole(head_d, 4.5);  // #8 heads
     at_angles(flange_tapped, hd_pcd) mirror([0, 0, 1])
-        cbore_hole(4.5, 7.5, 4.5, t);                                          // M4 into the flange
+        cbore_hole(4.5, head_d, 4.5, t);                                         // M4 into the flange
     translate([0, 0, -hd_set_h]) rotate([90, 0, 0]) hole(access_d, pilot_disk_d/2);
 }
 
