@@ -47,7 +47,7 @@ Overall about 4.41 × 4.09 × 4.88″, Dec axis 2.126″ above the base bottom.
 | Bearing carrier |   1 | Ø3.189 × 1.063           | Ø3-1/4″ round, 2″ long   | lathe, one setup; mill the holes         |
 | Output spacer   |   2 | Ø1.496 × 0.197           | Ø1-3/4″ round            | lathe (one for RA, one for Dec)          |
 | Input shaft     |   1 | 2.663 long               | 8 mm h6 linear rod       | cut to length, mill a D flat             |
-| CW shaft        |   1 | 8.000 long               | 3/4″ steel rod, 9″       | lathe: 5/8-11 end, 1/4-20 in the free end |
+| CW shaft        |   1 | 8.000 long               | 3/4″ 12L14 rod, 9″       | lathe: 5/8-11 end, 1/4-20 in the free end |
 
 * Critical fits
 
@@ -55,7 +55,7 @@ Overall about 4.41 × 4.09 × 4.88″, Dec axis 2.126″ above the base bottom.
 |-----------------------------+-----------------+------------------------------------+---------------------------------------|
 | Gear plate bore             | 2.4803–2.4815   | square to the inner face within 0.0006 | bore and face in one setup        |
 | Carrier spigot pocket       | 1.8898–1.8908   |                                    | same setup as the bearing bore        |
-| Carrier bearing bore        | 0.8661–0.8669   | coaxial to the spigot pocket within 0.0004 | same setup; Loctite 641 on the races |
+| Carrier bearing bore        | 0.8661–0.8669   | coaxial to the spigot pocket within 0.0004 | same setup; Loctite 609 on the races |
 | Base dowel hole             | 10 mm (0.3937)  | ream                               | 10 mm dowel into the RA output bore   |
 
 Spacer and plate thicknesses aren't critical; the box can be shimmed to
@@ -144,7 +144,7 @@ saw-blank size (finished plus 1/16″ a side).
 
 | Stock                              | Makes                                         |
 |------------------------------------+-----------------------------------------------|
-| 3/4″ 1144 Stressproof or 303 stainless rod, 9″ | Counterweight shaft (8″ overall)  |
+| 3/4″ 12L14 rod, 9″ (on hand)       | Counterweight shaft (8″ overall)              |
 
 ** Purchased parts
 
@@ -158,7 +158,7 @@ saw-blank size (finished plus 1/16″ a side).
 | GT2 closed belt, 172 mm, 86 teeth, 6 mm wide (McMaster 7947K725), and a spare | 1 + 1 |
 | 8 mm shaft collar                                                |   1 |
 | Counterweight with a 3/4″ bore, about 11–18 lb total             | as needed |
-| Harmonic Grease SK-2,  Loctite 242 and 641 (shared with RA)      |   — |
+| Harmonic Grease SK-2,  Loctite 242 and 609 (shared with RA)      |   — |
 
 ** Hardware (McMaster search terms)
 

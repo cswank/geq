@@ -152,7 +152,7 @@ module adapter() {
 }
 
 // 5 mm motor shaft -> 8 mm wave generator bore.  Drill and ream in one
-// setup from 8 mm h6 rod; Loctite 641 onto the motor shaft.
+// setup from brass round; Loctite 609 onto the motor shaft.
 module sleeve() {
     translate([0, 0, motor_face + nema_shaft - sleeve_len]) difference() {
         cylinder(d = hd_wg_bore, h = sleeve_len);
@@ -288,7 +288,7 @@ let(h = W/2,
     ["*", "note", "1. Lathe: chuck the brass with about 1.1″ sticking out. Face, center drill, drill #12 (0.189″; 3/16″ also works) about {25} deep, holding the drill back so it doesn't grab, and ream 5 mm. Turn the OD for a little over {20}, with light cuts at the end."],
     ["*", "note", "2. Try the motor shaft in the bore before parting: it should slide in by hand with no wobble. Part off at {20} and break the edges."],
     ["*", "note", "3. Dry fit the sleeve on the motor shaft and in the gear's hub. File two flats, a few thousandths deep, where the hub's set screws land, so burrs can't lock it in the hub. Clean the shaft and bore with acetone and let them dry."],
-    ["*", "note", str("4. Motor standing shaft up, so none runs into its bearing: a thin ring of Loctite 641 around the upper half of the shaft and a little in the bore. Twist the sleeve on until its end is flush with the shaft's tip, {", nema_shaft - sleeve_len, "} off the motor face with a {", nema_shaft, "} shaft. Wipe off the extra at once.")],
+    ["*", "note", str("4. Motor standing shaft up, so none runs into its bearing: a thin ring of Loctite 609 around the upper half of the shaft and a little in the bore. Twist the sleeve on until its end is flush with the shaft's tip, {", nema_shaft - sleeve_len, "} off the motor face with a {", nema_shaft, "} shaft. Wipe off the extra at once.")],
     ["*", "note", "5. Leave it 24 hours before loading it. Treat the joint as permanent: the heat to undo it could damage the motor. Tighten the hub's two set screws on the flats, snug, not hard."],
   ]],
   ["Output spacer (datum at center)", 2, "1-3/4″ 6061 round", [hd_out_face_d, hd_out_face_d, spacer_t], [

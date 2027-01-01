@@ -74,7 +74,7 @@ jam nuts and two bronze thrust bearings).
 | NEMA 17 stepper, 48 mm body, ~0.45–0.55 Nm, 5 mm × 24 mm shaft |      1 |
 | Rubber grommet for a 5/8″ hole (motor cable, south end wall)   |      1 |
 | Harmonic Grease SK-2 (size 17 and smaller; confirm with HD)    |      1 |
-| Loctite 242 (screws) and 641 (sleeve onto the motor shaft)     | 1 each |
+| Loctite 242 (screws) and 609 (sleeve onto the motor shaft)     | 1 each |
 
 ** Hardware (McMaster search terms)
 
@@ -119,7 +119,7 @@ Lengths that changed after the first RA order.  Also in the table above.
 | Gear plate bore       | ø63 H7 | +0.030/0; as made 2.547″, see Assembly 1 |
 | Adapter spigot pocket | ø48 H7 | +0.025/0                      |
 | Adapter motor pocket  | ø22 H7 | +0.021/0; coaxial to ø48 0.01 |
-| Sleeve bore           | ø5 H7  | ream; Loctite 641 to shaft    |
+| Sleeve bore           | ø5 H7  | ream; Loctite 609 to shaft    |
 
 * Fasteners (alloy SHCS, Loctite 242)
 
@@ -152,7 +152,7 @@ Clearance/counterbores as for Dec: #8 — 0.177" hole, 5/16" × 0.18" deep.
    0.034″ shims in the gap, tighten the screws to 30 in-lb in a star
    pattern over two or three passes, and pull the shims.  30 instead of
    40 because only about 0.04″ is left between those threads and the bore.
-2. Sleeve onto the motor shaft with Loctite 641: dry fit, degrease, motor
+2. Sleeve onto the motor shaft with Loctite 609: dry fit, degrease, motor
    shaft up, sleeve flush with the shaft's tip, 24 hours to cure (sheet 7).
    Then the motor onto the adapter (M3 heads sit in the floor of the spigot
    pocket).
