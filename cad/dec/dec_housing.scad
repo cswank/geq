@@ -38,8 +38,9 @@ ra_x    = -inner_len/2;          // RA axis position on the base plate
 carrier_t = 27;
 brg_d = 22; brg_w = 7; brg_gap = 2;   // 2x 608-2RS
 
-belt_c     = 43.1;  // 20T/60T GT2 on a 170 mm closed belt
-belt_x     = -70;   // belt centerplane
+belt_c     = 44.15; // 20T/60T GT2 on a 172 mm closed belt; the slots take 168 to 176
+shaft_end  = -73;   // input shaft's far end, 1 mm off the counterweight plate
+belt_x     = shaft_end + 4.75;   // belt centerplane: the 60T's flat end is flush with the shaft's
 motor_z    = axis_z + belt_c;
 
 // ---------------------------------------------------------------- helpers
@@ -129,7 +130,7 @@ module carrier() {
 }
 
 module shaft() {
-    len = -belt_x + 3 - (hd_input_len - 9);   // ~9 mm into the wave generator
+    len = -shaft_end - (hd_input_len - 9);   // ~9 mm into the wave generator
     translate([-(hd_input_len - 9), 0, 0]) on_axis() mirror([0, 0, 1]) difference() {
         cylinder(d = hd_wg_bore, h = len);
         translate([hd_wg_bore/2 - 0.7, -5, -e]) cube([2, 10, 12]);           // D flat
@@ -144,8 +145,21 @@ module motor() { translate([-inner_len - cw_t, 0, motor_z]) rotate([0, 90, 0]) r
 
 module pulleys() {
     color("gold") {
-        translate([belt_x, 0, axis_z]) rotate([0, 90, 0]) cylinder(d = 38.2, h = 7, center = true);
-        translate([belt_x, 0, motor_z]) rotate([0, 90, 0]) cylinder(d = 12.7, h = 7, center = true);
+        // 60T: 40.4 over the flanges, 18 long, hub (about 25) toward the gear
+        translate([shaft_end, 0, axis_z]) rotate([0, 90, 0]) difference() {
+            union() {
+                cylinder(d = 37.5, h = 9.5);
+                for (z = [0, 8.25]) translate([0, 0, z]) cylinder(d = 40.4, h = 1.25);
+                cylinder(d = 25, h = 18);
+            }
+            translate([0, 0, -e]) cylinder(d = hd_wg_bore, h = 18 + 2*e);
+        }
+        // 20T, McMaster 3684N12: 15 OD, 16 long, 15 hub toward the motor, in the boss slot
+        translate([belt_x, 0, motor_z]) rotate([0, 90, 0]) {
+            translate([0, 0, -3.5]) cylinder(d = 12.2, h = 7);
+            translate([0, 0, 3.5]) cylinder(d = 15, h = 1.2);
+            translate([0, 0, -11.3]) cylinder(d = 15, h = 7.8);
+        }
     }
     color("orange") translate([belt_x, 0, 0]) hull() {
         translate([0, 0, axis_z]) rotate([0, 90, 0]) cylinder(d = 39.5, h = 6, center = true);
@@ -180,7 +194,7 @@ let(h = W/2,
     ring = function(pcd, a0) [for (i = [0:5]) let(a = a0 + 60*i) [pcd/2*cos(a), pcd/2*sin(a)]],
     at = function(as, pcd) [for (a = as) [pcd/2*cos(a), pcd/2*sin(a)]],
     // a part on the Dec axis: local (r cos a, r sin a) is world (Y, Z - axis_z)
-    shaft_len = -belt_x + 3 - (hd_input_len - 9))
+    shaft_len = -shaft_end - (hd_input_len - 9))
 [
   ["Gear plate", 1, "1″ × 5″ 6061-T6511 flat bar, 5″ long, faced to 0.866″", [W, gear_h, gear_t], [
     ["outer", "outline", rect(W, gear_h)],
@@ -207,6 +221,7 @@ let(h = W/2,
     for (y = [-20, 20]) ["outer", "hole", h + y, base_t/2, clr_10, str(CB10, " (into the base plate)")],
     for (s = [-1, 1], z = zs) ["outer", "hole", h + s*sy, z, clr_8, str(CB8, " (into the side plates)")],
     ["*", "note", "The motor bolts to this outer face; its M3 screws go in from inside the box."],
+    ["*", "note", "Slots B and C are centered on the 172 mm belt (McMaster 7947K725). The 20T pulley goes on the motor shaft with its hub toward the motor, inside slot B; tighten its set screw before the motor goes on."],
     ["*", "note", "1. Square to 4.094 × 4.882 and face to 0.630″."],
     ["*", "note", "2. Outer face up, datum at its lower-left: spot, drill 17/32 and tap A 5/8-11 through. Start the tap in the mill to keep it square, then finish by hand."],
     ["*", "note", "3. Motor boss slot B: drill a 7/8″ hole at each end center, then mill out between them to the 0.945″ width with a 1/2″ end mill."],
@@ -260,7 +275,7 @@ let(h = W/2,
   ["Input shaft", 1, "8 mm h6 drill rod or linear shaft", [shaft_len, hd_wg_bore, hd_wg_bore], [
     ["front", "outline", rect(shaft_len, hd_wg_bore)],
     ["front", "rect", 0, hd_wg_bore - 0.7, 12, hd_wg_bore, "D-flat {0.7} deep × {12} long at the gear end (wave generator set screw)"],
-    ["*", "note", str("Cut to {", shaft_len, "}.  The 60T pulley goes on the far end, the shaft collar against the inner bearing.")],
+    ["*", "note", str("Cut to {", shaft_len, "}.  The 60T pulley goes on the far end, hub toward the gear and its flat end flush with the end of the shaft, {1} off the counterweight plate. The shaft collar goes against the inner bearing.")],
     ["*", "note", str("1. Cut the 8 mm rod a little long, face both ends to {", shaft_len, "} in the lathe, and chamfer them.")],
     ["*", "note", "2. Hold it in a V-block in the vise and mill the D-flat A, {0.7} deep × {12} long."],
   ]],

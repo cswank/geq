@@ -25,8 +25,8 @@ A bolted box of 6061 plate.  +X is the Dec axis toward the saddle.
 - Bearing carrier pilots on the gear's Ø1.890″ input spigot and bolts to
   the flange's tapped M4 holes, so the 8 mm input shaft runs true to the
   wave generator.  The belt never loads the wave generator.
-- NEMA 17 on the counterweight plate, 20T → 60T GT2 (3:1), 170 mm closed
-  belt, about 1.70″ between centers.  Total Dec ratio 300:1.
+- NEMA 17 on the counterweight plate, 20T → 60T GT2 (3:1), 172 mm closed
+  belt, about 1.74″ between centers.  Total Dec ratio 300:1.
 - Counterweight shaft (3/4″ rod, 5/8-11 end) threads into the counterweight
   plate on the Dec axis; a screw and fender washer in its free end stop a
   loose weight from sliding off.
@@ -89,7 +89,11 @@ shifts.
    bearings.
 2. Base + spacer onto the RA output (screw heads are only reachable now).
 3. Sides and CW plate onto the base, then the gear plate assembly.
-4. Motor, belt, tension with the slots.  CW shaft.
+4. 60T pulley on the input shaft, hub toward the gear, flat end flush with
+   the shaft's end (0.04″ off the CW plate).  20T pulley on the motor, hub
+   toward the motor, set screw tight before the motor goes on.  Belt, then
+   slide the 20T until the belt runs straight, and tension with the slots.
+   CW shaft.
 
 * Check on the real gear before cutting
 
@@ -149,9 +153,9 @@ saw-blank size (finished plus 1/16″ a side).
 | Harmonic Drive CSF-17-100-2UH (ordered)                          |   1 |
 | NEMA 17 stepper, 1.6″ (40 mm) body, about 55 oz-in, 5 mm × 24 mm shaft | 1 |
 | 608-2RS ball bearing (8 × 22 × 7 mm)                             |   2 |
-| GT2 pulley, 20 tooth, 5 mm bore, 6 mm belt                       |   1 |
-| GT2 pulley, 60 tooth, 8 mm bore, 6 mm belt                       |   1 |
-| GT2 closed belt, 170 mm, 6 mm wide (and a 166 mm spare)          | 1 + 1 |
+| GT2 pulley, 20 tooth, 5 mm bore, 6 mm belt (McMaster 3684N12)    |   1 |
+| GT2 pulley, 60 tooth, 8 mm bore, 6 mm belt (aluminum 4-pack, listing ID 1593522; 40.4 mm OD × 18 mm) | 1 |
+| GT2 closed belt, 172 mm, 86 teeth, 6 mm wide (McMaster 7947K725), and a spare | 1 + 1 |
 | 8 mm shaft collar                                                |   1 |
 | Counterweight with a 3/4″ bore, about 11–18 lb total             | as needed |
 | Harmonic Grease SK-2,  Loctite 242 and 641 (shared with RA)      |   — |

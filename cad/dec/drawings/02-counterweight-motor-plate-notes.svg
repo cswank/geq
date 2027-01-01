@@ -5,11 +5,13 @@
 <text x="271.400" y="10.000" font-size="3" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="end" font-weight="normal">GEQ mount — dec housing   sheet 2</text>
 <text x="8.000" y="33.000" font-size="2.6" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="bold">Notes</text>
 <text x="8.000" y="36.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• The motor bolts to this outer face; its M3 screws go in from inside the box.</text>
-<text x="8.000" y="40.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square to 4.094 × 4.882 and face to 0.630″.</text>
-<text x="8.000" y="43.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Outer face up, datum at its lower-left: spot, drill 17/32 and tap A 5/8-11 through. Start the tap in the mill to keep</text>
-<text x="12.000" y="47.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">it square, then finish by hand.</text>
-<text x="8.000" y="50.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Motor boss slot B: drill a 7/8″ hole at each end center, then mill out between them to the 0.945″ width with a 1/2″</text>
-<text x="12.000" y="53.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">end mill.</text>
-<text x="8.000" y="57.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. M3 slots C: with a 9/64 end mill, plunge at one end of each and feed 0.197″ along it, in light depth passes.</text>
-<text x="8.000" y="61.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Drill and counterbore D (#10) and E (#8).</text>
+<text x="8.000" y="40.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">• Slots B and C are centered on the 172 mm belt (McMaster 7947K725). The 20T pulley goes on the motor shaft with its hub</text>
+<text x="10.500" y="43.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">toward the motor, inside slot B; tighten its set screw before the motor goes on.</text>
+<text x="8.000" y="47.000" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">1. Square to 4.094 × 4.882 and face to 0.630″.</text>
+<text x="8.000" y="50.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">2. Outer face up, datum at its lower-left: spot, drill 17/32 and tap A 5/8-11 through. Start the tap in the mill to keep</text>
+<text x="12.000" y="53.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">it square, then finish by hand.</text>
+<text x="8.000" y="57.400" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">3. Motor boss slot B: drill a 7/8″ hole at each end center, then mill out between them to the 0.945″ width with a 1/2″</text>
+<text x="12.000" y="60.600" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">end mill.</text>
+<text x="8.000" y="64.200" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">4. M3 slots C: with a 9/64 end mill, plunge at one end of each and feed 0.197″ along it, in light depth passes.</text>
+<text x="8.000" y="67.800" font-size="2.4" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" font-weight="normal">5. Drill and counterbore D (#10) and E (#8).</text>
 </svg>
