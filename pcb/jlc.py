@@ -40,7 +40,7 @@ LCSC = {
 # they go with the through-hole parts.  Order these by MPN.
 HAND_MPN = {
     ("100u 35V", "Capacitor_SMD:CP_Elec_8x10.5"): "Panasonic EEE-FK1V101P (100 µF 35 V, 8 × 10.2)",
-    ("6.8u", "Inductor_SMD:L_Bourns_SRP1038C_10.0x10.0mm"): "Bourns SRP1038C-6R8M",
+    ("6.8u", "Inductor_SMD:L_Bourns_SRP1038C_10.0x10.0mm"): "Bourns SRP1038CC-6R8M",
     ("12-24V", "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"):
         "Phoenix Contact 1715721 (MKDS 1,5/2-5,08)",
     ("RA motor", "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"): "JST B4B-XH-A",
